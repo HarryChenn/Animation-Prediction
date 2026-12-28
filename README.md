@@ -2,37 +2,38 @@
 
 How well can the popularity of a TV anime be predicted before it airs, and what matters most?
 
-**Read it as a page:** https://harrychenn.github.io/Animation-Prediction/. It includes a search over all tested titles and an estimator for made-up ones.
+**Read it as a page:** https://harrychenn.github.io/Animation-Prediction/. Pick a show to see what the model expected and why, compare all of them, or make up your own.
 
 ## Findings
 
-From 2,044 TV anime (2000–2018) on MyAnimeList. "Popularity" is the number of members who listed a title, compared with other titles of the same year.
+From 3,332 TV anime (2000–2025) on MyAnimeList. "Popularity" is the number of members who listed a show, compared with other shows of the same year.
 
-- **About 40% can be seen coming.** Genre, source material, studio track record and franchise explain 39% of the differences in audience among 1,192 titles from 2010–2018, each predicted from earlier years only (30–42% depending on the year).
-- **Studio and source tell more than genre.** Leaving either out costs 11 points; leaving genre out costs 4.
-- **Light novel adaptations** have about 2.5 times the audience of similar original anime, **psychological** titles about twice the average tag.
-- **School and harem have no advantage of their own.** They look 1.6 and 2 times as popular, but not once source, studio, year and tags are equal.
-- **Popular is not the same as liked.** Harem, ecchi and horror score about 0.3 points lower without a smaller audience. Later seasons lose a fifth of the audience and score 0.29 points higher.
+- **About half can be seen coming.** A model that knows only what was out by January 2020 explains 48% of the differences in audience among the 1,077 shows that aired from 2020 to 2025. Updated every year, it explains 56%.
+- **The biggest hits are the hardest to see coming.** 44 of the 50 biggest shows did better than expected.
+- **The source is the best clue.** On its own it explains 35%, genres 23%, the studio 7%. All else equal, a shounen manga adaptation has about 3 times the audience of an original anime, a light novel or web manga about 2.6 times.
+- **Original anime are giving way to light novels.** Originals fell from 24% of shows in the 2000s to 14% since 2020, light novels rose from 9% to 23%.
+- **Kyoto Animation** draws almost 4 times the audience its projects suggest.
+- **Popular is not the same as liked.** Harem, ecchi and horror score about 0.3 points lower without a clear loss of audience. Later seasons have a smaller audience and score 0.3 points higher.
 
 These are associations, not causes. The page lists the limits.
 
 ## Method in short
 
-- **Sample:** TV series, first aired 2000–2018, not for young children, episodes of 15 minutes or more, with known source, studio and genre. Missing details mark obscure titles, so keeping them would inflate the results.
-- **Effects:** linear regression with year effects; genre effects are relative to the average tag, because little-known titles carry fewer tags; standard errors clustered by studio.
-- **Studios:** what is left after genre, source, franchise and year, shrunk towards zero for studios with few titles.
-- **Left out:** synopses, because volunteers rewrite those of popular titles and their length alone gives much of the answer away; and reviews, because they have no dates.
-- **Prediction:** ridge regression, refitted for each test year on earlier years. The number of tags earns no credit.
+- **Sample:** TV series, first aired 2000–2025, not for young children, episodes of 15 minutes or more, with known source, studio and genre. Missing details mark obscure titles, so keeping them would inflate the results.
+- **Forecast:** ridge regression on shows up to 2019, with member counts and track records (studio, author, director, writer, cast, franchise) as of January 2020. It is tested on later shows with the counts of June 2026. The number of genre tags earns no credit, because well-known shows get more of them.
+- **Effects:** linear regression with year effects over all shows; genre effects are relative to the average tag; standard errors clustered by studio.
+- **Studios:** what is left after genre, source, sequel and year, pulled towards zero for studios with few shows.
+- **Left out:** synopses, because volunteers rewrite those of popular titles; reviews and awards, because they come after a show has aired.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `docs/index.html` | The page, one self-contained file served by GitHub Pages |
-| `analysis/anime.py` | Loading, sample rules, features |
-| `analysis/models.py` | Effects, studio effects, prediction |
-| `analysis/run.py` | Computes every result and writes the data into the page |
-| `analysis/test_analysis.py` | Tests, including that no prediction uses later years |
+| `docs/` | The page, served by GitHub Pages: `index.html`, its data `data.js`, and `logos/` |
+| `analysis/anime.py` | Loading, sample rules, track records, features |
+| `analysis/models.py` | Effects, studio effects, forecast |
+| `analysis/run.py` | Computes every result and writes the page's data |
+| `analysis/test_analysis.py` | Tests, including that no forecast uses later shows |
 | `results/results.json` | The numbers |
 | `notebooks/2023_original.ipynb` | Earlier exploratory version, superseded by this analysis |
 
@@ -40,22 +41,23 @@ These are associations, not causes. The page lists the limits.
 
 ```sh
 pip install -r analysis/requirements.txt
-mkdir -p data/kaggle data/studios
+mkdir -p data/2026 data/kaggle
 K=https://www.kaggle.com/api/v1/datasets/download
+curl -L -o data/2026.zip $K/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026
+unzip data/2026.zip anime_info.csv staff.csv characters.csv -d data/2026
 curl -L -o data/mal.zip $K/marlesson/myanimelist-dataset-animes-profiles-reviews
 unzip data/mal.zip animes.csv -d data/kaggle
-curl -L -o data/studios.zip $K/hernan4444/anime-recommendation-database-2020/anime.csv
-unzip data/studios.zip -d data/studios
 
-python analysis/run.py data/kaggle/animes.csv data/studios/anime.csv
+python analysis/run.py data/2026 data/kaggle/animes.csv
 python -m pytest analysis
 ```
 
 `run.py` updates the charts and tables in the page. The sentences around them are written by hand, so check them if the data changes.
 
-## Data
+## Data and licences
 
-- [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020: members, scores, genres, dates, synopses
-- [Anime Recommendation Database 2020](https://www.kaggle.com/datasets/hernan4444/anime-recommendation-database-2020): format, source, studio, episode length
+- [Comprehensive MyAnimeList Dataset 2026](https://www.kaggle.com/datasets/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026) by nafiulislam490, June 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The figures derived from it in `results/results.json` and `docs/data.js` carry the same licence.
+- [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020, for the earlier member counts.
+- Studio logos: see [`docs/logos/SOURCES.md`](docs/logos/SOURCES.md).
 
 The data files are not included here.

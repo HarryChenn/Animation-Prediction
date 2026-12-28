@@ -1,6 +1,6 @@
-"""Rebuild results/results.json and the data inside docs/index.html.
+"""Rebuild results/results.json and docs/data.js, the data behind the page.
 
-python analysis/run.py data/kaggle/animes.csv data/studios/anime.csv
+python analysis/run.py data/2026 data/kaggle/animes.csv
 """
 import json
 import re
@@ -10,12 +10,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from anime import LAST_YEAR, features, load, sample, studio_record
-from models import effects, predict, quality, studio_effects
+from anime import LAST_YEAR, features, load, sample, simple, track_record
+from models import effects, forecast, quality, r_squared, rolling, studio_effects
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
-SITE = ROOT / "docs" / "index.html"
+SITE_DATA = ROOT / "docs" / "data.js"
+LOGOS = ROOT / "docs" / "logos"
+PERIODS = [(2000, 2009), (2010, 2019), (2020, 2025)]
 
 
 def r(x, digits=2):
@@ -25,7 +27,8 @@ def r(x, digits=2):
 def factor_table(d, blocks):
     """Raw and adjusted audience ratios, and score differences, for every factor."""
     reach, reach_r2, _ = effects(d, blocks, "log_members")
-    score, score_r2, _ = effects(d, blocks, "score")
+    rated = d["score"].notna()
+    score, score_r2, _ = effects(d[rated], {k: b[rated] for k, b in blocks.items()}, "score")
     rows = []
     for kind, block in blocks.items():
         for name in block:
@@ -38,38 +41,76 @@ def factor_table(d, blocks):
                 row |= {"titles": int(on.sum()),
                         "raw_ratio": r(10 ** (d["reach"][on].mean() - d["reach"][rest].mean()))}
             rows.append(row)
-    return {"rows": rows, "audience_r2": r(reach_r2), "score_r2": r(score_r2)}
+    return {"rows": rows, "audience_r2": r(reach_r2), "score_r2": r(score_r2), "rated": int(rated.sum())}
+
+
+def change(d, blocks):
+    """How common each kind of source was in each period, and what it was worth then."""
+    kinds = blocks["source"]
+    out = []
+    for a, b in PERIODS:
+        when = d["year"].between(a, b)
+        fit, _, _ = effects(d[when], {k: x[when] for k, x in blocks.items()}, "log_members")
+        share = kinds[when].mean()
+        out.append({"period": f"{a}–{b}", "titles": int(when.sum()),
+                    "share": {"original": r(100 * (1 - share.sum()), 1)} | {k: r(100 * v, 1) for k, v in share.items()},
+                    "ratio": {k: [r(10 ** v) for v in fit[k]] for k in kinds}})
+    return out
 
 
 def studio_table(d, blocks):
     others = {k: v for k, v in blocks.items() if k != "studio"}
     reach = studio_effects(d, effects(d, others, "log_members")[2])
-    score = studio_effects(d, effects(d, others, "score")[2])
-    return [{"studio": s, "titles": int(a["titles"]),
+    long = d.explode("studios")
+    best = long.sort_values("members", ascending=False).groupby("studios").first()
+    recent = long[long["year"] >= 2020].groupby("studios").size()
+    return [{"studio": s, "titles": int(a["titles"]), "since_2020": int(recent.get(s, 0)),
              "ratio": [r(10 ** (a["effect"] + k * a["sd"])) for k in (0, -1.96, 1.96)],
-             "score": [r(score.loc[s, "effect"] + k * score.loc[s, "sd"]) for k in (0, -1.96, 1.96)]}
+             "best": name(best.loc[s])}
             for s, a in reach.sort_values("effect", ascending=False).iterrows()]
 
 
-def prediction(d, blocks):
-    p = predict(d, blocks)
-    tested = d.assign(p=p).dropna(subset=["p"])
+def name(row):
+    return row["title_english"] if isinstance(row["title_english"], str) else row["title"]
+
+
+def prediction(d, frozen, current):
+    """`frozen` blocks know only January 2020, `current` blocks all earlier years as counted in 2026."""
+    parts = forecast(d, frozen)
+    p = parts.sum(axis=1)
+    new = d.loc[p.index]
     level = d.groupby("year")["log_members"].mean()
-    miss = tested["reach"] - tested["p"]
+    hindsight = forecast(d, features(d, "reach_until_2019"), "reach_until_2019").sum(axis=1)
+    each_year = rolling(d, current)
+    plain = forecast(d, simple(frozen)).sum(axis=1)
     synopsis = d["synopsis"].fillna("")
-    leak = pd.DataFrame({"length": np.log1p(synopsis.str.len()),
-                         "credit": synopsis.str.contains("MAL Rewrite").astype(float)})
+    leak = {"leak": pd.DataFrame({"length": np.log1p(synopsis.str.len()),
+                                  "credit": synopsis.str.contains("MAL Rewrite").astype(float)})}
+    by_year = lambda q: {int(y): r(r_squared(g)) for y, g in d.assign(p=q).dropna(subset=["p"]).groupby("year")}
+    first = new["sequel"] == 0
+    studios = new["studios"].map(lambda s: s[0])
+    miss = new["reach"] - plain
     return {
+        "learned_from": int((d["year"].le(2019) & d["reach_2020"].notna()).sum()),
         "all": quality(d, p),
-        "alone": {k: quality(d, predict(d, {k: v})) for k, v in blocks.items()},
-        "without": {k: quality(d, predict(d, {j: v for j, v in blocks.items() if j != k})) for k in blocks},
-        "tags_counted": quality(d, predict(d, blocks, neutral_tags=False)),
-        "synopsis_length_and_credit": quality(d, predict(d, {"leak": leak})),
-        "by_year": {int(y): r(1 - ((g["reach"] - g["p"]) ** 2).sum() / (g["reach"] ** 2).sum())
-                    for y, g in tested.groupby("year")},
-        "miss_p10_p90": [r(miss.quantile(q), 3) for q in (.1, .9)],
-        "titles": [[t, int(y), int(round(10 ** (e + level[y]), -2)), int(m)] for t, y, e, m in
-                   zip(tested["title"], tested["year"], tested["p"], tested["members"])],
+        "first_entries": quality(d, p[first]), "sequels": quality(d, p[~first]),
+        "same_titles_counted_in_2026": quality(d, hindsight),
+        "alone": {k: quality(d, forecast(d, {k: v}).sum(axis=1)) for k, v in frozen.items()},
+        "without": {k: quality(d, forecast(d, {j: v for j, v in frozen.items() if j != k}).sum(axis=1))
+                    for k in frozen},
+        "simple": quality(d, plain),
+        "synopsis_length_and_credit": quality(d, forecast(d, leak).sum(axis=1)),
+        "by_year": by_year(p),
+        "retrained_yearly": quality(d, each_year), "retrained_by_year": by_year(each_year),
+        "retrained_same_titles": quality(d, each_year[p.index]),
+        "simple_miss_p10_p90": [r(miss.quantile(q), 3) for q in (.1, .9)],
+        "parts": list(parts),
+        # title, Japanese title if different, year, source, studio, predicted, actual, parts in log10 x 100
+        "titles": [[n, t if t != n else "", int(y), s, st, int(float(f"{10 ** (e + level[y]):.3g}")), int(m),
+                    *[int(round(100 * v)) for v in ps]]
+                   for n, t, y, s, st, e, m, ps in
+                   zip(new.apply(name, axis=1), new["title"], new["year"], new["source"], studios, p,
+                       new["members"], parts.to_numpy())],
     }
 
 
@@ -80,7 +121,7 @@ def estimator(d, blocks):
     counts = d["studios"].explode().value_counts()
     names = sorted(counts[counts >= 15].index, key=str.lower)
     new = pd.DataFrame({"year": LAST_YEAR + 1, "reach": 0.0, "studios": [[n] for n in names]})
-    record = studio_record(pd.concat([d[["year", "reach", "studios"]], new], ignore_index=True))[-len(names):]
+    record = track_record(pd.concat([d[["year", "reach", "studios"]], new], ignore_index=True), "studios")[-len(names):]
     last = d.loc[d["year"] == LAST_YEAR, "log_members"]
     return {
         "coef": coef,
@@ -93,41 +134,44 @@ def estimator(d, blocks):
     }
 
 
-def main(anime_csv, details_csv):
-    df = load(anime_csv, details_csv)
+def logos(studios):
+    """{studio: file name} for the studios that have a logo in docs/logos."""
+    files = {f.stem: f.name for f in LOGOS.glob("*.*")}
+    slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return {s: files[slug(s)] for s in studios if slug(s) in files}
+
+
+def main(folder, early_csv):
+    folder = Path(folder)
+    df = load(folder / "anime_info.csv", folder / "staff.csv", folder / "characters.csv", early_csv)
     d, steps = sample(df)
-    blocks = features(d)
+    frozen, current = features(d, "reach_2020"), features(d)
+    blocks = simple(current)
     credit = d["synopsis"].fillna("").str.contains("MAL Rewrite")
-    tv = df[(df["type"] == "TV") & df["year"].between(2000, 2018)]
-    kids = tv["genres"].map(lambda g: "Kids" in g)
-    top = lambda c: set(d.nlargest(200, c)["uid"])
+    top = lambda c: set(d.nlargest(200, c)["mal_id"])
+    high = d["reach"] > d["reach"].median()
     result = {
         "sample": {
             "anime": len(df), "steps": steps,
-            "median_members_by_type": {t: int(m) for t, m in df.groupby("type")["members"].median().items()},
-            "kids_tv_median": int(tv.loc[kids, "members"].median()),
-            "other_tv_median": int(tv.loc[~kids, "members"].median()),
-            "members_score_corr": r(d["log_members"].corr(d["score"], "spearman")),
+            "known_people": {c: r(100 * d[c].map(bool).mean(), 0) for c in ("director", "writer", "creator", "cast")},
             "top200_in_both": len(top("members") & top("score")),
+            "members_score_corr": r(d["log_members"].corr(d["score"], "spearman")),
             "sequels": int(d["sequel"].sum()),
-            "credit_top_half": r(100 * credit[d["reach"] > d["reach"].median()].mean(), 0),
-            "credit_bottom_half": r(100 * credit[d["reach"] <= d["reach"].median()].mean(), 0),
+            "credit_top_half": r(100 * credit[high].mean(), 0), "credit_bottom_half": r(100 * credit[~high].mean(), 0),
         },
         "factors": factor_table(d, blocks),
+        "change": change(d, blocks),
         "studios": studio_table(d, blocks),
-        "prediction": prediction(d, blocks),
+        "prediction": prediction(d, frozen, current),
         "estimator": estimator(d, blocks),
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     print("wrote", OUT)
-    if SITE.exists():
-        # The page carries its data inline so that it also opens straight from disk.
-        inline = json.dumps(result, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        page = re.sub(r'(<script type="application/json" id="data">).*?(</script>)',
-                      lambda m: m[1] + inline + m[2], SITE.read_text(), flags=re.DOTALL)
-        SITE.write_text(page)
-        print("wrote", SITE)
+    # A script rather than a JSON file, so that the page also opens straight from disk.
+    shown = result | {"logos": logos(s["studio"] for s in result["studios"])}
+    SITE_DATA.write_text("window.DATA=" + json.dumps(shown, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("wrote", SITE_DATA)
 
 
 if __name__ == "__main__":
