@@ -1,173 +1,139 @@
-"""Rebuild results/results.json, the source of every number on the site.
+"""Rebuild results/results.json and the data inside docs/index.html.
 
 python analysis/run.py data/kaggle/animes.csv data/studios/anime.csv
 """
 import json
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from anime import GROUPS, load, original_rows, tokens
+from anime import LAST_YEAR, features, load, original_rows, sample, studio_record
+from models import effects, predict, quality, studio_effects
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
 SITE = ROOT / "docs" / "index.html"
-STRIP_GENRES = ["Harem", "School", "Shounen", "Action", "Comedy", "Music", "Kids"]
-STRIP_BIN = 16
+
+
+def r(x, digits=2):
+    return round(float(x), digits)
 
 
 def index_bug(raw):
-    """How far the text the notebook analysed was from the group it was labelled as."""
-    spans = {"popular": (-1, 5000), "middle": (5000, 10000), "obscure": (10000, 10**9)}
-    out = {}
-    for name, (low, high) in spans.items():
-        got = original_rows(raw, low, high)["popularity"]
-        out[name] = {
-            "texts_read": len(got),
-            "in_right_group": int(((got > low) & (got < high)).sum()),
-        }
+    """How far the texts and links the 2023 notebook read were from what it meant to read."""
+    popular = original_rows(raw, -1, 5000)["popularity"]
     top = original_rows(raw, -1, 200)
-    out["top200"] = {
-        "links_read": len(top),
-        "distinct": int(top["uid"].nunique()),
-        "really_top200": int((top.drop_duplicates("uid")["popularity"] < 200).sum()),
-    }
     read = raw.iloc[raw["popularity"].head(5).tolist()]
-    out["examples"] = [
-        {"wanted": w, "rank": int(r), "read": t, "read_rank": int(q)}
-        for w, r, t, q in zip(raw["title"], raw["popularity"], read["title"], read["popularity"])]
-    return out
-
-
-def genres(df, min_titles=150):
-    sizes = df["group"].value_counts()
-    long = df[["uid", "group", "score", "genres"]].explode("genres").dropna(subset=["genres"])
-    rows = []
-    for genre, part in long.groupby("genres"):
-        if len(part) < min_titles:
-            continue
-        n = part["group"].value_counts()
-        rows.append({
-            "genre": genre,
-            "titles": len(part),
-            "median_score": round(float(part["score"].median()), 2),
-            **{g: round(100 * n.get(g, 0) / sizes[g], 1) for g in GROUPS},
-            "popular_rate": round(100 * n.get("popular", 0) / len(part), 1),
-        })
-    return sorted(rows, key=lambda r: -r["popular_rate"])
-
-
-def strips(df):
-    """Titles per 16 ranks for a few genres, one base-36 digit per bin, for the opening chart."""
-    n_bins = int(df["popularity"].max()) // STRIP_BIN + 1
-    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
-    out = {}
-    for genre in STRIP_GENRES:
-        ranks = df.loc[df["genres"].map(lambda g: genre in g), "popularity"]
-        n = np.bincount(ranks // STRIP_BIN, minlength=n_bins)
-        out[genre] = "".join(digits[min(c, 35)] for c in n)
-    return {"bin": STRIP_BIN, "last_rank": int(df["popularity"].max()), "genres": out}
-
-
-def distinctive_words(df, top=15, prior=500):
-    """Log-odds with an informative Dirichlet prior (Monroe et al., 2008).
-
-    Each synopsis counts a word once, so one long text cannot carry a word.
-    """
-    counts = {g: Counter() for g in GROUPS}
-    for g, text in zip(df["group"], df["text"]):
-        counts[g].update(set(tokens(text)))
-    sizes = df["group"].value_counts()
-    total = sum(counts.values(), Counter())
-    vocab = [w for w, c in total.items() if c >= 40]
-    grand = sum(total[w] for w in vocab)
-    out = {}
-    for g in GROUPS:
-        n_in = sum(counts[g][w] for w in vocab)
-        n_out = grand - n_in
-        scored = []
-        for w in vocab:
-            a = prior * total[w] / grand
-            y, z = counts[g][w] + a, total[w] - counts[g][w] + a
-            delta = np.log(y / (n_in + prior - y)) - np.log(z / (n_out + prior - z))
-            scored.append((float(delta / np.sqrt(1 / y + 1 / z)), w))
-        scored.sort(reverse=True)
-        out[g] = [{"word": w, "z": round(z, 1), "share": {
-            h: round(100 * counts[h][w] / sizes[h], 1) for h in GROUPS}} for z, w in scored[:top]]
-    return out
-
-
-def studios(df, path, min_top=5):
-    """Studios with at least `min_top` of the 200 most popular titles, and their whole catalogue.
-
-    The first dataset has no studio column; this one is the same site a few months later.
-    A co-production counts once for each of its studios.
-    """
-    s = pd.read_csv(path, usecols=["MAL_ID", "Studios"]).rename(columns={"MAL_ID": "uid"})
-    s = s[s["Studios"] != "Unknown"]
-    s = s.assign(studio=s["Studios"].str.split(", ")).explode("studio")
-    m = df.merge(s[["uid", "studio"]], on="uid")
-    top = m[m["popularity"] <= 200]["studio"].value_counts()
-    rows = []
-    for name in top[top >= min_top].index:
-        part = m[m["studio"] == name]
-        q = part["score"].quantile([.1, .5, .9]).round(2).tolist()
-        rows.append({
-            "studio": name, "titles": len(part), "top200": int(top[name]),
-            "popular_rate": round(100 * float((part["group"] == "popular").mean()), 1),
-            "score_p10": q[0], "median_score": q[1], "score_p90": q[2],
-        })
     return {
-        "anime_with_studio": int(m["uid"].nunique()),
-        "top200_titles": int((df["popularity"] <= 200).sum()),
-        "top200_with_studio": int(m[m["popularity"] <= 200]["uid"].nunique()),
-        "studios_in_top200": len(top),
-        "median_score_with_studio": round(float(m.drop_duplicates("uid")["score"].median()), 2),
-        "popular_rate_with_studio": round(
-            100 * float((m.drop_duplicates("uid")["group"] == "popular").mean()), 1),
-        "rows": sorted(rows, key=lambda r: (-r["top200"], -r["popular_rate"])),
+        "popular_texts": len(popular),
+        "popular_right": int((popular < 5000).sum()),
+        "popular_by_chance": r(100 * (raw["popularity"] < 5000).mean(), 0),
+        "top200_distinct": int(top["uid"].nunique()),
+        "top200_right": int((top.drop_duplicates("uid")["popularity"] < 200).sum()),
+        "examples": [{"wanted": w, "rank": int(a), "read": t, "read_rank": int(b)} for w, a, t, b in
+                     zip(raw["title"], raw["popularity"], read["title"], read["popularity"])],
     }
 
 
-def readme_questions(df):
-    """The two follow-up questions the 2023 README asked about genres."""
-    has = {g: df["genres"].map(lambda x, g=g: g in x) for g in ("Action", "School")}
-    rated = df.dropna(subset=["score"])
-    known = df.dropna(subset=["episodes"])
-    split = lambda frame, mask, f: {
-        "with": f(frame[mask.loc[frame.index]]), "without": f(frame[~mask.loc[frame.index]])}
-    score = lambda x: round(float(x["score"].median()), 2)
-    long_run = lambda x: round(100 * float((x["episodes"] >= 10).mean()), 1)
+def factor_table(d, blocks):
+    """Raw and adjusted audience ratios, and score differences, for every factor."""
+    reach, reach_r2, _ = effects(d, blocks, "log_members")
+    score, score_r2, _ = effects(d, blocks, "score")
+    rows = []
+    for kind, block in blocks.items():
+        for name in block:
+            row = {"factor": name, "kind": kind,
+                   "ratio": [r(10 ** v) for v in reach[name]], "score": [r(v) for v in score[name]]}
+            if kind != "studio":
+                on = block[name] == 1
+                # Sources are compared with original anime, everything else with all titles lacking it.
+                rest = d["source"] == "Original" if kind == "source" else ~on
+                row |= {"titles": int(on.sum()),
+                        "raw_ratio": r(10 ** (d["reach"][on].mean() - d["reach"][rest].mean()))}
+            rows.append(row)
+    return {"rows": rows, "audience_r2": r(reach_r2), "score_r2": r(score_r2)}
+
+
+def studio_table(d, blocks):
+    others = {k: v for k, v in blocks.items() if k != "studio"}
+    reach = studio_effects(d, effects(d, others, "log_members")[2])
+    score = studio_effects(d, effects(d, others, "score")[2])
+    return [{"studio": s, "titles": int(a["titles"]),
+             "ratio": [r(10 ** (a["effect"] + k * a["sd"])) for k in (0, -1.96, 1.96)],
+             "score": [r(score.loc[s, "effect"] + k * score.loc[s, "sd"]) for k in (0, -1.96, 1.96)]}
+            for s, a in reach.sort_values("effect", ascending=False).iterrows()]
+
+
+def prediction(d, blocks):
+    p = predict(d, blocks)
+    tested = d.assign(p=p).dropna(subset=["p"])
+    level = d.groupby("year")["log_members"].mean()
+    miss = tested["reach"] - tested["p"]
+    synopsis = d["synopsis"].fillna("")
+    leak = pd.DataFrame({"length": np.log1p(synopsis.str.len()),
+                         "credit": synopsis.str.contains("MAL Rewrite").astype(float)})
     return {
-        "action_score": {"all": split(rated, has["Action"], score), **{
-            g: split(rated[rated["group"] == g], has["Action"], score) for g in GROUPS}},
-        "school_10_episodes": {"all": split(known, has["School"], long_run), **{
-            g: split(known[known["group"] == g], has["School"], long_run) for g in GROUPS}},
+        "all": quality(d, p),
+        "alone": {k: quality(d, predict(d, {k: v})) for k, v in blocks.items()},
+        "without": {k: quality(d, predict(d, {j: v for j, v in blocks.items() if j != k})) for k in blocks},
+        "tags_counted": quality(d, predict(d, blocks, neutral_tags=False)),
+        "synopsis_length_and_credit": quality(d, predict(d, {"leak": leak})),
+        "by_year": {int(y): r(1 - ((g["reach"] - g["p"]) ** 2).sum() / (g["reach"] ** 2).sum())
+                    for y, g in tested.groupby("year")},
+        "miss_p10_p90": [r(miss.quantile(q), 3) for q in (.1, .9)],
+        "titles": [[t, int(y), int(round(10 ** (e + level[y]), -2)), int(m)] for t, y, e, m in
+                   zip(tested["title"], tested["year"], tested["p"], tested["members"])],
     }
 
 
-def main(anime_csv, studio_csv):
-    raw, df = load(anime_csv)
+def estimator(d, blocks):
+    """Everything the page needs to add up an estimate for a made-up title."""
+    fit, _, _ = effects(d, blocks, "log_members")
+    coef = {k: r(v[0], 4) for k, v in fit.items()}
+    counts = d["studios"].explode().value_counts()
+    names = sorted(counts[counts >= 15].index, key=str.lower)
+    new = pd.DataFrame({"year": LAST_YEAR + 1, "reach": 0.0, "studios": [[n] for n in names]})
+    record = studio_record(pd.concat([d[["year", "reach", "studios"]], new], ignore_index=True))[-len(names):]
+    last = d.loc[d["year"] == LAST_YEAR, "log_members"]
+    return {
+        "coef": coef,
+        "genres": list(blocks["genre"]),
+        "sources": list(blocks["source"]),
+        "average": {k: r(sum(coef[c] * b[c].mean() for c in b), 4) for k, b in blocks.items()},
+        "level": r(last.mean(), 4),
+        "last_year_members": [int(10 ** last.quantile(q)) for q in np.linspace(0, 1, 101)],
+        "studios": {n: r(v, 3) for n, v in zip(names, record)},
+    }
+
+
+def main(anime_csv, details_csv):
+    raw, df = load(anime_csv, details_csv)
+    d, steps = sample(df)
+    blocks = features(d)
+    credit = d["synopsis"].fillna("").str.contains("MAL Rewrite")
+    tv = df[(df["type"] == "TV") & df["year"].between(2000, 2018)]
+    kids = tv["genres"].map(lambda g: "Kids" in g)
+    top = lambda c: set(d.nlargest(200, c)["uid"])
     result = {
-        "data": {
-            "rows": len(raw), "duplicates": int(raw.duplicated("uid").sum()), "anime": len(df),
-            "groups": {g: int((df["group"] == g).sum()) for g in GROUPS},
-            "no_synopsis": {g: round(100 * float((df.loc[df["group"] == g, "text"] == "").mean()), 1) for g in GROUPS},
-            "credit_line": round(100 * float(raw["synopsis"].astype(str).str.contains(
-                r"written by|source\s*:", case=False, regex=True).mean()), 1),
-            "median_words": {g: int(df.loc[(df["group"] == g) & (df["text"] != ""), "text"].str.split().str.len().median()) for g in GROUPS},
-            "median_score": {g: round(float(df.loc[df["group"] == g, "score"].median()), 2) for g in GROUPS},
+        "sample": {
+            "rows": len(raw), "anime": len(df), "steps": steps,
+            "median_members_by_type": {t: int(m) for t, m in df.groupby("type")["members"].median().items()},
+            "kids_tv_median": int(tv.loc[kids, "members"].median()),
+            "other_tv_median": int(tv.loc[~kids, "members"].median()),
+            "members_score_corr": r(d["log_members"].corr(d["score"], "spearman")),
+            "top200_in_both": len(top("members") & top("score")),
+            "sequels": int(d["sequel"].sum()),
+            "credit_top_half": r(100 * credit[d["reach"] > d["reach"].median()].mean(), 0),
+            "credit_bottom_half": r(100 * credit[d["reach"] <= d["reach"].median()].mean(), 0),
         },
         "index_bug": index_bug(raw),
-        "genres": genres(df),
-        "strips": strips(df),
-        "words": distinctive_words(df),
-        "questions": readme_questions(df),
-        "studios": studios(df, studio_csv),
+        "factors": factor_table(d, blocks),
+        "studios": studio_table(d, blocks),
+        "prediction": prediction(d, blocks),
+        "estimator": estimator(d, blocks),
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
