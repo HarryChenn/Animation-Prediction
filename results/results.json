@@ -1,0 +1,8905 @@
+{
+ "sample": {
+  "rows": 19311,
+  "anime": 16216,
+  "steps": [
+   {
+    "rule": "TV series",
+    "left": 4664
+   },
+   {
+    "rule": "first aired 2000-2018",
+    "left": 3206
+   },
+   {
+    "rule": "not for young children",
+    "left": 2756
+   },
+   {
+    "rule": "episodes of 15 minutes or more",
+    "left": 2190
+   },
+   {
+    "rule": "known source, studio and genre",
+    "left": 2044
+   }
+  ],
+  "median_members_by_type": {
+   "Movie": 864,
+   "Music": 181,
+   "ONA": 500,
+   "OVA": 2321,
+   "Special": 2729,
+   "TV": 9405,
+   "Unknown": 2225
+  },
+  "kids_tv_median": 195,
+  "other_tv_median": 35734,
+  "members_score_corr": 0.58,
+  "top200_in_both": 87,
+  "sequels": 482,
+  "credit_top_half": 72.0,
+  "credit_bottom_half": 17.0
+ },
+ "index_bug": {
+  "popular_texts": 6378,
+  "popular_right": 2682,
+  "popular_by_chance": 33.0,
+  "top200_distinct": 196,
+  "top200_right": 23,
+  "examples": [
+   {
+    "wanted": "Haikyuu!! Second Season",
+    "rank": 141,
+    "read": "Seihou Bukyou Outlaw Star",
+    "read_rank": 1016
+   },
+   {
+    "wanted": "Shigatsu wa Kimi no Uso",
+    "rank": 28,
+    "read": "InuYasha Movie 3: Tenka Hadou no Ken",
+    "read_rank": 1527
+   },
+   {
+    "wanted": "Made in Abyss",
+    "rank": 98,
+    "read": "Jungle wa Itsumo Hare nochi Guu",
+    "read_rank": 2696
+   },
+   {
+    "wanted": "Fullmetal Alchemist: Brotherhood",
+    "rank": 4,
+    "read": "Kizumonogatari III: Reiketsu-hen",
+    "read_rank": 502
+   },
+   {
+    "wanted": "Kizumonogatari III: Reiketsu-hen",
+    "rank": 502,
+    "read": "Diamond no Ace: Act II",
+    "read_rank": 2537
+   }
+  ]
+ },
+ "factors": {
+  "rows": [
+   {
+    "factor": "Action",
+    "kind": "genre",
+    "ratio": [
+     1.22,
+     1.05,
+     1.4
+    ],
+    "score": [
+     -0.08,
+     -0.15,
+     -0.01
+    ],
+    "titles": 789,
+    "raw_ratio": 1.29
+   },
+   {
+    "factor": "Adventure",
+    "kind": "genre",
+    "ratio": [
+     0.83,
+     0.68,
+     1.0
+    ],
+    "score": [
+     -0.03,
+     -0.12,
+     0.06
+    ],
+    "titles": 390,
+    "raw_ratio": 0.77
+   },
+   {
+    "factor": "Comedy",
+    "kind": "genre",
+    "ratio": [
+     0.89,
+     0.77,
+     1.01
+    ],
+    "score": [
+     0.03,
+     -0.03,
+     0.09
+    ],
+    "titles": 943,
+    "raw_ratio": 1.34
+   },
+   {
+    "factor": "Demons",
+    "kind": "genre",
+    "ratio": [
+     0.92,
+     0.68,
+     1.26
+    ],
+    "score": [
+     0.05,
+     -0.09,
+     0.19
+    ],
+    "titles": 89,
+    "raw_ratio": 1.35
+   },
+   {
+    "factor": "Drama",
+    "kind": "genre",
+    "ratio": [
+     1.09,
+     0.96,
+     1.24
+    ],
+    "score": [
+     0.12,
+     0.05,
+     0.18
+    ],
+    "titles": 543,
+    "raw_ratio": 1.49
+   },
+   {
+    "factor": "Ecchi",
+    "kind": "genre",
+    "ratio": [
+     0.94,
+     0.77,
+     1.15
+    ],
+    "score": [
+     -0.32,
+     -0.46,
+     -0.19
+    ],
+    "titles": 223,
+    "raw_ratio": 1.8
+   },
+   {
+    "factor": "Fantasy",
+    "kind": "genre",
+    "ratio": [
+     0.94,
+     0.81,
+     1.09
+    ],
+    "score": [
+     -0.06,
+     -0.14,
+     0.01
+    ],
+    "titles": 495,
+    "raw_ratio": 1.13
+   },
+   {
+    "factor": "Game",
+    "kind": "genre",
+    "ratio": [
+     0.74,
+     0.47,
+     1.15
+    ],
+    "score": [
+     0.04,
+     -0.17,
+     0.24
+    ],
+    "titles": 91,
+    "raw_ratio": 0.51
+   },
+   {
+    "factor": "Harem",
+    "kind": "genre",
+    "ratio": [
+     0.89,
+     0.73,
+     1.09
+    ],
+    "score": [
+     -0.3,
+     -0.41,
+     -0.19
+    ],
+    "titles": 171,
+    "raw_ratio": 2.02
+   },
+   {
+    "factor": "Historical",
+    "kind": "genre",
+    "ratio": [
+     0.61,
+     0.49,
+     0.76
+    ],
+    "score": [
+     0.08,
+     -0.04,
+     0.2
+    ],
+    "titles": 147,
+    "raw_ratio": 0.66
+   },
+   {
+    "factor": "Horror",
+    "kind": "genre",
+    "ratio": [
+     1.12,
+     0.89,
+     1.41
+    ],
+    "score": [
+     -0.31,
+     -0.47,
+     -0.14
+    ],
+    "titles": 72,
+    "raw_ratio": 2.53
+   },
+   {
+    "factor": "Magic",
+    "kind": "genre",
+    "ratio": [
+     0.85,
+     0.68,
+     1.05
+    ],
+    "score": [
+     -0.04,
+     -0.14,
+     0.05
+    ],
+    "titles": 250,
+    "raw_ratio": 0.97
+   },
+   {
+    "factor": "Martial Arts",
+    "kind": "genre",
+    "ratio": [
+     0.55,
+     0.37,
+     0.81
+    ],
+    "score": [
+     -0.23,
+     -0.38,
+     -0.07
+    ],
+    "titles": 69,
+    "raw_ratio": 0.69
+   },
+   {
+    "factor": "Mecha",
+    "kind": "genre",
+    "ratio": [
+     0.75,
+     0.59,
+     0.96
+    ],
+    "score": [
+     -0.09,
+     -0.21,
+     0.03
+    ],
+    "titles": 166,
+    "raw_ratio": 0.68
+   },
+   {
+    "factor": "Military",
+    "kind": "genre",
+    "ratio": [
+     0.97,
+     0.75,
+     1.25
+    ],
+    "score": [
+     0.07,
+     -0.04,
+     0.19
+    ],
+    "titles": 108,
+    "raw_ratio": 1.21
+   },
+   {
+    "factor": "Music",
+    "kind": "genre",
+    "ratio": [
+     0.77,
+     0.57,
+     1.04
+    ],
+    "score": [
+     0.08,
+     -0.1,
+     0.27
+    ],
+    "titles": 91,
+    "raw_ratio": 0.49
+   },
+   {
+    "factor": "Mystery",
+    "kind": "genre",
+    "ratio": [
+     1.16,
+     0.96,
+     1.4
+    ],
+    "score": [
+     0.16,
+     0.03,
+     0.28
+    ],
+    "titles": 203,
+    "raw_ratio": 2.0
+   },
+   {
+    "factor": "Parody",
+    "kind": "genre",
+    "ratio": [
+     0.99,
+     0.65,
+     1.51
+    ],
+    "score": [
+     0.11,
+     -0.1,
+     0.32
+    ],
+    "titles": 62,
+    "raw_ratio": 1.17
+   },
+   {
+    "factor": "Psychological",
+    "kind": "genre",
+    "ratio": [
+     2.04,
+     1.56,
+     2.67
+    ],
+    "score": [
+     0.2,
+     0.05,
+     0.36
+    ],
+    "titles": 100,
+    "raw_ratio": 2.79
+   },
+   {
+    "factor": "Romance",
+    "kind": "genre",
+    "ratio": [
+     1.38,
+     1.21,
+     1.57
+    ],
+    "score": [
+     -0.05,
+     -0.12,
+     0.01
+    ],
+    "titles": 537,
+    "raw_ratio": 2.06
+   },
+   {
+    "factor": "Samurai",
+    "kind": "genre",
+    "ratio": [
+     1.24,
+     0.78,
+     1.98
+    ],
+    "score": [
+     0.17,
+     -0.12,
+     0.47
+    ],
+    "titles": 44,
+    "raw_ratio": 0.98
+   },
+   {
+    "factor": "School",
+    "kind": "genre",
+    "ratio": [
+     1.07,
+     0.93,
+     1.25
+    ],
+    "score": [
+     -0.0,
+     -0.08,
+     0.08
+    ],
+    "titles": 480,
+    "raw_ratio": 1.61
+   },
+   {
+    "factor": "Sci-Fi",
+    "kind": "genre",
+    "ratio": [
+     0.92,
+     0.81,
+     1.05
+    ],
+    "score": [
+     -0.05,
+     -0.14,
+     0.03
+    ],
+    "titles": 437,
+    "raw_ratio": 0.92
+   },
+   {
+    "factor": "Seinen",
+    "kind": "genre",
+    "ratio": [
+     0.91,
+     0.73,
+     1.15
+    ],
+    "score": [
+     0.06,
+     -0.05,
+     0.17
+    ],
+    "titles": 227,
+    "raw_ratio": 1.32
+   },
+   {
+    "factor": "Shoujo",
+    "kind": "genre",
+    "ratio": [
+     0.73,
+     0.56,
+     0.95
+    ],
+    "score": [
+     0.15,
+     0.0,
+     0.3
+    ],
+    "titles": 165,
+    "raw_ratio": 0.63
+   },
+   {
+    "factor": "Shounen",
+    "kind": "genre",
+    "ratio": [
+     1.11,
+     0.94,
+     1.32
+    ],
+    "score": [
+     0.12,
+     0.04,
+     0.2
+    ],
+    "titles": 448,
+    "raw_ratio": 1.31
+   },
+   {
+    "factor": "Slice of Life",
+    "kind": "genre",
+    "ratio": [
+     1.08,
+     0.9,
+     1.29
+    ],
+    "score": [
+     0.13,
+     0.06,
+     0.2
+    ],
+    "titles": 349,
+    "raw_ratio": 1.09
+   },
+   {
+    "factor": "Space",
+    "kind": "genre",
+    "ratio": [
+     0.64,
+     0.46,
+     0.88
+    ],
+    "score": [
+     0.02,
+     -0.14,
+     0.18
+    ],
+    "titles": 61,
+    "raw_ratio": 0.62
+   },
+   {
+    "factor": "Sports",
+    "kind": "genre",
+    "ratio": [
+     0.77,
+     0.54,
+     1.08
+    ],
+    "score": [
+     0.08,
+     -0.08,
+     0.25
+    ],
+    "titles": 139,
+    "raw_ratio": 0.59
+   },
+   {
+    "factor": "Super Power",
+    "kind": "genre",
+    "ratio": [
+     1.59,
+     1.22,
+     2.08
+    ],
+    "score": [
+     0.04,
+     -0.07,
+     0.15
+    ],
+    "titles": 140,
+    "raw_ratio": 2.06
+   },
+   {
+    "factor": "Supernatural",
+    "kind": "genre",
+    "ratio": [
+     1.04,
+     0.91,
+     1.18
+    ],
+    "score": [
+     -0.0,
+     -0.08,
+     0.07
+    ],
+    "titles": 387,
+    "raw_ratio": 2.28
+   },
+   {
+    "factor": "Vampire",
+    "kind": "genre",
+    "ratio": [
+     1.23,
+     0.89,
+     1.69
+    ],
+    "score": [
+     -0.09,
+     -0.33,
+     0.15
+    ],
+    "titles": 42,
+    "raw_ratio": 2.9
+   },
+   {
+    "factor": "from manga",
+    "kind": "source",
+    "ratio": [
+     1.67,
+     1.31,
+     2.12
+    ],
+    "score": [
+     0.21,
+     0.1,
+     0.31
+    ],
+    "titles": 825,
+    "raw_ratio": 2.16
+   },
+   {
+    "factor": "from light novel",
+    "kind": "source",
+    "ratio": [
+     2.54,
+     2.02,
+     3.2
+    ],
+    "score": [
+     0.28,
+     0.16,
+     0.4
+    ],
+    "titles": 276,
+    "raw_ratio": 3.74
+   },
+   {
+    "factor": "from visual novel",
+    "kind": "source",
+    "ratio": [
+     1.42,
+     1.11,
+     1.82
+    ],
+    "score": [
+     -0.11,
+     -0.27,
+     0.05
+    ],
+    "titles": 133,
+    "raw_ratio": 1.9
+   },
+   {
+    "factor": "from game",
+    "kind": "source",
+    "ratio": [
+     0.84,
+     0.63,
+     1.12
+    ],
+    "score": [
+     -0.3,
+     -0.42,
+     -0.17
+    ],
+    "titles": 139,
+    "raw_ratio": 0.75
+   },
+   {
+    "factor": "from 4-koma manga",
+    "kind": "source",
+    "ratio": [
+     1.74,
+     1.2,
+     2.53
+    ],
+    "score": [
+     0.15,
+     -0.0,
+     0.31
+    ],
+    "titles": 53,
+    "raw_ratio": 1.97
+   },
+   {
+    "factor": "from web manga",
+    "kind": "source",
+    "ratio": [
+     2.07,
+     1.4,
+     3.08
+    ],
+    "score": [
+     0.29,
+     0.02,
+     0.56
+    ],
+    "titles": 29,
+    "raw_ratio": 2.47
+   },
+   {
+    "factor": "from novel",
+    "kind": "source",
+    "ratio": [
+     1.01,
+     0.71,
+     1.44
+    ],
+    "score": [
+     0.13,
+     -0.07,
+     0.33
+    ],
+    "titles": 63,
+    "raw_ratio": 0.91
+   },
+   {
+    "factor": "from other",
+    "kind": "source",
+    "ratio": [
+     0.49,
+     0.35,
+     0.69
+    ],
+    "score": [
+     -0.26,
+     -0.45,
+     -0.07
+    ],
+    "titles": 85,
+    "raw_ratio": 0.37
+   },
+   {
+    "factor": "studio_record",
+    "kind": "studio",
+    "ratio": [
+     10.92,
+     7.58,
+     15.73
+    ],
+    "score": [
+     0.63,
+     0.45,
+     0.82
+    ]
+   },
+   {
+    "factor": "sequel",
+    "kind": "sequel",
+    "ratio": [
+     0.81,
+     0.72,
+     0.92
+    ],
+    "score": [
+     0.29,
+     0.22,
+     0.36
+    ],
+    "titles": 482,
+    "raw_ratio": 0.81
+   }
+  ],
+  "audience_r2": 0.41,
+  "score_r2": 0.3
+ },
+ "studios": [
+  {
+   "studio": "Kyoto Animation",
+   "titles": 28,
+   "ratio": [
+    2.76,
+    1.91,
+    3.98
+   ],
+   "score": [
+    0.24,
+    0.07,
+    0.41
+   ]
+  },
+  {
+   "studio": "White Fox",
+   "titles": 17,
+   "ratio": [
+    2.27,
+    1.45,
+    3.55
+   ],
+   "score": [
+    0.38,
+    0.17,
+    0.58
+   ]
+  },
+  {
+   "studio": "P.A. Works",
+   "titles": 19,
+   "ratio": [
+    2.15,
+    1.4,
+    3.3
+   ],
+   "score": [
+    0.2,
+    0.01,
+    0.4
+   ]
+  },
+  {
+   "studio": "A-1 Pictures",
+   "titles": 84,
+   "ratio": [
+    1.74,
+    1.39,
+    2.19
+   ],
+   "score": [
+    0.17,
+    0.06,
+    0.28
+   ]
+  },
+  {
+   "studio": "Gonzo",
+   "titles": 69,
+   "ratio": [
+    1.69,
+    1.32,
+    2.17
+   ],
+   "score": [
+    0.06,
+    -0.06,
+    0.18
+   ]
+  },
+  {
+   "studio": "Bones",
+   "titles": 49,
+   "ratio": [
+    1.68,
+    1.26,
+    2.25
+   ],
+   "score": [
+    0.22,
+    0.09,
+    0.36
+   ]
+  },
+  {
+   "studio": "MAPPA",
+   "titles": 19,
+   "ratio": [
+    1.64,
+    1.07,
+    2.51
+   ],
+   "score": [
+    0.19,
+    -0.01,
+    0.39
+   ]
+  },
+  {
+   "studio": "Manglobe",
+   "titles": 16,
+   "ratio": [
+    1.57,
+    1.0,
+    2.49
+   ],
+   "score": [
+    0.13,
+    -0.08,
+    0.34
+   ]
+  },
+  {
+   "studio": "Production I.G",
+   "titles": 56,
+   "ratio": [
+    1.5,
+    1.14,
+    1.97
+   ],
+   "score": [
+    0.21,
+    0.08,
+    0.34
+   ]
+  },
+  {
+   "studio": "Madhouse",
+   "titles": 108,
+   "ratio": [
+    1.48,
+    1.21,
+    1.81
+   ],
+   "score": [
+    0.19,
+    0.1,
+    0.29
+   ]
+  },
+  {
+   "studio": "Lerche",
+   "titles": 21,
+   "ratio": [
+    1.38,
+    0.91,
+    2.08
+   ],
+   "score": [
+    0.21,
+    0.02,
+    0.4
+   ]
+  },
+  {
+   "studio": "Gainax",
+   "titles": 17,
+   "ratio": [
+    1.36,
+    0.87,
+    2.12
+   ],
+   "score": [
+    0.07,
+    -0.13,
+    0.28
+   ]
+  },
+  {
+   "studio": "David Production",
+   "titles": 15,
+   "ratio": [
+    1.28,
+    0.8,
+    2.04
+   ],
+   "score": [
+    0.19,
+    -0.02,
+    0.4
+   ]
+  },
+  {
+   "studio": "Bee Train",
+   "titles": 16,
+   "ratio": [
+    1.26,
+    0.8,
+    1.99
+   ],
+   "score": [
+    -0.08,
+    -0.29,
+    0.12
+   ]
+  },
+  {
+   "studio": "Sunrise",
+   "titles": 72,
+   "ratio": [
+    1.24,
+    0.97,
+    1.58
+   ],
+   "score": [
+    0.17,
+    0.06,
+    0.29
+   ]
+  },
+  {
+   "studio": "Shaft",
+   "titles": 46,
+   "ratio": [
+    1.2,
+    0.89,
+    1.62
+   ],
+   "score": [
+    0.2,
+    0.06,
+    0.34
+   ]
+  },
+  {
+   "studio": "Doga Kobo",
+   "titles": 33,
+   "ratio": [
+    1.19,
+    0.84,
+    1.68
+   ],
+   "score": [
+    0.05,
+    -0.11,
+    0.21
+   ]
+  },
+  {
+   "studio": "Studio Pierrot",
+   "titles": 53,
+   "ratio": [
+    1.17,
+    0.89,
+    1.55
+   ],
+   "score": [
+    0.02,
+    -0.12,
+    0.15
+   ]
+  },
+  {
+   "studio": "feel.",
+   "titles": 29,
+   "ratio": [
+    1.1,
+    0.77,
+    1.59
+   ],
+   "score": [
+    0.04,
+    -0.13,
+    0.21
+   ]
+  },
+  {
+   "studio": "AIC",
+   "titles": 17,
+   "ratio": [
+    1.1,
+    0.7,
+    1.72
+   ],
+   "score": [
+    -0.07,
+    -0.27,
+    0.14
+   ]
+  },
+  {
+   "studio": "Satelight",
+   "titles": 45,
+   "ratio": [
+    1.07,
+    0.79,
+    1.45
+   ],
+   "score": [
+    0.02,
+    -0.13,
+    0.16
+   ]
+  },
+  {
+   "studio": "Brain's Base",
+   "titles": 41,
+   "ratio": [
+    1.07,
+    0.78,
+    1.46
+   ],
+   "score": [
+    -0.03,
+    -0.18,
+    0.12
+   ]
+  },
+  {
+   "studio": "J.C.Staff",
+   "titles": 120,
+   "ratio": [
+    1.05,
+    0.87,
+    1.27
+   ],
+   "score": [
+    0.02,
+    -0.07,
+    0.12
+   ]
+  },
+  {
+   "studio": "LIDENFILMS",
+   "titles": 15,
+   "ratio": [
+    1.05,
+    0.66,
+    1.67
+   ],
+   "score": [
+    -0.04,
+    -0.25,
+    0.18
+   ]
+  },
+  {
+   "studio": "8bit",
+   "titles": 16,
+   "ratio": [
+    1.02,
+    0.65,
+    1.62
+   ],
+   "score": [
+    0.06,
+    -0.15,
+    0.26
+   ]
+  },
+  {
+   "studio": "Artland",
+   "titles": 16,
+   "ratio": [
+    1.01,
+    0.64,
+    1.6
+   ],
+   "score": [
+    -0.04,
+    -0.25,
+    0.16
+   ]
+  },
+  {
+   "studio": "SILVER LINK.",
+   "titles": 39,
+   "ratio": [
+    0.96,
+    0.7,
+    1.32
+   ],
+   "score": [
+    -0.08,
+    -0.23,
+    0.07
+   ]
+  },
+  {
+   "studio": "Arms",
+   "titles": 21,
+   "ratio": [
+    0.94,
+    0.63,
+    1.43
+   ],
+   "score": [
+    -0.28,
+    -0.47,
+    -0.09
+   ]
+  },
+  {
+   "studio": "Hal Film Maker",
+   "titles": 17,
+   "ratio": [
+    0.92,
+    0.59,
+    1.44
+   ],
+   "score": [
+    0.02,
+    -0.19,
+    0.22
+   ]
+  },
+  {
+   "studio": "Xebec",
+   "titles": 55,
+   "ratio": [
+    0.89,
+    0.68,
+    1.17
+   ],
+   "score": [
+    -0.01,
+    -0.14,
+    0.12
+   ]
+  },
+  {
+   "studio": "TNK",
+   "titles": 21,
+   "ratio": [
+    0.86,
+    0.57,
+    1.3
+   ],
+   "score": [
+    -0.18,
+    -0.37,
+    0.01
+   ]
+  },
+  {
+   "studio": "Diomedéa",
+   "titles": 27,
+   "ratio": [
+    0.84,
+    0.58,
+    1.22
+   ],
+   "score": [
+    -0.2,
+    -0.38,
+    -0.03
+   ]
+  },
+  {
+   "studio": "Telecom Animation Film",
+   "titles": 16,
+   "ratio": [
+    0.8,
+    0.51,
+    1.27
+   ],
+   "score": [
+    0.04,
+    -0.17,
+    0.25
+   ]
+  },
+  {
+   "studio": "SynergySP",
+   "titles": 18,
+   "ratio": [
+    0.79,
+    0.51,
+    1.23
+   ],
+   "score": [
+    -0.07,
+    -0.28,
+    0.13
+   ]
+  },
+  {
+   "studio": "Studio Deen",
+   "titles": 101,
+   "ratio": [
+    0.78,
+    0.63,
+    0.96
+   ],
+   "score": [
+    -0.09,
+    -0.19,
+    0.01
+   ]
+  },
+  {
+   "studio": "A.C.G.T.",
+   "titles": 15,
+   "ratio": [
+    0.75,
+    0.47,
+    1.2
+   ],
+   "score": [
+    -0.17,
+    -0.38,
+    0.05
+   ]
+  },
+  {
+   "studio": "Studio Gokumi",
+   "titles": 18,
+   "ratio": [
+    0.75,
+    0.48,
+    1.16
+   ],
+   "score": [
+    -0.14,
+    -0.34,
+    0.06
+   ]
+  },
+  {
+   "studio": "Tatsunoko Production",
+   "titles": 24,
+   "ratio": [
+    0.72,
+    0.49,
+    1.07
+   ],
+   "score": [
+    -0.11,
+    -0.29,
+    0.07
+   ]
+  },
+  {
+   "studio": "TMS Entertainment",
+   "titles": 60,
+   "ratio": [
+    0.68,
+    0.53,
+    0.89
+   ],
+   "score": [
+    -0.1,
+    -0.23,
+    0.02
+   ]
+  },
+  {
+   "studio": "Group TAC",
+   "titles": 18,
+   "ratio": [
+    0.64,
+    0.41,
+    0.99
+   ],
+   "score": [
+    -0.15,
+    -0.35,
+    0.05
+   ]
+  },
+  {
+   "studio": "Nippon Animation",
+   "titles": 15,
+   "ratio": [
+    0.64,
+    0.4,
+    1.02
+   ],
+   "score": [
+    0.06,
+    -0.16,
+    0.27
+   ]
+  },
+  {
+   "studio": "Zexcs",
+   "titles": 28,
+   "ratio": [
+    0.62,
+    0.43,
+    0.89
+   ],
+   "score": [
+    -0.25,
+    -0.42,
+    -0.08
+   ]
+  },
+  {
+   "studio": "Studio Comet",
+   "titles": 21,
+   "ratio": [
+    0.6,
+    0.4,
+    0.91
+   ],
+   "score": [
+    -0.0,
+    -0.2,
+    0.19
+   ]
+  },
+  {
+   "studio": "Studio Hibari",
+   "titles": 19,
+   "ratio": [
+    0.59,
+    0.38,
+    0.9
+   ],
+   "score": [
+    -0.23,
+    -0.42,
+    -0.03
+   ]
+  },
+  {
+   "studio": "Toei Animation",
+   "titles": 70,
+   "ratio": [
+    0.57,
+    0.44,
+    0.72
+   ],
+   "score": [
+    -0.05,
+    -0.17,
+    0.06
+   ]
+  },
+  {
+   "studio": "OLM",
+   "titles": 42,
+   "ratio": [
+    0.42,
+    0.31,
+    0.57
+   ],
+   "score": [
+    -0.1,
+    -0.25,
+    0.04
+   ]
+  }
+ ],
+ "prediction": {
+  "all": {
+   "titles": 1192,
+   "r2": 0.39,
+   "rank_corr": 0.58,
+   "top_fifth_found": 39,
+   "typical_miss": 2.0
+  },
+  "alone": {
+   "genre": {
+    "titles": 1192,
+    "r2": 0.16,
+    "rank_corr": 0.38,
+    "top_fifth_found": 34,
+    "typical_miss": 2.2
+   },
+   "source": {
+    "titles": 1192,
+    "r2": 0.2,
+    "rank_corr": 0.46,
+    "top_fifth_found": 39,
+    "typical_miss": 2.2
+   },
+   "studio": {
+    "titles": 1192,
+    "r2": 0.2,
+    "rank_corr": 0.38,
+    "top_fifth_found": 30,
+    "typical_miss": 2.3
+   },
+   "sequel": {
+    "titles": 1192,
+    "r2": 0.0,
+    "rank_corr": 0.01,
+    "top_fifth_found": 21,
+    "typical_miss": 2.5
+   }
+  },
+  "without": {
+   "genre": {
+    "titles": 1192,
+    "r2": 0.35,
+    "rank_corr": 0.55,
+    "top_fifth_found": 40,
+    "typical_miss": 2.0
+   },
+   "source": {
+    "titles": 1192,
+    "r2": 0.28,
+    "rank_corr": 0.48,
+    "top_fifth_found": 35,
+    "typical_miss": 2.1
+   },
+   "studio": {
+    "titles": 1192,
+    "r2": 0.28,
+    "rank_corr": 0.51,
+    "top_fifth_found": 38,
+    "typical_miss": 2.1
+   },
+   "sequel": {
+    "titles": 1192,
+    "r2": 0.39,
+    "rank_corr": 0.59,
+    "top_fifth_found": 40,
+    "typical_miss": 2.0
+   }
+  },
+  "tags_counted": {
+   "titles": 1192,
+   "r2": 0.41,
+   "rank_corr": 0.62,
+   "top_fifth_found": 42,
+   "typical_miss": 2.0
+  },
+  "synopsis_length_and_credit": {
+   "titles": 1192,
+   "r2": 0.37,
+   "rank_corr": 0.63,
+   "top_fifth_found": 40,
+   "typical_miss": 2.0
+  },
+  "by_year": {
+   "2010": 0.42,
+   "2011": 0.38,
+   "2012": 0.41,
+   "2013": 0.41,
+   "2014": 0.3,
+   "2015": 0.37,
+   "2016": 0.42,
+   "2017": 0.39,
+   "2018": 0.4
+  },
+  "miss_p10_p90": [
+   -0.569,
+   0.629
+  ],
+  "titles": [
+   [
+    "Cobra The Animation",
+    2010,
+    26200,
+    6284
+   ],
+   [
+    "Chu-Bra!!",
+    2010,
+    71900,
+    40193
+   ],
+   [
+    "So Ra No Wo To",
+    2010,
+    54300,
+    122474
+   ],
+   [
+    "Ladies versus Butlers!",
+    2010,
+    145800,
+    146319
+   ],
+   [
+    "Omamori Himari",
+    2010,
+    112900,
+    177589
+   ],
+   [
+    "Baka to Test to Shoukanjuu",
+    2010,
+    184100,
+    454457
+   ],
+   [
+    "Dance in the Vampire Bund",
+    2010,
+    183600,
+    170199
+   ],
+   [
+    "Durarara!!",
+    2010,
+    202700,
+    901721
+   ],
+   [
+    "Hidamari Sketch x ☆☆☆",
+    2010,
+    76900,
+    21147
+   ],
+   [
+    "Ookamikakushi",
+    2010,
+    187600,
+    62168
+   ],
+   [
+    "Kemono no Souja Erin Recaps",
+    2010,
+    25900,
+    1960
+   ],
+   [
+    "Seikon no Qwaser",
+    2010,
+    192500,
+    226991
+   ],
+   [
+    "Hanamaru Youchien",
+    2010,
+    123700,
+    57231
+   ],
+   [
+    "Nodame Cantabile: Finale",
+    2010,
+    101400,
+    97932
+   ],
+   [
+    "Katanagatari",
+    2010,
+    46900,
+    355991
+   ],
+   [
+    "Heartcatch Precure!",
+    2010,
+    29300,
+    20414
+   ],
+   [
+    "Ikkitousen: Xtreme Xecutor",
+    2010,
+    82900,
+    38056
+   ],
+   [
+    "Shin Koihime†Musou: Otome Tairan",
+    2010,
+    24200,
+    16741
+   ],
+   [
+    "Heroman",
+    2010,
+    131000,
+    31300
+   ],
+   [
+    "Kaichou wa Maid-sama!",
+    2010,
+    139600,
+    653345
+   ],
+   [
+    "Ookiku Furikabutte: Natsu no Taikai-hen",
+    2010,
+    62700,
+    31921
+   ],
+   [
+    "Ring ni Kakero 1: Kage Dou-hen",
+    2010,
+    38800,
+    1147
+   ],
+   [
+    "B-gata H-kei",
+    2010,
+    89000,
+    284458
+   ],
+   [
+    "Angel Beats!",
+    2010,
+    107300,
+    1247282
+   ],
+   [
+    "Ichiban Ushiro no Daimaou",
+    2010,
+    86000,
+    331530
+   ],
+   [
+    "Major S6",
+    2010,
+    57600,
+    41466
+   ],
+   [
+    "Jewelpet Twinkle☆",
+    2010,
+    37400,
+    6780
+   ],
+   [
+    "Gokujou!! Mecha Mote Iinchou Second Collection",
+    2010,
+    72800,
+    1886
+   ],
+   [
+    "Hakuouki",
+    2010,
+    122100,
+    126013
+   ],
+   [
+    "Saikyou Bushouden: Sangoku Engi",
+    2010,
+    35600,
+    1896
+   ],
+   [
+    "Working!!",
+    2010,
+    120100,
+    303303
+   ],
+   [
+    "Giant Killing",
+    2010,
+    93900,
+    51876
+   ],
+   [
+    "Hime Chen! Otogi Chikku Idol Lilpri",
+    2010,
+    21500,
+    7798
+   ],
+   [
+    "Metal Fight Beyblade: Baku",
+    2010,
+    43300,
+    18753
+   ],
+   [
+    "Kiss x Sis (TV)",
+    2010,
+    65800,
+    354061
+   ],
+   [
+    "Arakawa Under the Bridge",
+    2010,
+    130000,
+    248213
+   ],
+   [
+    "Senkou no Night Raid",
+    2010,
+    91300,
+    36403
+   ],
+   [
+    "Mayoi Neko Overrun!",
+    2010,
+    144800,
+    105817
+   ],
+   [
+    "Rainbow: Nisha Rokubou no Shichinin",
+    2010,
+    75700,
+    247989
+   ],
+   [
+    "K-On!!",
+    2010,
+    177000,
+    396521
+   ],
+   [
+    "Uragiri wa Boku no Namae wo Shitteiru",
+    2010,
+    88500,
+    73476
+   ],
+   [
+    "Saraiya Goyou",
+    2010,
+    216600,
+    61146
+   ],
+   [
+    "Yojouhan Shinwa Taikei",
+    2010,
+    268400,
+    239592
+   ],
+   [
+    "Bakugan Battle Brawlers: Gundalian Invaders",
+    2010,
+    16800,
+    24066
+   ],
+   [
+    "Qin Shi Ming Yue: Zhu Zi Bai Jia",
+    2010,
+    8600,
+    922
+   ],
+   [
+    "Ookami-san to Shichinin no Nakama-tachi",
+    2010,
+    222600,
+    210189
+   ],
+   [
+    "Kuroshitsuji II",
+    2010,
+    68400,
+    353631
+   ],
+   [
+    "Densetsu no Yuusha no Densetsu",
+    2010,
+    70600,
+    212379
+   ],
+   [
+    "Amagami SS",
+    2010,
+    135900,
+    240377
+   ],
+   [
+    "Shukufuku no Campanella",
+    2010,
+    56400,
+    25512
+   ],
+   [
+    "Mitsudomoe",
+    2010,
+    91200,
+    80968
+   ],
+   [
+    "Sekirei: Pure Engagement",
+    2010,
+    153500,
+    171575
+   ],
+   [
+    "Seitokai Yakuindomo",
+    2010,
+    100400,
+    334975
+   ],
+   [
+    "Highschool of the Dead",
+    2010,
+    170100,
+    900207
+   ],
+   [
+    "Seikimatsu Occult Gakuin",
+    2010,
+    85900,
+    83560
+   ],
+   [
+    "Nurarihyon no Mago",
+    2010,
+    164600,
+    191354
+   ],
+   [
+    "Digimon Xros Wars",
+    2010,
+    30600,
+    32814
+   ],
+   [
+    "Strike Witches 2",
+    2010,
+    37400,
+    66552
+   ],
+   [
+    "Shiki",
+    2010,
+    271400,
+    392159
+   ],
+   [
+    "Asobi ni Iku yo!",
+    2010,
+    71000,
+    142152
+   ],
+   [
+    "Sengoku Basara Two",
+    2010,
+    79700,
+    55558
+   ],
+   [
+    "Hyakka Ryouran: Samurai Girls",
+    2010,
+    148900,
+    137360
+   ],
+   [
+    "Battle Spirits: Brave",
+    2010,
+    15800,
+    2399
+   ],
+   [
+    "Iron Man",
+    2010,
+    42000,
+    22090
+   ],
+   [
+    "Bakuman.",
+    2010,
+    169900,
+    406418
+   ],
+   [
+    "Sora no Otoshimono: Forte",
+    2010,
+    66500,
+    217201
+   ],
+   [
+    "MM!",
+    2010,
+    113000,
+    183085
+   ],
+   [
+    "Panty & Stocking with Garterbelt",
+    2010,
+    134600,
+    249140
+   ],
+   [
+    "Super Robot Taisen OG: The Inspector",
+    2010,
+    22900,
+    7457
+   ],
+   [
+    "Shinrei Tantei Yakumo",
+    2010,
+    116800,
+    103895
+   ],
+   [
+    "Tegamibachi Reverse",
+    2010,
+    107400,
+    48460
+   ],
+   [
+    "Ore no Imouto ga Konnani Kawaii Wake ga Nai",
+    2010,
+    105400,
+    487655
+   ],
+   [
+    "Star Driver: Kagayaki no Takuto",
+    2010,
+    175700,
+    88891
+   ],
+   [
+    "Yume-iro Pâtissière SP Professional",
+    2010,
+    126900,
+    28465
+   ],
+   [
+    "Yosuga no Sora: In Solitude, Where We Are Least Alone.",
+    2010,
+    90200,
+    288754
+   ],
+   [
+    "Hakuouki Hekketsuroku",
+    2010,
+    122100,
+    66978
+   ],
+   [
+    "Arakawa Under the Bridge x Bridge",
+    2010,
+    101700,
+    118779
+   ],
+   [
+    "Otome Youkai Zakuro",
+    2010,
+    101300,
+    88475
+   ],
+   [
+    "Shinryaku! Ika Musume",
+    2010,
+    95500,
+    138888
+   ],
+   [
+    "Motto To LOVE-Ru",
+    2010,
+    83000,
+    215772
+   ],
+   [
+    "Tantei Opera Milky Holmes",
+    2010,
+    218800,
+    36812
+   ],
+   [
+    "Kami nomi zo Shiru Sekai",
+    2010,
+    179400,
+    431407
+   ],
+   [
+    "Togainu no Chi",
+    2010,
+    85500,
+    68734
+   ],
+   [
+    "Soredemo Machi wa Mawatteiru",
+    2010,
+    109200,
+    44293
+   ],
+   [
+    "Toaru Majutsu no Index II",
+    2010,
+    147500,
+    298305
+   ],
+   [
+    "Fortune Arterial: Akai Yakusoku",
+    2010,
+    139000,
+    93526
+   ],
+   [
+    "Kuragehime",
+    2010,
+    104600,
+    156751
+   ],
+   [
+    "Rio: Rainbow Gate!",
+    2011,
+    32000,
+    30389
+   ],
+   [
+    "Wolverine",
+    2011,
+    74100,
+    19412
+   ],
+   [
+    "IS: Infinite Stratos",
+    2011,
+    89000,
+    411673
+   ],
+   [
+    "Yumekui Merry",
+    2011,
+    203200,
+    114570
+   ],
+   [
+    "Mahou Shoujo Madoka★Magica",
+    2011,
+    162400,
+    781975
+   ],
+   [
+    "Gosick",
+    2011,
+    305500,
+    366457
+   ],
+   [
+    "Freezing",
+    2011,
+    73900,
+    235772
+   ],
+   [
+    "Cardfight!! Vanguard",
+    2011,
+    28200,
+    36067
+   ],
+   [
+    "Mitsudomoe Zouryouchuu!",
+    2011,
+    110200,
+    35933
+   ],
+   [
+    "Beelzebub",
+    2011,
+    159600,
+    375105
+   ],
+   [
+    "Oniichan no Koto nanka Zenzen Suki ja Nai n da kara ne!!",
+    2011,
+    125500,
+    67609
+   ],
+   [
+    "Kore wa Zombie Desu ka?",
+    2011,
+    165800,
+    454581
+   ],
+   [
+    "Dragon Crisis!",
+    2011,
+    241900,
+    134004
+   ],
+   [
+    "Level E",
+    2011,
+    101500,
+    73687
+   ],
+   [
+    "Kimi ni Todoke 2nd Season",
+    2011,
+    104100,
+    269219
+   ],
+   [
+    "Hourou Musuko",
+    2011,
+    161800,
+    87742
+   ],
+   [
+    "Fractale",
+    2011,
+    49500,
+    70150
+   ],
+   [
+    "Suite Precure♪",
+    2011,
+    29000,
+    10576
+   ],
+   [
+    "X-Men",
+    2011,
+    119600,
+    20104
+   ],
+   [
+    "Dog Days",
+    2011,
+    67700,
+    144908
+   ],
+   [
+    "Hanasaku Iroha",
+    2011,
+    155200,
+    228107
+   ],
+   [
+    "Tiger & Bunny",
+    2011,
+    286100,
+    162364
+   ],
+   [
+    "Toriko",
+    2011,
+    46100,
+    85509
+   ],
+   [
+    "Nichijou",
+    2011,
+    297400,
+    497276
+   ],
+   [
+    "Metal Fight Beyblade 4D",
+    2011,
+    47300,
+    16228
+   ],
+   [
+    "Digimon Xros Wars: Aku no Death General to Nanatsu no Oukoku",
+    2011,
+    24900,
+    18725
+   ],
+   [
+    "Oretachi ni Tsubasa wa Nai: Under the Innocent Sky.",
+    2011,
+    125100,
+    69585
+   ],
+   [
+    "Gintama'",
+    2011,
+    98400,
+    278110
+   ],
+   [
+    "Shouwa Monogatari",
+    2011,
+    36700,
+    4632
+   ],
+   [
+    "Sengoku Otome: Momoiro Paradox",
+    2011,
+    38200,
+    36343
+   ],
+   [
+    "Steins;Gate",
+    2011,
+    92500,
+    1331710
+   ],
+   [
+    "Gyakkyou Burai Kaiji: Hakairoku-hen",
+    2011,
+    144900,
+    109531
+   ],
+   [
+    "SKET Dance",
+    2011,
+    77000,
+    155604
+   ],
+   [
+    "Hyouge Mono",
+    2011,
+    96200,
+    18488
+   ],
+   [
+    "Dororon Enma-kun Meeramera",
+    2011,
+    351900,
+    14305
+   ],
+   [
+    "Maria†Holic Alive",
+    2011,
+    161200,
+    51942
+   ],
+   [
+    "A-Channel",
+    2011,
+    112100,
+    80476
+   ],
+   [
+    "Softenni",
+    2011,
+    104700,
+    19615
+   ],
+   [
+    "Sekaiichi Hatsukoi",
+    2011,
+    188800,
+    143425
+   ],
+   [
+    "Pretty Rhythm: Aurora Dream",
+    2011,
+    45700,
+    14046
+   ],
+   [
+    "Jewelpet Sunshine",
+    2011,
+    37500,
+    3231
+   ],
+   [
+    "Ring ni Kakero 1: Sekai Taikai-hen",
+    2011,
+    29600,
+    930
+   ],
+   [
+    "Astarotte no Omocha!",
+    2011,
+    117800,
+    109392
+   ],
+   [
+    "Yu☆Gi☆Oh! Zexal",
+    2011,
+    103900,
+    40870
+   ],
+   [
+    "Hoshizora e Kakaru Hashi",
+    2011,
+    98000,
+    128078
+   ],
+   [
+    "Seikon no Qwaser II",
+    2011,
+    205000,
+    97049
+   ],
+   [
+    "Kami nomi zo Shiru Sekai II",
+    2011,
+    238400,
+    281867
+   ],
+   [
+    "Hidan no Aria",
+    2011,
+    292500,
+    267310
+   ],
+   [
+    "Denpa Onna to Seishun Otoko",
+    2011,
+    139600,
+    221754
+   ],
+   [
+    "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
+    2011,
+    127800,
+    849794
+   ],
+   [
+    "C: The Money of Soul and Possibility Control",
+    2011,
+    206400,
+    223965
+   ],
+   [
+    "Deadman Wonderland",
+    2011,
+    238700,
+    766875
+   ],
+   [
+    "Ao no Exorcist",
+    2011,
+    169500,
+    1085158
+   ],
+   [
+    "Moshidora",
+    2011,
+    52000,
+    18696
+   ],
+   [
+    "Inazuma Eleven Go",
+    2011,
+    52000,
+    39398
+   ],
+   [
+    "Blade",
+    2011,
+    96000,
+    20167
+   ],
+   [
+    "Ro-Kyu-Bu!",
+    2011,
+    97900,
+    65221
+   ],
+   [
+    "Kamisama no Memochou",
+    2011,
+    264500,
+    184205
+   ],
+   [
+    "Nurarihyon no Mago: Sennen Makyou",
+    2011,
+    149400,
+    116520
+   ],
+   [
+    "Sacred Seven",
+    2011,
+    166800,
+    63159
+   ],
+   [
+    "Uta no☆Prince-sama♪ Maji Love 1000%",
+    2011,
+    120700,
+    146027
+   ],
+   [
+    "Ikoku Meiro no Croisée The Animation",
+    2011,
+    53500,
+    48455
+   ],
+   [
+    "Kaitou Tenshi Twin Angel: Kyun Kyun☆Tokimeki Paradise!!",
+    2011,
+    58800,
+    6651
+   ],
+   [
+    "Natsume Yuujinchou San",
+    2011,
+    178200,
+    168440
+   ],
+   [
+    "Yuru Yuri",
+    2011,
+    96900,
+    241145
+   ],
+   [
+    "Kamisama Dolls",
+    2011,
+    188300,
+    60117
+   ],
+   [
+    "Baka to Test to Shoukanjuu Ni!",
+    2011,
+    283200,
+    273371
+   ],
+   [
+    "Mayo Chiki!",
+    2011,
+    165600,
+    322758
+   ],
+   [
+    "No.6",
+    2011,
+    162000,
+    262723
+   ],
+   [
+    "Usagi Drop",
+    2011,
+    113800,
+    329959
+   ],
+   [
+    "The iDOLM@STER",
+    2011,
+    85500,
+    117109
+   ],
+   [
+    "Blood-C",
+    2011,
+    261300,
+    196530
+   ],
+   [
+    "Mawaru Penguindrum",
+    2011,
+    276500,
+    221240
+   ],
+   [
+    "Itsuka Tenma no Kuro Usagi",
+    2011,
+    256300,
+    104421
+   ],
+   [
+    "Nekogami Yaoyorozu",
+    2011,
+    116400,
+    16346
+   ],
+   [
+    "R-15",
+    2011,
+    168300,
+    73987
+   ],
+   [
+    "Manyuu Hikenchou",
+    2011,
+    100600,
+    51599
+   ],
+   [
+    "Dantalian no Shoka",
+    2011,
+    200600,
+    115123
+   ],
+   [
+    "Battle Spirits: Heroes",
+    2011,
+    18100,
+    1383
+   ],
+   [
+    "Shinryaku!? Ika Musume",
+    2011,
+    93100,
+    67422
+   ],
+   [
+    "Bakuman. 2nd Season",
+    2011,
+    177600,
+    244849
+   ],
+   [
+    "Working'!!",
+    2011,
+    131700,
+    187178
+   ],
+   [
+    "C³",
+    2011,
+    205200,
+    142071
+   ],
+   [
+    "Phi Brain: Kami no Puzzle",
+    2011,
+    127100,
+    86726
+   ],
+   [
+    "Fate/Zero",
+    2011,
+    101800,
+    845166
+   ],
+   [
+    "Maji de Watashi ni Koi Shinasai!",
+    2011,
+    136000,
+    193786
+   ],
+   [
+    "Kyoukaisenjou no Horizon",
+    2011,
+    102700,
+    136382
+   ],
+   [
+    "Hunter x Hunter (2011)",
+    2011,
+    184400,
+    1052761
+   ],
+   [
+    "Digimon Xros Wars: Toki wo Kakeru Shounen Hunter-tachi",
+    2011,
+    24900,
+    17779
+   ],
+   [
+    "Tamayura: Hitotose",
+    2011,
+    80400,
+    34768
+   ],
+   [
+    "Kimi to Boku.",
+    2011,
+    183700,
+    126957
+   ],
+   [
+    "Maken-Ki!",
+    2011,
+    150900,
+    177288
+   ],
+   [
+    "Mashiro-iro Symphony: The Color of Lovers",
+    2011,
+    253600,
+    114927
+   ],
+   [
+    "Chihayafuru",
+    2011,
+    96200,
+    273680
+   ],
+   [
+    "Persona 4 the Animation",
+    2011,
+    117500,
+    190960
+   ],
+   [
+    "Boku wa Tomodachi ga Sukunai",
+    2011,
+    159200,
+    531252
+   ],
+   [
+    "Shakugan no Shana III (Final)",
+    2011,
+    236900,
+    184089
+   ],
+   [
+    "Sekaiichi Hatsukoi 2",
+    2011,
+    136700,
+    105160
+   ],
+   [
+    "Ben-To",
+    2011,
+    97700,
+    231978
+   ],
+   [
+    "Mirai Nikki",
+    2011,
+    524900,
+    1205275
+   ],
+   [
+    "Mobile Suit Gundam AGE",
+    2011,
+    51500,
+    23653
+   ],
+   [
+    "Guilty Crown",
+    2011,
+    149800,
+    781239
+   ],
+   [
+    "UN-GO",
+    2011,
+    134900,
+    116619
+   ],
+   [
+    "Last Exile: Ginyoku no Fam",
+    2011,
+    69800,
+    36625
+   ],
+   [
+    "Natsume Yuujinchou Shi",
+    2012,
+    145300,
+    161039
+   ],
+   [
+    "Tantei Opera Milky Holmes Dai 2 Maku",
+    2012,
+    159900,
+    15045
+   ],
+   [
+    "Shin Tennis no Ouji-sama",
+    2012,
+    100300,
+    42482
+   ],
+   [
+    "Kill Me Baby",
+    2012,
+    128400,
+    84323
+   ],
+   [
+    "Amagami SS+ Plus",
+    2012,
+    155600,
+    110819
+   ],
+   [
+    "High School DxD",
+    2012,
+    111000,
+    751363
+   ],
+   [
+    "Senki Zesshou Symphogear",
+    2012,
+    60100,
+    83242
+   ],
+   [
+    "Zero no Tsukaima F",
+    2012,
+    127500,
+    281920
+   ],
+   [
+    "Area no Kishi",
+    2012,
+    65400,
+    53424
+   ],
+   [
+    "Mouretsu Pirates",
+    2012,
+    58900,
+    61453
+   ],
+   [
+    "Rinne no Lagrange",
+    2012,
+    72600,
+    52671
+   ],
+   [
+    "Brave 10",
+    2012,
+    44300,
+    117025
+   ],
+   [
+    "Nisemonogatari",
+    2012,
+    224700,
+    455598
+   ],
+   [
+    "Aquarion Evol",
+    2012,
+    70100,
+    85383
+   ],
+   [
+    "Another",
+    2012,
+    389400,
+    952103
+   ],
+   [
+    "Ano Natsu de Matteru",
+    2012,
+    135400,
+    259468
+   ],
+   [
+    "Danshi Koukousei no Nichijou",
+    2012,
+    90500,
+    470650
+   ],
+   [
+    "Papa no Iukoto wo Kikinasai!",
+    2012,
+    220200,
+    143822
+   ],
+   [
+    "Inu x Boku SS",
+    2012,
+    167600,
+    337002
+   ],
+   [
+    "Thermae Romae",
+    2012,
+    67100,
+    18165
+   ],
+   [
+    "Xia Lan",
+    2012,
+    24600,
+    270
+   ],
+   [
+    "Black★Rock Shooter (TV)",
+    2012,
+    29900,
+    275548
+   ],
+   [
+    "Smile Precure!",
+    2012,
+    23700,
+    18840
+   ],
+   [
+    "Ozma",
+    2012,
+    72600,
+    13322
+   ],
+   [
+    "Ginga e Kickoff!!",
+    2012,
+    51100,
+    17442
+   ],
+   [
+    "Uchuu Kyoudai",
+    2012,
+    53400,
+    122984
+   ],
+   [
+    "Hiiro no Kakera",
+    2012,
+    133900,
+    81304
+   ],
+   [
+    "Kimi to Boku. 2",
+    2012,
+    186800,
+    63315
+   ],
+   [
+    "Zetman",
+    2012,
+    71100,
+    97382
+   ],
+   [
+    "Queen's Blade: Rebellion",
+    2012,
+    14300,
+    31423
+   ],
+   [
+    "Naruto SD: Rock Lee no Seishun Full-Power Ninden",
+    2012,
+    170000,
+    50071
+   ],
+   [
+    "Arashi no Yoru ni: Himitsu no Tomodachi",
+    2012,
+    18200,
+    2104
+   ],
+   [
+    "Kore wa Zombie Desu ka? of the Dead",
+    2012,
+    111200,
+    279017
+   ],
+   [
+    "Medaka Box",
+    2012,
+    140300,
+    175910
+   ],
+   [
+    "Shirokuma Cafe",
+    2012,
+    148900,
+    65819
+   ],
+   [
+    "Lupin the Third: Mine Fujiko to Iu Onna",
+    2012,
+    39400,
+    40452
+   ],
+   [
+    "Sankarea",
+    2012,
+    211600,
+    378403
+   ],
+   [
+    "Natsu-iro Kiseki",
+    2012,
+    103500,
+    35083
+   ],
+   [
+    "Acchi Kocchi (TV)",
+    2012,
+    123100,
+    212672
+   ],
+   [
+    "Sengoku Collection",
+    2012,
+    88100,
+    20086
+   ],
+   [
+    "Accel World",
+    2012,
+    128400,
+    515275
+   ],
+   [
+    "Pretty Rhythm: Dear My Future",
+    2012,
+    27000,
+    5417
+   ],
+   [
+    "Jewelpet Kira☆Deco!",
+    2012,
+    30000,
+    2428
+   ],
+   [
+    "Fate/Zero 2nd Season",
+    2012,
+    87700,
+    633594
+   ],
+   [
+    "Kuroko no Basket",
+    2012,
+    85100,
+    614684
+   ],
+   [
+    "Nazo no Kanojo X",
+    2012,
+    124300,
+    163679
+   ],
+   [
+    "Phi Brain: Kami no Puzzle - Orpheus Order-hen",
+    2012,
+    76600,
+    39335
+   ],
+   [
+    "Cardfight!! Vanguard: Asia Circuit-hen",
+    2012,
+    17000,
+    16481
+   ],
+   [
+    "Saki Achiga-hen: Episode of Side-A",
+    2012,
+    70600,
+    28510
+   ],
+   [
+    "Tasogare Otome x Amnesia",
+    2012,
+    341200,
+    270355
+   ],
+   [
+    "Haiyore! Nyaruko-san",
+    2012,
+    159400,
+    243705
+   ],
+   [
+    "Jormungand",
+    2012,
+    137600,
+    225965
+   ],
+   [
+    "Shining Hearts: Shiawase no Pan",
+    2012,
+    68700,
+    35044
+   ],
+   [
+    "Eureka Seven AO",
+    2012,
+    138700,
+    75403
+   ],
+   [
+    "Sakamichi no Apollon",
+    2012,
+    105600,
+    235523
+   ],
+   [
+    "Tsuritama",
+    2012,
+    63700,
+    125596
+   ],
+   [
+    "Inazuma Eleven Go: Chrono Stone",
+    2012,
+    29100,
+    27038
+   ],
+   [
+    "Hyouka",
+    2012,
+    301600,
+    686099
+   ],
+   [
+    "AKB0048",
+    2012,
+    45900,
+    49593
+   ],
+   [
+    "Ninja Hattori-kun (2012)",
+    2012,
+    59200,
+    854
+   ],
+   [
+    "Kingdom",
+    2012,
+    76300,
+    97155
+   ],
+   [
+    "Arcana Famiglia",
+    2012,
+    192800,
+    151297
+   ],
+   [
+    "Tari Tari",
+    2012,
+    132900,
+    116975
+   ],
+   [
+    "Jinrui wa Suitai Shimashita",
+    2012,
+    119500,
+    139804
+   ],
+   [
+    "Muv-Luv Alternative: Total Eclipse",
+    2012,
+    60500,
+    73175
+   ],
+   [
+    "Yuru Yuri♪♪",
+    2012,
+    75100,
+    130757
+   ],
+   [
+    "Chouyaku Hyakuninisshu: Uta Koi.",
+    2012,
+    76800,
+    21508
+   ],
+   [
+    "Binbougami ga!",
+    2012,
+    168000,
+    173331
+   ],
+   [
+    "Koi to Senkyo to Chocolate",
+    2012,
+    209400,
+    148020
+   ],
+   [
+    "Campione!: Matsurowanu Kamigami to Kamigoroshi no Maou",
+    2012,
+    108000,
+    250625
+   ],
+   [
+    "Dakara Boku wa, H ga Dekinai.",
+    2012,
+    189600,
+    282748
+   ],
+   [
+    "Joshiraku",
+    2012,
+    187700,
+    81973
+   ],
+   [
+    "Hagure Yuusha no Aesthetica",
+    2012,
+    205600,
+    267643
+   ],
+   [
+    "Kono Naka ni Hitori, Imouto ga Iru!",
+    2012,
+    188500,
+    147776
+   ],
+   [
+    "Moyashimon Returns",
+    2012,
+    81700,
+    20585
+   ],
+   [
+    "Natsuyuki Rendezvous",
+    2012,
+    159300,
+    58415
+   ],
+   [
+    "Dog Days'",
+    2012,
+    46700,
+    79400
+   ],
+   [
+    "Sword Art Online",
+    2012,
+    134000,
+    1657823
+   ],
+   [
+    "Kokoro Connect",
+    2012,
+    317000,
+    498307
+   ],
+   [
+    "Rinne no Lagrange Season 2",
+    2012,
+    52200,
+    23364
+   ],
+   [
+    "Kyoukaisenjou no Horizon II",
+    2012,
+    98100,
+    65367
+   ],
+   [
+    "Oda Nobuna no Yabou",
+    2012,
+    120200,
+    212406
+   ],
+   [
+    "Hakuouki Reimeiroku",
+    2012,
+    118300,
+    42594
+   ],
+   [
+    "Battle Spirits: Sword Eyes",
+    2012,
+    11000,
+    1677
+   ],
+   [
+    "Shinsekai yori",
+    2012,
+    236000,
+    514093
+   ],
+   [
+    "Hiiro no Kakera Dai Ni Shou",
+    2012,
+    133900,
+    38357
+   ],
+   [
+    "Qin Shi Ming Yue: Wanli Changcheng",
+    2012,
+    5100,
+    899
+   ],
+   [
+    "Tonari no Kaibutsu-kun",
+    2012,
+    148600,
+    591503
+   ],
+   [
+    "Kamisama Hajimemashita",
+    2012,
+    47900,
+    331324
+   ],
+   [
+    "Chousoku Henkei Gyrozetter",
+    2012,
+    96500,
+    4215
+   ],
+   [
+    "Btooom!",
+    2012,
+    251300,
+    566229
+   ],
+   [
+    "Hayate no Gotoku! Can't Take My Eyes Off You",
+    2012,
+    268200,
+    41766
+   ],
+   [
+    "Chuunibyou demo Koi ga Shitai!",
+    2012,
+    540600,
+    715184
+   ],
+   [
+    "Gintama': Enchousen",
+    2012,
+    71000,
+    166446
+   ],
+   [
+    "Hidamari Sketch x Honeycomb",
+    2012,
+    130900,
+    17569
+   ],
+   [
+    "Zetsuen no Tempest",
+    2012,
+    600000,
+    411231
+   ],
+   [
+    "Oniichan dakedo Ai sae Areba Kankeinai yo ne!",
+    2012,
+    196200,
+    196079
+   ],
+   [
+    "Busou Shinki",
+    2012,
+    30700,
+    31439
+   ],
+   [
+    "K",
+    2012,
+    218700,
+    484824
+   ],
+   [
+    "Bakuman. 3rd Season",
+    2012,
+    174100,
+    225576
+   ],
+   [
+    "Little Busters!",
+    2012,
+    173000,
+    202842
+   ],
+   [
+    "To LOVE-Ru Darkness",
+    2012,
+    96800,
+    233377
+   ],
+   [
+    "JoJo no Kimyou na Bouken (TV)",
+    2012,
+    101700,
+    579147
+   ],
+   [
+    "Code:Breaker",
+    2012,
+    293700,
+    215894
+   ],
+   [
+    "Sukitte Ii na yo.",
+    2012,
+    87700,
+    379859
+   ],
+   [
+    "Magi: The Labyrinth of Magic",
+    2012,
+    111800,
+    599813
+   ],
+   [
+    "Yu☆Gi☆Oh! Zexal Second",
+    2012,
+    68300,
+    21348
+   ],
+   [
+    "Ixion Saga DT",
+    2012,
+    76200,
+    82595
+   ],
+   [
+    "Aikatsu!",
+    2012,
+    70800,
+    27727
+   ],
+   [
+    "Sakura-sou no Pet na Kanojo",
+    2012,
+    297800,
+    705020
+   ],
+   [
+    "Girls & Panzer",
+    2012,
+    32500,
+    183680
+   ],
+   [
+    "Jormungand: Perfect Order",
+    2012,
+    98900,
+    129296
+   ],
+   [
+    "Medaka Box Abnormal",
+    2012,
+    140300,
+    103497
+   ],
+   [
+    "Robotics;Notes",
+    2012,
+    95300,
+    145630
+   ],
+   [
+    "Psycho-Pass",
+    2012,
+    149300,
+    955173
+   ],
+   [
+    "Initial D Fifth Stage",
+    2012,
+    40000,
+    65953
+   ],
+   [
+    "Nekomonogatari: Kuro",
+    2012,
+    220700,
+    329619
+   ],
+   [
+    "Cuticle Tantei Inaba",
+    2013,
+    216000,
+    74016
+   ],
+   [
+    "D.C.III: Da Capo III",
+    2013,
+    96400,
+    22998
+   ],
+   [
+    "Maoyuu Maou Yuusha",
+    2013,
+    170100,
+    291292
+   ],
+   [
+    "Minami-ke Tadaima",
+    2013,
+    142200,
+    43944
+   ],
+   [
+    "Ore no Kanojo to Osananajimi ga Shuraba Sugiru",
+    2013,
+    295200,
+    299096
+   ],
+   [
+    "AKB0048: Next Stage",
+    2013,
+    36800,
+    29405
+   ],
+   [
+    "Love Live! School Idol Project",
+    2013,
+    37300,
+    289766
+   ],
+   [
+    "Senran Kagura",
+    2013,
+    77700,
+    94942
+   ],
+   [
+    "Hakkenden: Touhou Hakken Ibun",
+    2013,
+    141900,
+    85467
+   ],
+   [
+    "Amnesia",
+    2013,
+    176700,
+    200425
+   ],
+   [
+    "Zettai Karen Children: The Unlimited - Hyoubu Kyousuke",
+    2013,
+    273200,
+    100398
+   ],
+   [
+    "Bakumatsu Gijinden Roman",
+    2013,
+    6800,
+    9344
+   ],
+   [
+    "GJ-bu",
+    2013,
+    179300,
+    130627
+   ],
+   [
+    "Tamako Market",
+    2013,
+    323600,
+    223397
+   ],
+   [
+    "Vividred Operation",
+    2013,
+    104600,
+    56934
+   ],
+   [
+    "Sasami-san@Ganbaranai",
+    2013,
+    303300,
+    69629
+   ],
+   [
+    "Boku wa Tomodachi ga Sukunai Next",
+    2013,
+    261200,
+    351660
+   ],
+   [
+    "Kotoura-san",
+    2013,
+    105400,
+    218168
+   ],
+   [
+    "Chihayafuru 2",
+    2013,
+    67200,
+    146627
+   ],
+   [
+    "Mondaiji-tachi ga Isekai kara Kuru Sou Desu yo?",
+    2013,
+    189000,
+    385072
+   ],
+   [
+    "Cardfight!! Vanguard: Link Joker-hen",
+    2013,
+    21900,
+    14021
+   ],
+   [
+    "Dokidoki! Precure",
+    2013,
+    24300,
+    12624
+   ],
+   [
+    "Uta no☆Prince-sama♪ Maji Love 2000%",
+    2013,
+    102900,
+    83963
+   ],
+   [
+    "RDG: Red Data Girl",
+    2013,
+    89500,
+    88962
+   ],
+   [
+    "Hataraku Maou-sama!",
+    2013,
+    354500,
+    808817
+   ],
+   [
+    "Ginga Kikoutai Majestic Prince",
+    2013,
+    50400,
+    45971
+   ],
+   [
+    "Karneval (TV)",
+    2013,
+    175000,
+    154301
+   ],
+   [
+    "Dansai Bunri no Crime Edge",
+    2013,
+    145200,
+    85331
+   ],
+   [
+    "Yahari Ore no Seishun Love Comedy wa Machigatteiru.",
+    2013,
+    327100,
+    683483
+   ],
+   [
+    "Hyakka Ryouran: Samurai Bride",
+    2013,
+    142000,
+    74648
+   ],
+   [
+    "Aku no Hana",
+    2013,
+    412400,
+    135235
+   ],
+   [
+    "Photokano",
+    2013,
+    182200,
+    80039
+   ],
+   [
+    "Devil Survivor 2 The Animation",
+    2013,
+    80200,
+    137760
+   ],
+   [
+    "Date A Live",
+    2013,
+    98300,
+    556222
+   ],
+   [
+    "Pretty Rhythm: Rainbow Live",
+    2013,
+    21500,
+    8077
+   ],
+   [
+    "Jewelpet Happiness",
+    2013,
+    26500,
+    2151
+   ],
+   [
+    "Zettai Bouei Leviathan",
+    2013,
+    65600,
+    23479
+   ],
+   [
+    "Ore no Imouto ga Konnani Kawaii Wake ga Nai.",
+    2013,
+    259300,
+    306429
+   ],
+   [
+    "Shingeki no Kyojin",
+    2013,
+    293500,
+    1754979
+   ],
+   [
+    "Suisei no Gargantia",
+    2013,
+    55600,
+    251411
+   ],
+   [
+    "Battle Spirits: Sword Eyes Gekitouden",
+    2013,
+    11000,
+    1145
+   ],
+   [
+    "Haiyore! Nyaruko-san W",
+    2013,
+    175700,
+    128599
+   ],
+   [
+    "Mushibugyou",
+    2013,
+    79000,
+    62950
+   ],
+   [
+    "Arata Kangatari",
+    2013,
+    71500,
+    54792
+   ],
+   [
+    "Hayate no Gotoku! Cuties",
+    2013,
+    305700,
+    33514
+   ],
+   [
+    "Yuyushiki",
+    2013,
+    137300,
+    77751
+   ],
+   [
+    "Toaru Kagaku no Railgun S",
+    2013,
+    191200,
+    224991
+   ],
+   [
+    "Kakumeiki Valvrave",
+    2013,
+    47500,
+    130306
+   ],
+   [
+    "Hentai Ouji to Warawanai Neko.",
+    2013,
+    308400,
+    318812
+   ],
+   [
+    "Inazuma Eleven Go: Galaxy",
+    2013,
+    29800,
+    22326
+   ],
+   [
+    "Kingdom 2nd Season",
+    2013,
+    54900,
+    58726
+   ],
+   [
+    "Brothers Conflict",
+    2013,
+    85600,
+    114489
+   ],
+   [
+    "Inu to Hasami wa Tsukaiyou",
+    2013,
+    264600,
+    98702
+   ],
+   [
+    "Tamayura: More Aggressive",
+    2013,
+    51000,
+    15068
+   ],
+   [
+    "Gifuu Doudou!!: Kanetsugu to Keiji",
+    2013,
+    61300,
+    6679
+   ],
+   [
+    "Free!",
+    2013,
+    132100,
+    434475
+   ],
+   [
+    "Senki Zesshou Symphogear G",
+    2013,
+    61800,
+    42926
+   ],
+   [
+    "Ro-Kyu-Bu! SS",
+    2013,
+    98800,
+    29733
+   ],
+   [
+    "Love Lab",
+    2013,
+    142700,
+    136161
+   ],
+   [
+    "Danganronpa: Kibou no Gakuen to Zetsubou no Koukousei The Animation",
+    2013,
+    194100,
+    525383
+   ],
+   [
+    "Stella Jogakuin Koutou-ka C³-bu",
+    2013,
+    109300,
+    46285
+   ],
+   [
+    "Rozen Maiden (2013)",
+    2013,
+    91400,
+    60954
+   ],
+   [
+    "Servant x Service",
+    2013,
+    153400,
+    144291
+   ],
+   [
+    "Kitakubu Katsudou Kiroku",
+    2013,
+    120600,
+    39422
+   ],
+   [
+    "Kiniro Mosaic",
+    2013,
+    106700,
+    134199
+   ],
+   [
+    "Genei wo Kakeru Taiyou",
+    2013,
+    78000,
+    43941
+   ],
+   [
+    "High School DxD New",
+    2013,
+    208200,
+    511511
+   ],
+   [
+    "Fantasista Doll",
+    2013,
+    49800,
+    22916
+   ],
+   [
+    "Kamisama no Inai Nichiyoubi",
+    2013,
+    273400,
+    172241
+   ],
+   [
+    "Monogatari Series: Second Season",
+    2013,
+    352400,
+    397172
+   ],
+   [
+    "Uchouten Kazoku",
+    2013,
+    141400,
+    120682
+   ],
+   [
+    "Hakkenden: Touhou Hakken Ibun 2nd Season",
+    2013,
+    101800,
+    47725
+   ],
+   [
+    "Genshiken Nidaime",
+    2013,
+    141100,
+    39953
+   ],
+   [
+    "Blood Lad",
+    2013,
+    209100,
+    425517
+   ],
+   [
+    "Makai Ouji: Devils and Realist",
+    2013,
+    70700,
+    85035
+   ],
+   [
+    "Kami nomi zo Shiru Sekai: Megami-hen",
+    2013,
+    230700,
+    229655
+   ],
+   [
+    "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!",
+    2013,
+    193500,
+    430133
+   ],
+   [
+    "Choujigen Game Neptune The Animation",
+    2013,
+    74200,
+    118388
+   ],
+   [
+    "Gin no Saji",
+    2013,
+    204800,
+    193534
+   ],
+   [
+    "Fate/kaleid liner Prisma☆Illya",
+    2013,
+    144600,
+    178673
+   ],
+   [
+    "Kimi no Iru Machi",
+    2013,
+    237800,
+    103888
+   ],
+   [
+    "Gatchaman Crowds",
+    2013,
+    40900,
+    150126
+   ],
+   [
+    "Diabolik Lovers",
+    2013,
+    104400,
+    183690
+   ],
+   [
+    "Saikyou Ginga Ultimate Zero: Battle Spirits",
+    2013,
+    11500,
+    1208
+   ],
+   [
+    "Coppelion",
+    2013,
+    162700,
+    98024
+   ],
+   [
+    "Gaist Crusher",
+    2013,
+    90800,
+    1798
+   ],
+   [
+    "Nagi no Asu kara",
+    2013,
+    195800,
+    383686
+   ],
+   [
+    "Kyoukai no Kanata",
+    2013,
+    655600,
+    657517
+   ],
+   [
+    "Golden Time",
+    2013,
+    235700,
+    510493
+   ],
+   [
+    "Freezing Vibration",
+    2013,
+    66100,
+    121159
+   ],
+   [
+    "IS: Infinite Stratos 2",
+    2013,
+    74800,
+    246622
+   ],
+   [
+    "Strike the Blood",
+    2013,
+    246300,
+    405376
+   ],
+   [
+    "Kill la Kill",
+    2013,
+    137900,
+    980779
+   ],
+   [
+    "Outbreak Company",
+    2013,
+    151600,
+    235349
+   ],
+   [
+    "Log Horizon",
+    2013,
+    58000,
+    695241
+   ],
+   [
+    "Little Busters!: Refrain",
+    2013,
+    178000,
+    114217
+   ],
+   [
+    "Yuusha ni Narenakatta Ore wa Shibushibu Shuushoku wo Ketsui Shimashita.",
+    2013,
+    271200,
+    198632
+   ],
+   [
+    "Sekai de Ichiban Tsuyoku Naritai!",
+    2013,
+    85200,
+    37685
+   ],
+   [
+    "Phi Brain: Kami no Puzzle - Shukuteki! Rätsel-hen",
+    2013,
+    72200,
+    28443
+   ],
+   [
+    "Kuroko no Basket 2nd Season",
+    2013,
+    73400,
+    450574
+   ],
+   [
+    "Magi: The Kingdom of Magic",
+    2013,
+    90000,
+    489726
+   ],
+   [
+    "White Album 2",
+    2013,
+    92900,
+    159640
+   ],
+   [
+    "Yozakura Quartet: Hana no Uta",
+    2013,
+    114900,
+    93411
+   ],
+   [
+    "Diamond no Ace",
+    2013,
+    116100,
+    141693
+   ],
+   [
+    "Hajime no Ippo: Rising",
+    2013,
+    89200,
+    137838
+   ],
+   [
+    "Machine-Doll wa Kizutsukanai",
+    2013,
+    172500,
+    225103
+   ],
+   [
+    "Gingitsune",
+    2013,
+    133500,
+    45252
+   ],
+   [
+    "Walkure Romanze",
+    2013,
+    105400,
+    92133
+   ],
+   [
+    "Meganebu!",
+    2013,
+    43500,
+    26716
+   ],
+   [
+    "Gundam Build Fighters",
+    2013,
+    66000,
+    50399
+   ],
+   [
+    "Non Non Biyori",
+    2013,
+    183000,
+    240148
+   ],
+   [
+    "Yowamushi Pedal",
+    2013,
+    33400,
+    150992
+   ],
+   [
+    "Aoki Hagane no Arpeggio: Ars Nova",
+    2013,
+    123600,
+    120415
+   ],
+   [
+    "Tokyo Ravens",
+    2013,
+    197600,
+    303742
+   ],
+   [
+    "BlazBlue: Alter Memory",
+    2013,
+    70100,
+    72293
+   ],
+   [
+    "Kakumeiki Valvrave 2nd Season",
+    2013,
+    36100,
+    74997
+   ],
+   [
+    "Ore no Nounai Sentakushi ga, Gakuen Love Comedy wo Zenryoku de Jama Shiteiru",
+    2013,
+    216700,
+    287058
+   ],
+   [
+    "Kyousou Giga (TV)",
+    2013,
+    27600,
+    124136
+   ],
+   [
+    "Samurai Flamenco",
+    2013,
+    299700,
+    105154
+   ],
+   [
+    "Galilei Donna",
+    2013,
+    95000,
+    47009
+   ],
+   [
+    "Saikin, Imouto no Yousu ga Chotto Okashiinda ga.",
+    2014,
+    122000,
+    118220
+   ],
+   [
+    "Future Card Buddyfight",
+    2014,
+    14400,
+    6092
+   ],
+   [
+    "Seitokai Yakuindomo*",
+    2014,
+    150900,
+    167260
+   ],
+   [
+    "Nobunagun",
+    2014,
+    185400,
+    55794
+   ],
+   [
+    "Space☆Dandy",
+    2014,
+    82500,
+    216068
+   ],
+   [
+    "Noragami",
+    2014,
+    250300,
+    1125472
+   ],
+   [
+    "Witch Craft Works",
+    2014,
+    125500,
+    185258
+   ],
+   [
+    "Saki Zenkoku-hen",
+    2014,
+    81600,
+    26033
+   ],
+   [
+    "Toaru Hikuushi e no Koiuta",
+    2014,
+    74000,
+    77968
+   ],
+   [
+    "SoniAni: Super Sonico The Animation",
+    2014,
+    64100,
+    63243
+   ],
+   [
+    "Nobunaga the Fool",
+    2014,
+    10900,
+    80681
+   ],
+   [
+    "Buddy Complex",
+    2014,
+    61400,
+    64053
+   ],
+   [
+    "D-Frag!",
+    2014,
+    80500,
+    266633
+   ],
+   [
+    "Hamatora The Animation",
+    2014,
+    190000,
+    211774
+   ],
+   [
+    "Chuunibyou demo Koi ga Shitai! Ren",
+    2014,
+    754100,
+    386458
+   ],
+   [
+    "Mikakunin de Shinkoukei",
+    2014,
+    163800,
+    239936
+   ],
+   [
+    "Gin no Saji 2nd Season",
+    2014,
+    151400,
+    104070
+   ],
+   [
+    "Mahou Sensou",
+    2014,
+    217500,
+    169904
+   ],
+   [
+    "Sakura Trick",
+    2014,
+    173200,
+    175585
+   ],
+   [
+    "Hoozuki no Reitetsu",
+    2014,
+    145900,
+    89318
+   ],
+   [
+    "Z/X: Ignition",
+    2014,
+    7900,
+    34278
+   ],
+   [
+    "Nourin",
+    2014,
+    345200,
+    124215
+   ],
+   [
+    "Nisekoi",
+    2014,
+    209500,
+    651656
+   ],
+   [
+    "Wake Up, Girls!",
+    2014,
+    81300,
+    42029
+   ],
+   [
+    "Sekai Seifuku: Bouryaku no Zvezda",
+    2014,
+    117000,
+    106758
+   ],
+   [
+    "Wizard Barristers: Benmashi Cecil",
+    2014,
+    67900,
+    48626
+   ],
+   [
+    "Maken-Ki! Two",
+    2014,
+    137200,
+    91807
+   ],
+   [
+    "Inari, Konkon, Koi Iroha.",
+    2014,
+    113800,
+    106311
+   ],
+   [
+    "Happiness Charge Precure!",
+    2014,
+    24100,
+    7606
+   ],
+   [
+    "Cardfight!! Vanguard: Legion Mate-hen",
+    2014,
+    21400,
+    9743
+   ],
+   [
+    "Majin Bone",
+    2014,
+    16800,
+    8247
+   ],
+   [
+    "Akuma no Riddle",
+    2014,
+    159700,
+    195109
+   ],
+   [
+    "Bokura wa Minna Kawai-sou",
+    2014,
+    204300,
+    258644
+   ],
+   [
+    "Selector Infected WIXOSS",
+    2014,
+    57300,
+    116043
+   ],
+   [
+    "Blade & Soul",
+    2014,
+    44900,
+    100303
+   ],
+   [
+    "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders",
+    2014,
+    126700,
+    403914
+   ],
+   [
+    "Seikoku no Dragonar",
+    2014,
+    133100,
+    142450
+   ],
+   [
+    "Kenzen Robo Daimidaler",
+    2014,
+    61600,
+    50391
+   ],
+   [
+    "Mushishi Zoku Shou",
+    2014,
+    66300,
+    185283
+   ],
+   [
+    "Fairy Tail (2014)",
+    2014,
+    73200,
+    537817
+   ],
+   [
+    "Pretty Rhythm: All Star Selection",
+    2014,
+    16100,
+    2006
+   ],
+   [
+    "Lady Jewelpet",
+    2014,
+    44900,
+    6161
+   ],
+   [
+    "Duel Masters VS",
+    2014,
+    88700,
+    762
+   ],
+   [
+    "Pac-World",
+    2014,
+    43000,
+    775
+   ],
+   [
+    "Love Live! School Idol Project 2nd Season",
+    2014,
+    25200,
+    170880
+   ],
+   [
+    "Haikyuu!!",
+    2014,
+    119800,
+    684654
+   ],
+   [
+    "Mahouka Koukou no Rettousei",
+    2014,
+    223900,
+    567267
+   ],
+   [
+    "Kiniro no Corda: Blue♪Sky",
+    2014,
+    37300,
+    20915
+   ],
+   [
+    "Baby Steps",
+    2014,
+    150500,
+    102172
+   ],
+   [
+    "Gokukoku no Brynhildr",
+    2014,
+    117000,
+    244557
+   ],
+   [
+    "Kamigami no Asobi",
+    2014,
+    118600,
+    97198
+   ],
+   [
+    "Yu☆Gi☆Oh! Arc-V",
+    2014,
+    83600,
+    35372
+   ],
+   [
+    "Captain Earth",
+    2014,
+    108700,
+    56062
+   ],
+   [
+    "Soredemo Sekai wa Utsukushii",
+    2014,
+    96100,
+    186271
+   ],
+   [
+    "Break Blade",
+    2014,
+    86500,
+    71007
+   ],
+   [
+    "Dragon Ball Kai (2014)",
+    2014,
+    33200,
+    96040
+   ],
+   [
+    "Abarenbou Rikishi!! Matsutarou",
+    2014,
+    32800,
+    7349
+   ],
+   [
+    "Kanojo ga Flag wo Oraretara",
+    2014,
+    211200,
+    124604
+   ],
+   [
+    "Isshuukan Friends.",
+    2014,
+    189800,
+    217647
+   ],
+   [
+    "Black Bullet",
+    2014,
+    217200,
+    578570
+   ],
+   [
+    "No Game No Life",
+    2014,
+    94200,
+    1291615
+   ],
+   [
+    "Soul Eater NOT!",
+    2014,
+    259700,
+    140815
+   ],
+   [
+    "Hitsugi no Chaika",
+    2014,
+    392100,
+    266828
+   ],
+   [
+    "Escha & Logy no Atelier: Tasogare no Sora no Renkinjutsushi",
+    2014,
+    54800,
+    50608
+   ],
+   [
+    "Gochuumon wa Usagi Desu ka?",
+    2014,
+    217300,
+    153649
+   ],
+   [
+    "Fuuun Ishin Dai☆Shogun",
+    2014,
+    46100,
+    21260
+   ],
+   [
+    "Sidonia no Kishi",
+    2014,
+    50500,
+    176874
+   ],
+   [
+    "Ryuugajou Nanana no Maizoukin (TV)",
+    2014,
+    271400,
+    167606
+   ],
+   [
+    "Ping Pong the Animation",
+    2014,
+    120800,
+    196091
+   ],
+   [
+    "Date A Live II",
+    2014,
+    89000,
+    349133
+   ],
+   [
+    "Mekakucity Actors",
+    2014,
+    79600,
+    320626
+   ],
+   [
+    "M3: Sono Kuroki Hagane",
+    2014,
+    179200,
+    48768
+   ],
+   [
+    "Initial D Final Stage",
+    2014,
+    36100,
+    60119
+   ],
+   [
+    "Bakumatsu Rock",
+    2014,
+    34700,
+    23837
+   ],
+   [
+    "Free!: Eternal Summer",
+    2014,
+    112800,
+    241259
+   ],
+   [
+    "Glasslip",
+    2014,
+    233100,
+    130085
+   ],
+   [
+    "Shirogane no Ishi: Argevollen",
+    2014,
+    96600,
+    38366
+   ],
+   [
+    "Futsuu no Joshikousei ga [Locodol] Yattemita.",
+    2014,
+    122400,
+    36002
+   ],
+   [
+    "Tokyo Ghoul",
+    2014,
+    484800,
+    1346036
+   ],
+   [
+    "Rail Wars!",
+    2014,
+    170600,
+    135279
+   ],
+   [
+    "Sword Art Online II",
+    2014,
+    128100,
+    1077494
+   ],
+   [
+    "PriPara",
+    2014,
+    35600,
+    13760
+   ],
+   [
+    "Sabage-bu!",
+    2014,
+    118100,
+    111596
+   ],
+   [
+    "Aldnoah.Zero",
+    2014,
+    74200,
+    379847
+   ],
+   [
+    "Barakamon",
+    2014,
+    122500,
+    412234
+   ],
+   [
+    "Jinsei",
+    2014,
+    232000,
+    54303
+   ],
+   [
+    "Shounen Hollywood: Holly Stage for 49",
+    2014,
+    64600,
+    13059
+   ],
+   [
+    "Sengoku Basara: Judge End",
+    2014,
+    21400,
+    21134
+   ],
+   [
+    "Space☆Dandy 2nd Season",
+    2014,
+    59600,
+    106557
+   ],
+   [
+    "Akame ga Kill!",
+    2014,
+    212500,
+    1015302
+   ],
+   [
+    "Gekkan Shoujo Nozaki-kun",
+    2014,
+    143600,
+    519868
+   ],
+   [
+    "DRAMAtical Murder",
+    2014,
+    381100,
+    117032
+   ],
+   [
+    "Hanayamata",
+    2014,
+    185700,
+    83682
+   ],
+   [
+    "Ao Haru Ride",
+    2014,
+    170800,
+    428700
+   ],
+   [
+    "Re:␣Hamatora",
+    2014,
+    191500,
+    119914
+   ],
+   [
+    "Momo Kyun Sword",
+    2014,
+    116100,
+    26399
+   ],
+   [
+    "Majimoji Rurumo",
+    2014,
+    111600,
+    56957
+   ],
+   [
+    "Fate/kaleid liner Prisma☆Illya 2wei!",
+    2014,
+    121200,
+    104233
+   ],
+   [
+    "Love Stage!!",
+    2014,
+    151500,
+    147925
+   ],
+   [
+    "Kuroshitsuji: Book of Circus",
+    2014,
+    120700,
+    225878
+   ],
+   [
+    "Zankyou no Terror",
+    2014,
+    262900,
+    642866
+   ],
+   [
+    "Persona 4 the Golden Animation",
+    2014,
+    149900,
+    59517
+   ],
+   [
+    "Tokyo ESP",
+    2014,
+    283200,
+    133377
+   ],
+   [
+    "Rokujouma no Shinryakusha!? (TV)",
+    2014,
+    307200,
+    128774
+   ],
+   [
+    "Nobunaga Concerto",
+    2014,
+    88000,
+    40858
+   ],
+   [
+    "Seireitsukai no Blade Dance",
+    2014,
+    195900,
+    232758
+   ],
+   [
+    "Minarai Diva",
+    2014,
+    82200,
+    1359
+   ],
+   [
+    "Hanamonogatari",
+    2014,
+    298800,
+    251188
+   ],
+   [
+    "Terra Formars",
+    2014,
+    57900,
+    158503
+   ],
+   [
+    "Tribe Cool Crew",
+    2014,
+    75500,
+    4125
+   ],
+   [
+    "Denki-gai no Honya-san",
+    2014,
+    58100,
+    96813
+   ],
+   [
+    "Gundam: G no Reconguista",
+    2014,
+    38200,
+    22565
+   ],
+   [
+    "Donten ni Warau",
+    2014,
+    55200,
+    88837
+   ],
+   [
+    "Ushinawareta Mirai wo Motomete",
+    2014,
+    149600,
+    69739
+   ],
+   [
+    "Garo: Honoo no Kokuin",
+    2014,
+    93800,
+    105066
+   ],
+   [
+    "Log Horizon 2nd Season",
+    2014,
+    63100,
+    388783
+   ],
+   [
+    "Selector Spread WIXOSS",
+    2014,
+    57300,
+    62386
+   ],
+   [
+    "Madan no Ou to Vanadis",
+    2014,
+    111800,
+    217451
+   ],
+   [
+    "Magic Kaito 1412",
+    2014,
+    196600,
+    77076
+   ],
+   [
+    "Grisaia no Kajitsu",
+    2014,
+    362900,
+    352751
+   ],
+   [
+    "Sora no Method",
+    2014,
+    90700,
+    74818
+   ],
+   [
+    "Ookami Shoujo to Kuro Ouji",
+    2014,
+    80100,
+    261873
+   ],
+   [
+    "Nanatsu no Taizai",
+    2014,
+    113900,
+    946095
+   ],
+   [
+    "World Trigger",
+    2014,
+    62500,
+    188819
+   ],
+   [
+    "Cross Ange: Tenshi to Ryuu no Rondo",
+    2014,
+    61400,
+    132848
+   ],
+   [
+    "Shingeki no Bahamut: Genesis",
+    2014,
+    29800,
+    283087
+   ],
+   [
+    "Gugure! Kokkuri-san",
+    2014,
+    60200,
+    133287
+   ],
+   [
+    "Kaitou Joker",
+    2014,
+    70200,
+    9376
+   ],
+   [
+    "Amagi Brilliant Park",
+    2014,
+    466700,
+    398203
+   ],
+   [
+    "Yowamushi Pedal: Grande Road",
+    2014,
+    34700,
+    88204
+   ],
+   [
+    "Akatsuki no Yona",
+    2014,
+    112100,
+    441757
+   ],
+   [
+    "Inou-Battle wa Nichijou-kei no Naka de",
+    2014,
+    367300,
+    261367
+   ],
+   [
+    "Gundam Build Fighters Try",
+    2014,
+    61400,
+    29241
+   ],
+   [
+    "Trinity Seven",
+    2014,
+    115500,
+    458671
+   ],
+   [
+    "Daitoshokan no Hitsujikai",
+    2014,
+    128700,
+    85880
+   ],
+   [
+    "Kiseijuu: Sei no Kakuritsu",
+    2014,
+    390300,
+    897482
+   ],
+   [
+    "Hitsugi no Chaika: Avenging Battle",
+    2014,
+    283300,
+    146125
+   ],
+   [
+    "Shirobako",
+    2014,
+    153800,
+    287186
+   ],
+   [
+    "Shigatsu wa Kimi no Uso",
+    2014,
+    278800,
+    995473
+   ],
+   [
+    "Psycho-Pass 2",
+    2014,
+    90700,
+    407960
+   ],
+   [
+    "Ore, Twintail ni Narimasu.",
+    2014,
+    231700,
+    111065
+   ],
+   [
+    "Sanzoku no Musume Ronja",
+    2014,
+    25900,
+    21997
+   ],
+   [
+    "Fate/stay night: Unlimited Blade Works",
+    2014,
+    70300,
+    554503
+   ],
+   [
+    "Girlfriend (Kari)",
+    2014,
+    132500,
+    33237
+   ],
+   [
+    "Yuuki Yuuna wa Yuusha de Aru",
+    2014,
+    153400,
+    104560
+   ],
+   [
+    "Mushishi Zoku Shou 2nd Season",
+    2014,
+    47900,
+    157406
+   ],
+   [
+    "Cardfight!! Vanguard G",
+    2014,
+    12400,
+    9223
+   ],
+   [
+    "Tsukimonogatari",
+    2014,
+    255200,
+    242523
+   ],
+   [
+    "Tantei Kageki Milky Holmes TD",
+    2015,
+    162200,
+    6946
+   ],
+   [
+    "Absolute Duo",
+    2015,
+    285100,
+    338166
+   ],
+   [
+    "Kamisama Hajimemashita◎",
+    2015,
+    39100,
+    183325
+   ],
+   [
+    "Yuri Kuma Arashi",
+    2015,
+    214700,
+    75210
+   ],
+   [
+    "Binan Koukou Chikyuu Boueibu LOVE!",
+    2015,
+    72300,
+    62672
+   ],
+   [
+    "Kantai Collection: KanColle",
+    2015,
+    68500,
+    168050
+   ],
+   [
+    "Shinmai Maou no Testament",
+    2015,
+    193200,
+    363224
+   ],
+   [
+    "Soukyuu no Fafner: Dead Aggressor - Exodus",
+    2015,
+    51000,
+    16967
+   ],
+   [
+    "Koufuku Graffiti",
+    2015,
+    149300,
+    63998
+   ],
+   [
+    "Juuou Mujin no Fafnir",
+    2015,
+    213400,
+    107060
+   ],
+   [
+    "Tokyo Ghoul √A",
+    2015,
+    515000,
+    900769
+   ],
+   [
+    "Durarara!!x2 Shou",
+    2015,
+    265200,
+    319956
+   ],
+   [
+    "The iDOLM@STER Cinderella Girls",
+    2015,
+    77800,
+    55378
+   ],
+   [
+    "Ansatsu Kyoushitsu",
+    2015,
+    188500,
+    827723
+   ],
+   [
+    "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders 2nd Season",
+    2015,
+    135500,
+    358542
+   ],
+   [
+    "Shounen Hollywood: Holly Stage for 50",
+    2015,
+    31200,
+    5125
+   ],
+   [
+    "Death Parade",
+    2015,
+    218200,
+    864345
+   ],
+   [
+    "Dog Days''",
+    2015,
+    46800,
+    54526
+   ],
+   [
+    "Kuroko no Basket 3rd Season",
+    2015,
+    79900,
+    382371
+   ],
+   [
+    "Rolling☆Girls",
+    2015,
+    182100,
+    68934
+   ],
+   [
+    "Junketsu no Maria",
+    2015,
+    57900,
+    115643
+   ],
+   [
+    "Aldnoah.Zero 2nd Season",
+    2015,
+    41400,
+    233380
+   ],
+   [
+    "Yoru no Yatterman",
+    2015,
+    47600,
+    27779
+   ],
+   [
+    "Seiken Tsukai no World Break",
+    2015,
+    278600,
+    191980
+   ],
+   [
+    "Sengoku Musou",
+    2015,
+    25400,
+    18085
+   ],
+   [
+    "Saenai Heroine no Sodatekata",
+    2015,
+    259400,
+    339978
+   ],
+   [
+    "Isuca",
+    2015,
+    133000,
+    105866
+   ],
+   [
+    "Go! Princess Precure",
+    2015,
+    23400,
+    10097
+   ],
+   [
+    "Yahari Ore no Seishun Love Comedy wa Machigatteiru. Zoku",
+    2015,
+    209000,
+    479961
+   ],
+   [
+    "Re-Kan!",
+    2015,
+    126900,
+    49018
+   ],
+   [
+    "Mahou Shoujo Lyrical Nanoha ViVid",
+    2015,
+    61500,
+    19273
+   ],
+   [
+    "High School DxD BorN",
+    2015,
+    206000,
+    423386
+   ],
+   [
+    "Owari no Seraph",
+    2015,
+    274000,
+    651710
+   ],
+   [
+    "Nagato Yuki-chan no Shoushitsu",
+    2015,
+    115400,
+    95306
+   ],
+   [
+    "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
+    2015,
+    254600,
+    783511
+   ],
+   [
+    "Shokugeki no Souma",
+    2015,
+    133500,
+    840130
+   ],
+   [
+    "Kyoukai no Rinne (TV)",
+    2015,
+    225400,
+    68726
+   ],
+   [
+    "Gunslinger Stratos The Animation",
+    2015,
+    86800,
+    61350
+   ],
+   [
+    "Denpa Kyoushi (TV)",
+    2015,
+    240000,
+    109467
+   ],
+   [
+    "Jewelpet Magical Change",
+    2015,
+    45800,
+    1756
+   ],
+   [
+    "Uta no☆Prince-sama♪ Maji Love Revolutions",
+    2015,
+    92300,
+    42308
+   ],
+   [
+    "Kekkai Sensen",
+    2015,
+    519200,
+    487401
+   ],
+   [
+    "Show By Rock!!",
+    2015,
+    65900,
+    55587
+   ],
+   [
+    "Baby Steps 2nd Season",
+    2015,
+    112900,
+    63918
+   ],
+   [
+    "Plastic Memories",
+    2015,
+    98200,
+    465541
+   ],
+   [
+    "Arslan Senki (TV)",
+    2015,
+    49300,
+    259601
+   ],
+   [
+    "Fate/stay night: Unlimited Blade Works 2nd Season",
+    2015,
+    83000,
+    449182
+   ],
+   [
+    "Tesagure! Bukatsumono Spin-off Purupurun Sharumu to Asobou",
+    2015,
+    41200,
+    3200
+   ],
+   [
+    "Koukaku Kidoutai Arise: Alternative Architecture",
+    2015,
+    150100,
+    34030
+   ],
+   [
+    "Duel Masters VSR",
+    2015,
+    36900,
+    871
+   ],
+   [
+    "Hello!! Kiniro Mosaic",
+    2015,
+    97500,
+    56906
+   ],
+   [
+    "Kaitou Joker 2nd Season",
+    2015,
+    42400,
+    4229
+   ],
+   [
+    "Diamond no Ace: Second Season",
+    2015,
+    88800,
+    78116
+   ],
+   [
+    "Mikagura Gakuen Kumikyoku (TV)",
+    2015,
+    202600,
+    69953
+   ],
+   [
+    "Hibike! Euphonium",
+    2015,
+    207600,
+    261912
+   ],
+   [
+    "Gintama°",
+    2015,
+    28500,
+    281594
+   ],
+   [
+    "Houkago no Pleiades (TV)",
+    2015,
+    39700,
+    28235
+   ],
+   [
+    "Triage X",
+    2015,
+    107600,
+    99492
+   ],
+   [
+    "Etotama",
+    2015,
+    68600,
+    61338
+   ],
+   [
+    "Ore Monogatari!!",
+    2015,
+    156200,
+    373132
+   ],
+   [
+    "Nisekoi:",
+    2015,
+    149600,
+    370474
+   ],
+   [
+    "Punch Line",
+    2015,
+    126700,
+    160630
+   ],
+   [
+    "Sidonia no Kishi: Daikyuu Wakusei Seneki",
+    2015,
+    34500,
+    91228
+   ],
+   [
+    "Future Card Buddyfight Hundred",
+    2015,
+    16400,
+    2877
+   ],
+   [
+    "Yamada-kun to 7-nin no Majo (TV)",
+    2015,
+    157100,
+    426707
+   ],
+   [
+    "Eikoku Ikka, Nihon wo Taberu",
+    2015,
+    37800,
+    1024
+   ],
+   [
+    "Grisaia no Rakuen",
+    2015,
+    352500,
+    240650
+   ],
+   [
+    "Gangsta.",
+    2015,
+    200900,
+    348215
+   ],
+   [
+    "Chaos Dragon: Sekiryuu Seneki",
+    2015,
+    84100,
+    88140
+   ],
+   [
+    "Joukamachi no Dandelion",
+    2015,
+    172500,
+    114804
+   ],
+   [
+    "Ranpo Kitan: Game of Laplace",
+    2015,
+    125400,
+    92293
+   ],
+   [
+    "Ushio to Tora (TV)",
+    2015,
+    116300,
+    151603
+   ],
+   [
+    "Aoharu x Kikanjuu",
+    2015,
+    141100,
+    158807
+   ],
+   [
+    "Aquarion Logos",
+    2015,
+    65300,
+    17559
+   ],
+   [
+    "Senki Zesshou Symphogear GX",
+    2015,
+    56600,
+    32554
+   ],
+   [
+    "Durarara!!x2 Ten",
+    2015,
+    265200,
+    248893
+   ],
+   [
+    "Gate: Jieitai Kanochi nite, Kaku Tatakaeri",
+    2015,
+    208700,
+    482246
+   ],
+   [
+    "Shimoneta to Iu Gainen ga Sonzai Shinai Taikutsu na Sekai",
+    2015,
+    180500,
+    422125
+   ],
+   [
+    "Classroom☆Crisis",
+    2015,
+    64800,
+    86985
+   ],
+   [
+    "Gatchaman Crowds Insight",
+    2015,
+    24600,
+    58408
+   ],
+   [
+    "Working!!!",
+    2015,
+    173000,
+    158921
+   ],
+   [
+    "Rokka no Yuusha",
+    2015,
+    158900,
+    403093
+   ],
+   [
+    "Charlotte",
+    2015,
+    236500,
+    734250
+   ],
+   [
+    "Dragon Ball Super",
+    2015,
+    39300,
+    371648
+   ],
+   [
+    "Non Non Biyori Repeat",
+    2015,
+    160300,
+    117036
+   ],
+   [
+    "To LOVE-Ru Darkness 2nd",
+    2015,
+    89300,
+    153088
+   ],
+   [
+    "Sore ga Seiyuu!",
+    2015,
+    230300,
+    38990
+   ],
+   [
+    "Jitsu wa Watashi wa",
+    2015,
+    130600,
+    160788
+   ],
+   [
+    "Overlord",
+    2015,
+    98400,
+    742933
+   ],
+   [
+    "Akagami no Shirayuki-hime",
+    2015,
+    203900,
+    336418
+   ],
+   [
+    "Monster Musume no Iru Nichijou",
+    2015,
+    88200,
+    403370
+   ],
+   [
+    "Gakkougurashi!",
+    2015,
+    528100,
+    273227
+   ],
+   [
+    "Kuusen Madoushi Kouhosei no Kyoukan",
+    2015,
+    190400,
+    161119
+   ],
+   [
+    "Junjou Romantica 3",
+    2015,
+    132700,
+    72135
+   ],
+   [
+    "Himouto! Umaru-chan",
+    2015,
+    109400,
+    362095
+   ],
+   [
+    "Prison School",
+    2015,
+    142400,
+    514893
+   ],
+   [
+    "God Eater",
+    2015,
+    55600,
+    346077
+   ],
+   [
+    "Venus Project: Climax",
+    2015,
+    52900,
+    5928
+   ],
+   [
+    "The iDOLM@STER Cinderella Girls 2nd Season",
+    2015,
+    59000,
+    27511
+   ],
+   [
+    "Fate/kaleid liner Prisma☆Illya 2wei Herz!",
+    2015,
+    124000,
+    87214
+   ],
+   [
+    "Lance N' Masques",
+    2015,
+    126700,
+    41776
+   ],
+   [
+    "Lupin III (2015)",
+    2015,
+    46400,
+    39165
+   ],
+   [
+    "Young Black Jack",
+    2015,
+    38200,
+    62612
+   ],
+   [
+    "Heavy Object",
+    2015,
+    161400,
+    111872
+   ],
+   [
+    "K: Return of Kings",
+    2015,
+    169900,
+    210107
+   ],
+   [
+    "Rakudai Kishi no Cavalry",
+    2015,
+    249000,
+    466317
+   ],
+   [
+    "Noragami Aragoto",
+    2015,
+    227400,
+    753497
+   ],
+   [
+    "Gakusen Toshi Asterisk",
+    2015,
+    265900,
+    365685
+   ],
+   [
+    "Soukyuu no Fafner: Dead Aggressor - Exodus 2nd Season",
+    2015,
+    51000,
+    10964
+   ],
+   [
+    "Kindaichi Shounen no Jikenbo Returns 2nd Season",
+    2015,
+    46600,
+    7031
+   ],
+   [
+    "Haikyuu!! Second Season",
+    2015,
+    87400,
+    489888
+   ],
+   [
+    "Utawarerumono: Itsuwari no Kamen",
+    2015,
+    150700,
+    82064
+   ],
+   [
+    "Concrete Revolutio: Choujin Gensou",
+    2015,
+    345000,
+    68288
+   ],
+   [
+    "Owarimonogatari",
+    2015,
+    376700,
+    267607
+   ],
+   [
+    "Mobile Suit Gundam: Iron-Blooded Orphans",
+    2015,
+    28600,
+    129568
+   ],
+   [
+    "Comet Lucifer",
+    2015,
+    66400,
+    90430
+   ],
+   [
+    "Shingeki! Kyojin Chuugakkou",
+    2015,
+    126600,
+    103655
+   ],
+   [
+    "One Punch Man",
+    2015,
+    317900,
+    1475219
+   ],
+   [
+    "Hidan no Aria AA",
+    2015,
+    139600,
+    68696
+   ],
+   [
+    "Yuru Yuri San☆Hai!",
+    2015,
+    80000,
+    83403
+   ],
+   [
+    "Starmyu",
+    2015,
+    77800,
+    34102
+   ],
+   [
+    "Shin Atashin'chi",
+    2015,
+    55800,
+    2012
+   ],
+   [
+    "Osomatsu-san",
+    2015,
+    79000,
+    117769
+   ],
+   [
+    "Ore ga Ojousama Gakkou ni \"Shomin Sample\" Toshite Gets♥Sareta Ken",
+    2015,
+    255600,
+    160935
+   ],
+   [
+    "Dance with Devils",
+    2015,
+    139400,
+    72575
+   ],
+   [
+    "DD Hokuto no Ken 2 Ichigo Aji+",
+    2015,
+    50600,
+    2611
+   ],
+   [
+    "Taimadou Gakuen 35 Shiken Shoutai",
+    2015,
+    281600,
+    194851
+   ],
+   [
+    "Sakurako-san no Ashimoto ni wa Shitai ga Umatteiru",
+    2015,
+    91600,
+    150715
+   ],
+   [
+    "Subete ga F ni Naru",
+    2015,
+    226900,
+    122563
+   ],
+   [
+    "Garo: Guren no Tsuki",
+    2015,
+    83300,
+    24699
+   ],
+   [
+    "Owari no Seraph: Nagoya Kessen-hen",
+    2015,
+    208000,
+    401328
+   ],
+   [
+    "Gochuumon wa Usagi Desu ka??",
+    2015,
+    154200,
+    80268
+   ],
+   [
+    "Shinmai Maou no Testament Burst",
+    2015,
+    146700,
+    211651
+   ],
+   [
+    "Valkyrie Drive: Mermaid",
+    2015,
+    63900,
+    85018
+   ],
+   [
+    "Cardfight!! Vanguard G: GIRS Crisis-hen",
+    2015,
+    10900,
+    6102
+   ],
+   [
+    "Brave Beats",
+    2015,
+    30900,
+    3434
+   ],
+   [
+    "Prince of Stride: Alternative",
+    2016,
+    113200,
+    121677
+   ],
+   [
+    "HaruChika: Haruta to Chika wa Seishun suru",
+    2016,
+    150700,
+    69748
+   ],
+   [
+    "Musaigen no Phantom World",
+    2016,
+    574800,
+    316422
+   ],
+   [
+    "Norn9: Norn+Nonet",
+    2016,
+    100900,
+    60325
+   ],
+   [
+    "Active Raid: Kidou Kyoushuushitsu Dai Hachi Gakari",
+    2016,
+    42900,
+    50040
+   ],
+   [
+    "Shoujo-tachi wa Kouya wo Mezasu",
+    2016,
+    61200,
+    87601
+   ],
+   [
+    "Ansatsu Kyoushitsu 2nd Season",
+    2016,
+    153600,
+    579568
+   ],
+   [
+    "Boku dake ga Inai Machi",
+    2016,
+    322000,
+    954354
+   ],
+   [
+    "Phantasy Star Online 2 The Animation",
+    2016,
+    19900,
+    51887
+   ],
+   [
+    "Dagashi Kashi",
+    2016,
+    106200,
+    273371
+   ],
+   [
+    "Divine Gate",
+    2016,
+    54400,
+    126689
+   ],
+   [
+    "Koukaku no Pandora",
+    2016,
+    71000,
+    36713
+   ],
+   [
+    "Durarara!!x2 Ketsu",
+    2016,
+    280300,
+    235744
+   ],
+   [
+    "Shouwa Genroku Rakugo Shinjuu",
+    2016,
+    45900,
+    180661
+   ],
+   [
+    "Gate: Jieitai Kanochi nite, Kaku Tatakaeri 2nd Season",
+    2016,
+    123900,
+    328860
+   ],
+   [
+    "Bubuki Buranki",
+    2016,
+    69200,
+    62240
+   ],
+   [
+    "Luck & Logic",
+    2016,
+    32300,
+    81127
+   ],
+   [
+    "Reikenzan: Hoshikuzu-tachi no Utage",
+    2016,
+    103200,
+    64283
+   ],
+   [
+    "Dimension W",
+    2016,
+    86400,
+    218970
+   ],
+   [
+    "Nurse Witch Komugi-chan R",
+    2016,
+    18100,
+    9968
+   ],
+   [
+    "Saijaku Muhai no Bahamut",
+    2016,
+    228500,
+    210236
+   ],
+   [
+    "Schwarzesmarken",
+    2016,
+    72900,
+    82849
+   ],
+   [
+    "Hai to Gensou no Grimgar",
+    2016,
+    199500,
+    442214
+   ],
+   [
+    "Ao no Kanata no Four Rhythm",
+    2016,
+    92300,
+    112517
+   ],
+   [
+    "Akagami no Shirayuki-hime 2nd Season",
+    2016,
+    141400,
+    182761
+   ],
+   [
+    "Kono Subarashii Sekai ni Shukufuku wo!",
+    2016,
+    81700,
+    866116
+   ],
+   [
+    "Ajin",
+    2016,
+    94800,
+    355460
+   ],
+   [
+    "Rilu Rilu Fairilu: Yousei no Door",
+    2016,
+    50100,
+    1607
+   ],
+   [
+    "Mahoutsukai Precure!",
+    2016,
+    16900,
+    7752
+   ],
+   [
+    "Ushio to Tora (TV) 2nd Season",
+    2016,
+    89800,
+    85447
+   ],
+   [
+    "Mayoiga",
+    2016,
+    212100,
+    170583
+   ],
+   [
+    "Terra Formars: Revenge",
+    2016,
+    53900,
+    63907
+   ],
+   [
+    "Gyakuten Saiban: Sono \"Shinjitsu\", Igi Ari!",
+    2016,
+    85700,
+    91791
+   ],
+   [
+    "Gakusen Toshi Asterisk 2nd Season",
+    2016,
+    135000,
+    238582
+   ],
+   [
+    "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+    2016,
+    121200,
+    351782
+   ],
+   [
+    "Future Card Buddyfight Triple D",
+    2016,
+    11200,
+    2170
+   ],
+   [
+    "Macross Δ",
+    2016,
+    26800,
+    53394
+   ],
+   [
+    "Kuma Miko",
+    2016,
+    92500,
+    60044
+   ],
+   [
+    "Boku no Hero Academia",
+    2016,
+    365900,
+    1223690
+   ],
+   [
+    "Duel Masters VSRF",
+    2016,
+    34700,
+    929
+   ],
+   [
+    "Endride",
+    2016,
+    56600,
+    54957
+   ],
+   [
+    "Mobile Suit Gundam Unicorn RE:0096",
+    2016,
+    19700,
+    20184
+   ],
+   [
+    "Beyblade Burst",
+    2016,
+    16100,
+    9625
+   ],
+   [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    2016,
+    368600,
+    1018076
+   ],
+   [
+    "Kaitou Joker 3rd Season",
+    2016,
+    21800,
+    3294
+   ],
+   [
+    "Bishoujo Senshi Sailor Moon Crystal Season III",
+    2016,
+    23300,
+    32711
+   ],
+   [
+    "12-sai.: Chicchana Mune no Tokimeki",
+    2016,
+    26500,
+    22347
+   ],
+   [
+    "Bakuon!!",
+    2016,
+    34200,
+    47073
+   ],
+   [
+    "Hundred",
+    2016,
+    142700,
+    210119
+   ],
+   [
+    "Joker Game",
+    2016,
+    33900,
+    158537
+   ],
+   [
+    "Seisen Cerberus: Ryuukoku no Fatalités",
+    2016,
+    33200,
+    76062
+   ],
+   [
+    "Super Lovers",
+    2016,
+    146700,
+    76712
+   ],
+   [
+    "Sousei no Onmyouji",
+    2016,
+    194300,
+    289203
+   ],
+   [
+    "Anne Happy♪",
+    2016,
+    140600,
+    55515
+   ],
+   [
+    "Netoge no Yome wa Onnanoko ja Nai to Omotta?",
+    2016,
+    79300,
+    300289
+   ],
+   [
+    "Bungou Stray Dogs",
+    2016,
+    369800,
+    506863
+   ],
+   [
+    "Kuromukuro",
+    2016,
+    97200,
+    93405
+   ],
+   [
+    "Aikatsu Stars!",
+    2016,
+    19500,
+    11678
+   ],
+   [
+    "Koutetsujou no Kabaneri",
+    2016,
+    145000,
+    480530
+   ],
+   [
+    "Shounen Maid",
+    2016,
+    92900,
+    52997
+   ],
+   [
+    "Sakamoto Desu ga?",
+    2016,
+    87000,
+    400388
+   ],
+   [
+    "Kyoukai no Rinne 2nd Season",
+    2016,
+    142500,
+    26124
+   ],
+   [
+    "Kiznaiver",
+    2016,
+    118600,
+    414360
+   ],
+   [
+    "Tanaka-kun wa Itsumo Kedaruge",
+    2016,
+    184600,
+    229884
+   ],
+   [
+    "Flying Witch",
+    2016,
+    125400,
+    178819
+   ],
+   [
+    "High School Fleet",
+    2016,
+    76500,
+    74269
+   ],
+   [
+    "Concrete Revolutio: Choujin Gensou - The Last Song",
+    2016,
+    207500,
+    26954
+   ],
+   [
+    "Sansha Sanyou",
+    2016,
+    108100,
+    47798
+   ],
+   [
+    "Magi: Sinbad no Bouken (TV)",
+    2016,
+    54900,
+    234179
+   ],
+   [
+    "Big Order (TV)",
+    2016,
+    237100,
+    149616
+   ],
+   [
+    "Cardfight!! Vanguard G: Stride Gate-hen",
+    2016,
+    8400,
+    5208
+   ],
+   [
+    "Fukigen na Mononokean",
+    2016,
+    130100,
+    85481
+   ],
+   [
+    "Berserk",
+    2016,
+    91400,
+    197167
+   ],
+   [
+    "ReLIFE",
+    2016,
+    77200,
+    533921
+   ],
+   [
+    "Hatsukoi Monster",
+    2016,
+    96400,
+    69655
+   ],
+   [
+    "Rewrite",
+    2016,
+    184700,
+    146398
+   ],
+   [
+    "Shokugeki no Souma: Ni no Sara",
+    2016,
+    96200,
+    562262
+   ],
+   [
+    "Days (TV)",
+    2016,
+    102400,
+    91485
+   ],
+   [
+    "Love Live! Sunshine!!",
+    2016,
+    20700,
+    113469
+   ],
+   [
+    "Arslan Senki (TV): Fuujin Ranbu",
+    2016,
+    61500,
+    100267
+   ],
+   [
+    "B-Project: Kodou*Ambitious",
+    2016,
+    24800,
+    31745
+   ],
+   [
+    "New Game!",
+    2016,
+    73300,
+    266864
+   ],
+   [
+    "Orange",
+    2016,
+    54100,
+    379536
+   ],
+   [
+    "Taboo Tattoo",
+    2016,
+    151900,
+    180111
+   ],
+   [
+    "Servamp",
+    2016,
+    171700,
+    154716
+   ],
+   [
+    "D.Gray-man Hallow",
+    2016,
+    69600,
+    132734
+   ],
+   [
+    "Cheer Danshi!!",
+    2016,
+    60700,
+    45025
+   ],
+   [
+    "Amaama to Inazuma",
+    2016,
+    34200,
+    189928
+   ],
+   [
+    "Fate/kaleid liner Prisma☆Illya 3rei!!",
+    2016,
+    90300,
+    74677
+   ],
+   [
+    "Masou Gakuen HxH",
+    2016,
+    154800,
+    157512
+   ],
+   [
+    "Tsukiuta. The Animation",
+    2016,
+    27700,
+    18509
+   ],
+   [
+    "Scared Rider Xechs",
+    2016,
+    52100,
+    17161
+   ],
+   [
+    "Regalia: The Three Sacred Stars",
+    2016,
+    31400,
+    24172
+   ],
+   [
+    "Binan Koukou Chikyuu Boueibu LOVE! LOVE!",
+    2016,
+    15100,
+    21193
+   ],
+   [
+    "Amanchu!",
+    2016,
+    143100,
+    72694
+   ],
+   [
+    "Kono Bijutsubu ni wa Mondai ga Aru!",
+    2016,
+    112000,
+    161958
+   ],
+   [
+    "Handa-kun",
+    2016,
+    114900,
+    152919
+   ],
+   [
+    "Nejimaki Seirei Senki: Tenkyou no Alderamin",
+    2016,
+    173000,
+    204101
+   ],
+   [
+    "91 Days",
+    2016,
+    43300,
+    340857
+   ],
+   [
+    "Time Travel Shoujo: Mari Waka to 8-nin no Kagakusha-tachi",
+    2016,
+    12000,
+    13477
+   ],
+   [
+    "Hitori no Shita: The Outcast",
+    2016,
+    238100,
+    80920
+   ],
+   [
+    "Tales of Zestiria the Cross",
+    2016,
+    46500,
+    224769
+   ],
+   [
+    "Ange Vierge",
+    2016,
+    26200,
+    39355
+   ],
+   [
+    "Qualidea Code",
+    2016,
+    94300,
+    113539
+   ],
+   [
+    "Mob Psycho 100",
+    2016,
+    304000,
+    804491
+   ],
+   [
+    "Danganronpa 3: The End of Kibougamine Gakuen - Mirai-hen",
+    2016,
+    211000,
+    188222
+   ],
+   [
+    "Active Raid: Kidou Kyoushuushitsu Dai Hachi Gakari 2nd",
+    2016,
+    33600,
+    16561
+   ],
+   [
+    "Danganronpa 3: The End of Kibougamine Gakuen - Zetsubou-hen",
+    2016,
+    219200,
+    163673
+   ],
+   [
+    "Battery",
+    2016,
+    45600,
+    41078
+   ],
+   [
+    "Nanatsu no Taizai: Seisen no Shirushi",
+    2016,
+    79100,
+    300583
+   ],
+   [
+    "Time Bokan 24",
+    2016,
+    15200,
+    3823
+   ],
+   [
+    "Bubuki Buranki: Hoshi no Kyojin",
+    2016,
+    53100,
+    21290
+   ],
+   [
+    "WWW.Working!!",
+    2016,
+    173600,
+    103413
+   ],
+   [
+    "Shuumatsu no Izetta",
+    2016,
+    17700,
+    134575
+   ],
+   [
+    "Bloodivores",
+    2016,
+    182900,
+    72302
+   ],
+   [
+    "Uta no☆Prince-sama♪ Maji Love Legend Star",
+    2016,
+    62500,
+    26771
+   ],
+   [
+    "Monster Hunter Stories: Ride On",
+    2016,
+    56900,
+    12079
+   ],
+   [
+    "Show By Rock!! #",
+    2016,
+    53100,
+    19768
+   ],
+   [
+    "Tiger Mask W",
+    2016,
+    40300,
+    16521
+   ],
+   [
+    "Mahou Shoujo Ikusei Keikaku",
+    2016,
+    228900,
+    109948
+   ],
+   [
+    "Mobile Suit Gundam: Iron-Blooded Orphans 2nd Season",
+    2016,
+    25200,
+    75068
+   ],
+   [
+    "Magic-Kyun! Renaissance",
+    2016,
+    48400,
+    29382
+   ],
+   [
+    "ViVid Strike!",
+    2016,
+    39900,
+    42582
+   ],
+   [
+    "Cardfight!! Vanguard G: Next",
+    2016,
+    6900,
+    5322
+   ],
+   [
+    "Stella no Mahou",
+    2016,
+    103700,
+    30541
+   ],
+   [
+    "Touken Ranbu: Hanamaru",
+    2016,
+    33200,
+    57843
+   ],
+   [
+    "12-sai.: Chicchana Mune no Tokimeki 2nd Season",
+    2016,
+    26500,
+    10599
+   ],
+   [
+    "Kaitou Joker 4th Season",
+    2016,
+    21800,
+    2649
+   ],
+   [
+    "Shakunetsu no Takkyuu Musume",
+    2016,
+    133900,
+    31673
+   ],
+   [
+    "Trickster: Edogawa Ranpo \"Shounen Tanteidan\" yori",
+    2016,
+    55400,
+    86423
+   ],
+   [
+    "Soushin Shoujo Matoi",
+    2016,
+    88400,
+    20743
+   ],
+   [
+    "Nanbaka",
+    2016,
+    114300,
+    170153
+   ],
+   [
+    "Natsume Yuujinchou Go",
+    2016,
+    116000,
+    107673
+   ],
+   [
+    "Hibike! Euphonium 2",
+    2016,
+    136600,
+    129695
+   ],
+   [
+    "Keijo!!!!!!!!",
+    2016,
+    79500,
+    233718
+   ],
+   [
+    "Brave Witches",
+    2016,
+    64100,
+    41695
+   ],
+   [
+    "Bungou Stray Dogs 2nd Season",
+    2016,
+    302100,
+    310729
+   ],
+   [
+    "Flip Flappers",
+    2016,
+    31500,
+    134252
+   ],
+   [
+    "Yuri!!! on Ice",
+    2016,
+    54400,
+    383651
+   ],
+   [
+    "Drifters",
+    2016,
+    31200,
+    322048
+   ],
+   [
+    "All Out!!",
+    2016,
+    53200,
+    75464
+   ],
+   [
+    "Gi(a)rlish Number",
+    2016,
+    71800,
+    80803
+   ],
+   [
+    "Watashi ga Motete Dousunda",
+    2016,
+    105400,
+    197045
+   ],
+   [
+    "Long Riders!",
+    2016,
+    49300,
+    20186
+   ],
+   [
+    "ClassicaLoid",
+    2016,
+    38100,
+    20597
+   ],
+   [
+    "3-gatsu no Lion",
+    2016,
+    92900,
+    307034
+   ],
+   [
+    "Haikyuu!!: Karasuno Koukou vs. Shiratorizawa Gakuen Koukou",
+    2016,
+    78800,
+    395375
+   ],
+   [
+    "Lostorage Incited WIXOSS",
+    2016,
+    55800,
+    43507
+   ],
+   [
+    "Ajin 2nd Season",
+    2016,
+    94800,
+    178635
+   ],
+   [
+    "Udon no Kuni no Kiniro Kemari",
+    2016,
+    102200,
+    80937
+   ],
+   [
+    "Occultic;Nine",
+    2016,
+    219200,
+    151488
+   ],
+   [
+    "Fune wo Amu",
+    2016,
+    49700,
+    70276
+   ],
+   [
+    "Ba La La Xiao Mo Xian Zhi: Feiyue Cai Ling Bao",
+    2016,
+    26000,
+    523
+   ],
+   [
+    "Akiba's Trip The Animation",
+    2017,
+    54200,
+    95322
+   ],
+   [
+    "Masamune-kun no Revenge",
+    2017,
+    119100,
+    398144
+   ],
+   [
+    "Youjo Senki",
+    2017,
+    99200,
+    419060
+   ],
+   [
+    "Urara Meirochou",
+    2017,
+    78900,
+    91714
+   ],
+   [
+    "Fuuka",
+    2017,
+    115300,
+    175773
+   ],
+   [
+    "Seiren",
+    2017,
+    51900,
+    128128
+   ],
+   [
+    "Minami Kamakura Koukou Joshi Jitenshabu",
+    2017,
+    70600,
+    15095
+   ],
+   [
+    "Shouwa Genroku Rakugo Shinjuu: Sukeroku Futatabi-hen",
+    2017,
+    39500,
+    106792
+   ],
+   [
+    "Ao no Exorcist: Kyoto Fujouou-hen",
+    2017,
+    101800,
+    372602
+   ],
+   [
+    "Schoolgirl Strikers: Animation Channel",
+    2017,
+    59400,
+    16450
+   ],
+   [
+    "Chain Chronicle: Haecceitas no Hikari",
+    2017,
+    16000,
+    75075
+   ],
+   [
+    "ēlDLIVE",
+    2017,
+    73800,
+    38062
+   ],
+   [
+    "Reikenzan: Eichi e no Shikaku",
+    2017,
+    59000,
+    31080
+   ],
+   [
+    "Demi-chan wa Kataritai",
+    2017,
+    104700,
+    249540
+   ],
+   [
+    "Idol Jihen",
+    2017,
+    43400,
+    10898
+   ],
+   [
+    "Tales of Zestiria the Cross 2nd Season",
+    2017,
+    29500,
+    108057
+   ],
+   [
+    "Little Witch Academia (TV)",
+    2017,
+    35600,
+    340616
+   ],
+   [
+    "Gabriel DropOut",
+    2017,
+    87500,
+    260479
+   ],
+   [
+    "Gintama.",
+    2017,
+    15800,
+    139309
+   ],
+   [
+    "Yowamushi Pedal: New Generation",
+    2017,
+    23200,
+    48027
+   ],
+   [
+    "ACCA: 13-ku Kansatsu-ka",
+    2017,
+    123000,
+    100022
+   ],
+   [
+    "Onihei",
+    2017,
+    19900,
+    30537
+   ],
+   [
+    "ChäoS;Child",
+    2017,
+    188100,
+    93639
+   ],
+   [
+    "Hand Shakers",
+    2017,
+    81900,
+    76563
+   ],
+   [
+    "Kemono Friends",
+    2017,
+    8300,
+    59898
+   ],
+   [
+    "Kono Subarashii Sekai ni Shukufuku wo! 2",
+    2017,
+    47800,
+    656711
+   ],
+   [
+    "Kobayashi-san Chi no Maid Dragon",
+    2017,
+    223100,
+    533709
+   ],
+   [
+    "Super Lovers 2",
+    2017,
+    85500,
+    45329
+   ],
+   [
+    "Marginal#4: Kiss kara Tsukuru Big Bang",
+    2017,
+    25000,
+    12012
+   ],
+   [
+    "Kuzu no Honkai",
+    2017,
+    203300,
+    338033
+   ],
+   [
+    "Rewrite 2nd Season",
+    2017,
+    80900,
+    76685
+   ],
+   [
+    "BanG Dream!",
+    2017,
+    34700,
+    42508
+   ],
+   [
+    "Kirakira☆Precure A La Mode",
+    2017,
+    11600,
+    6408
+   ],
+   [
+    "\"Eikou Naki Tensai-tachi\" Kara no Monogatari",
+    2017,
+    78900,
+    475
+   ],
+   [
+    "Shingeki no Kyojin Season 2",
+    2017,
+    235000,
+    979627
+   ],
+   [
+    "Boku no Hero Academia 2nd Season",
+    2017,
+    221800,
+    1023413
+   ],
+   [
+    "Future Card Buddyfight Battsu",
+    2017,
+    8100,
+    1829
+   ],
+   [
+    "Granblue Fantasy The Animation",
+    2017,
+    40600,
+    114231
+   ],
+   [
+    "Tsugumomo",
+    2017,
+    63700,
+    85981
+   ],
+   [
+    "Alice to Zouroku",
+    2017,
+    86700,
+    87073
+   ],
+   [
+    "Duel Masters (2017)",
+    2017,
+    8900,
+    1254
+   ],
+   [
+    "Warau Salesman New",
+    2017,
+    17200,
+    13978
+   ],
+   [
+    "Beyblade Burst God",
+    2017,
+    10100,
+    4185
+   ],
+   [
+    "Rokudenashi Majutsu Koushi to Akashic Records",
+    2017,
+    129300,
+    347381
+   ],
+   [
+    "Starmyu 2nd Season",
+    2017,
+    27400,
+    12117
+   ],
+   [
+    "Frame Arms Girl",
+    2017,
+    16500,
+    25798
+   ],
+   [
+    "Idol Time PriPara",
+    2017,
+    8800,
+    3573
+   ],
+   [
+    "Busou Shoujo Machiavellianism",
+    2017,
+    115800,
+    192531
+   ],
+   [
+    "Sakurada Reset",
+    2017,
+    284300,
+    102040
+   ],
+   [
+    "Oushitsu Kyoushi Heine",
+    2017,
+    44600,
+    80597
+   ],
+   [
+    "Boruto: Naruto Next Generations",
+    2017,
+    62900,
+    338963
+   ],
+   [
+    "Sakura Quest",
+    2017,
+    79200,
+    104304
+   ],
+   [
+    "Seikaisuru Kado",
+    2017,
+    10900,
+    84904
+   ],
+   [
+    "Renai Boukun",
+    2017,
+    106300,
+    202314
+   ],
+   [
+    "Clockwork Planet",
+    2017,
+    78500,
+    113978
+   ],
+   [
+    "Twin Angel Break",
+    2017,
+    49600,
+    9957
+   ],
+   [
+    "Kabuki-bu!",
+    2017,
+    43800,
+    15212
+   ],
+   [
+    "Hinako Note",
+    2017,
+    83700,
+    65472
+   ],
+   [
+    "Berserk 2nd Season",
+    2017,
+    81100,
+    97258
+   ],
+   [
+    "Tsuki ga Kirei",
+    2017,
+    72500,
+    251895
+   ],
+   [
+    "Rilu Rilu Fairilu: Mahou no Kagami",
+    2017,
+    28500,
+    1243
+   ],
+   [
+    "Shingeki no Bahamut: Virgin Soul",
+    2017,
+    17400,
+    157119
+   ],
+   [
+    "Kyoukai no Rinne 3rd Season",
+    2017,
+    103400,
+    16086
+   ],
+   [
+    "Re:Creators",
+    2017,
+    32700,
+    287926
+   ],
+   [
+    "Eromanga-sensei",
+    2017,
+    203800,
+    368133
+   ],
+   [
+    "ID-0",
+    2017,
+    22100,
+    15028
+   ],
+   [
+    "Uchouten Kazoku 2",
+    2017,
+    52500,
+    43438
+   ],
+   [
+    "Zero kara Hajimeru Mahou no Sho",
+    2017,
+    135500,
+    169491
+   ],
+   [
+    "Fukumenkei Noise",
+    2017,
+    91000,
+    68988
+   ],
+   [
+    "Shuumatsu Nani Shitemasu ka? Isogashii Desu ka? Sukutte Moratte Ii Desu ka?",
+    2017,
+    79300,
+    210610
+   ],
+   [
+    "Natsume Yuujinchou Roku",
+    2017,
+    103200,
+    101995
+   ],
+   [
+    "Saenai Heroine no Sodatekata ♭",
+    2017,
+    123900,
+    172953
+   ],
+   [
+    "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka Gaiden: Sword Oratoria",
+    2017,
+    101500,
+    226116
+   ],
+   [
+    "Atom: The Beginning",
+    2017,
+    37300,
+    24628
+   ],
+   [
+    "Sin: Nanatsu no Taizai",
+    2017,
+    14100,
+    90716
+   ],
+   [
+    "Tomica Hyper Rescue Drive Head: Kidou Kyuukyuu Keisatsu (TV)",
+    2017,
+    3600,
+    666
+   ],
+   [
+    "Ba La La Xiao Mo Xian Zhi: Feiyue Cai Ling Bao 2nd Season",
+    2017,
+    8300,
+    435
+   ],
+   [
+    "Yu☆Gi☆Oh! VRAINS",
+    2017,
+    15500,
+    25061
+   ],
+   [
+    "Hina Logi: From Luck & Logic",
+    2017,
+    25900,
+    20526
+   ],
+   [
+    "Kakegurui",
+    2017,
+    233700,
+    468890
+   ],
+   [
+    "Senki Zesshou Symphogear AXZ",
+    2017,
+    29600,
+    22505
+   ],
+   [
+    "Katsugeki/Touken Ranbu",
+    2017,
+    38200,
+    83665
+   ],
+   [
+    "Knight's & Magic",
+    2017,
+    124800,
+    135343
+   ],
+   [
+    "Fate/Apocrypha",
+    2017,
+    183500,
+    249495
+   ],
+   [
+    "Battle Girl High School",
+    2017,
+    55800,
+    18336
+   ],
+   [
+    "Keppeki Danshi! Aoyama-kun",
+    2017,
+    22600,
+    79149
+   ],
+   [
+    "Youkai Apartment no Yuuga na Nichijou",
+    2017,
+    34400,
+    47969
+   ],
+   [
+    "Isekai Shokudou",
+    2017,
+    134500,
+    121562
+   ],
+   [
+    "Koi to Uso",
+    2017,
+    146200,
+    206740
+   ],
+   [
+    "Saiyuuki Reload Blast",
+    2017,
+    86900,
+    29555
+   ],
+   [
+    "Nana Maru San Batsu",
+    2017,
+    23400,
+    56074
+   ],
+   [
+    "Vatican Kiseki Chousakan",
+    2017,
+    77200,
+    37223
+   ],
+   [
+    "Dive!!",
+    2017,
+    24000,
+    33599
+   ],
+   [
+    "Made in Abyss",
+    2017,
+    113200,
+    581663
+   ],
+   [
+    "Action Heroine Cheer Fruits",
+    2017,
+    55400,
+    10332
+   ],
+   [
+    "18if",
+    2017,
+    63100,
+    40306
+   ],
+   [
+    "Konbini Kareshi",
+    2017,
+    76800,
+    49848
+   ],
+   [
+    "Hitorijime My Hero",
+    2017,
+    112300,
+    64085
+   ],
+   [
+    "Shoukoku no Altair",
+    2017,
+    51000,
+    50183
+   ],
+   [
+    "Centaur no Nayami",
+    2017,
+    58100,
+    60277
+   ],
+   [
+    "Ballroom e Youkoso",
+    2017,
+    115800,
+    167588
+   ],
+   [
+    "Princess Principal",
+    2017,
+    29700,
+    126965
+   ],
+   [
+    "Tenshi no 3P!",
+    2017,
+    84300,
+    41915
+   ],
+   [
+    "Mahoujin Guruguru (2017)",
+    2017,
+    41800,
+    24706
+   ],
+   [
+    "New Game!!",
+    2017,
+    40600,
+    157617
+   ],
+   [
+    "Isekai wa Smartphone to Tomo ni.",
+    2017,
+    55200,
+    237433
+   ],
+   [
+    "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e (TV)",
+    2017,
+    565600,
+    344479
+   ],
+   [
+    "Gamers!",
+    2017,
+    134400,
+    330040
+   ],
+   [
+    "Jigoku Shoujo: Yoi no Togi",
+    2017,
+    109800,
+    37676
+   ],
+   [
+    "The Reflection",
+    2017,
+    89200,
+    25482
+   ],
+   [
+    "Owarimonogatari 2nd Season",
+    2017,
+    154400,
+    189944
+   ],
+   [
+    "Gintama.: Porori-hen",
+    2017,
+    15800,
+    87249
+   ],
+   [
+    "Infini-T Force",
+    2017,
+    36300,
+    6877
+   ],
+   [
+    "UQ Holder!: Mahou Sensei Negima! 2",
+    2017,
+    68800,
+    100697
+   ],
+   [
+    "Black Clover",
+    2017,
+    61200,
+    456083
+   ],
+   [
+    "Osomatsu-san 2nd Season",
+    2017,
+    55900,
+    35661
+   ],
+   [
+    "Juuni Taisen",
+    2017,
+    45100,
+    185042
+   ],
+   [
+    "Sengoku Night Blood",
+    2017,
+    25000,
+    29011
+   ],
+   [
+    "Tsukipro The Animation",
+    2017,
+    17400,
+    11037
+   ],
+   [
+    "Konohana Kitan",
+    2017,
+    115600,
+    87088
+   ],
+   [
+    "Urahara",
+    2017,
+    141800,
+    26969
+   ],
+   [
+    "Shokugeki no Souma: San no Sara",
+    2017,
+    79400,
+    426357
+   ],
+   [
+    "Just Because!",
+    2017,
+    75500,
+    175022
+   ],
+   [
+    "Ousama Game The Animation",
+    2017,
+    59900,
+    138290
+   ],
+   [
+    "Dynamic Chord",
+    2017,
+    56100,
+    6885
+   ],
+   [
+    "Kino no Tabi: The Beautiful World - The Animated Series",
+    2017,
+    158800,
+    116483
+   ],
+   [
+    "Shoujo Shuumatsu Ryokou",
+    2017,
+    159300,
+    168220
+   ],
+   [
+    "Code:Realize - Sousei no Himegimi",
+    2017,
+    26200,
+    55506
+   ],
+   [
+    "Yuuki Yuuna wa Yuusha de Aru: Washio Sumi no Shou",
+    2017,
+    56600,
+    28005
+   ],
+   [
+    "The iDOLM@STER SideM",
+    2017,
+    45100,
+    14397
+   ],
+   [
+    "Love Live! Sunshine!! 2nd Season",
+    2017,
+    12300,
+    65077
+   ],
+   [
+    "Time Bokan: Gyakushuu no San Akunin",
+    2017,
+    5500,
+    1276
+   ],
+   [
+    "ClassicaLoid 2nd Season",
+    2017,
+    20400,
+    5386
+   ],
+   [
+    "Houseki no Kuni (TV)",
+    2017,
+    81100,
+    222239
+   ],
+   [
+    "Garo: Vanishing Line",
+    2017,
+    51200,
+    50614
+   ],
+   [
+    "Kekkai Sensen & Beyond",
+    2017,
+    316300,
+    222920
+   ],
+   [
+    "Blend S",
+    2017,
+    104600,
+    300538
+   ],
+   [
+    "Kujira no Kora wa Sajou ni Utau",
+    2017,
+    138900,
+    123964
+   ],
+   [
+    "Mahoutsukai no Yome",
+    2017,
+    86900,
+    476459
+   ],
+   [
+    "Hoozuki no Reitetsu 2nd Season",
+    2017,
+    44100,
+    28922
+   ],
+   [
+    "Himouto! Umaru-chan R",
+    2017,
+    73100,
+    129731
+   ],
+   [
+    "Imouto sae Ireba Ii.",
+    2017,
+    129100,
+    170343
+   ],
+   [
+    "Animegataris",
+    2017,
+    20500,
+    53833
+   ],
+   [
+    "Two Car",
+    2017,
+    46300,
+    17346
+   ],
+   [
+    "Cardfight!! Vanguard G: Z",
+    2017,
+    4600,
+    3596
+   ],
+   [
+    "Wake Up, Girls! Shin Shou",
+    2017,
+    47700,
+    9531
+   ],
+   [
+    "Evil or Live",
+    2017,
+    236100,
+    49773
+   ],
+   [
+    "Boku no Kanojo ga Majimesugiru Sho-bitch na Ken",
+    2017,
+    112900,
+    135010
+   ],
+   [
+    "Inuyashiki",
+    2017,
+    235100,
+    294772
+   ],
+   [
+    "RoboMasters the Animated Series",
+    2017,
+    51500,
+    10483
+   ],
+   [
+    "Dies Irae",
+    2017,
+    55200,
+    97796
+   ],
+   [
+    "3-gatsu no Lion 2nd Season",
+    2017,
+    60500,
+    169544
+   ],
+   [
+    "Yuuki Yuuna wa Yuusha de Aru: Yuusha no Shou",
+    2017,
+    23900,
+    25629
+   ],
+   [
+    "Itsudatte Bokura no Koi wa 10 cm Datta.",
+    2017,
+    36800,
+    93726
+   ],
+   [
+    "Sora yori mo Tooi Basho",
+    2018,
+    34400,
+    238833
+   ],
+   [
+    "Yuru Camp△",
+    2018,
+    41900,
+    209936
+   ],
+   [
+    "Ramen Daisuki Koizumi-san",
+    2018,
+    49000,
+    42332
+   ],
+   [
+    "Toji no Miko",
+    2018,
+    32600,
+    53661
+   ],
+   [
+    "Itou Junji: Collection",
+    2018,
+    192200,
+    70124
+   ],
+   [
+    "Grancrest Senki",
+    2018,
+    262600,
+    152336
+   ],
+   [
+    "Citrus",
+    2018,
+    123400,
+    240425
+   ],
+   [
+    "Sanrio Danshi",
+    2018,
+    59600,
+    28570
+   ],
+   [
+    "Cardcaptor Sakura: Clear Card-hen",
+    2018,
+    42400,
+    76643
+   ],
+   [
+    "IDOLiSH7",
+    2018,
+    37200,
+    24342
+   ],
+   [
+    "Mitsuboshi Colors",
+    2018,
+    85400,
+    59810
+   ],
+   [
+    "Gakuen Babysitters",
+    2018,
+    53300,
+    94090
+   ],
+   [
+    "Slow Start",
+    2018,
+    63600,
+    52116
+   ],
+   [
+    "Zoku Touken Ranbu: Hanamaru",
+    2018,
+    27500,
+    18374
+   ],
+   [
+    "Karakai Jouzu no Takagi-san",
+    2018,
+    24600,
+    235513
+   ],
+   [
+    "Ryuuou no Oshigoto!",
+    2018,
+    51500,
+    98058
+   ],
+   [
+    "Kokkoku",
+    2018,
+    155300,
+    119560
+   ],
+   [
+    "Gintama.: Shirogane no Tamashii-hen",
+    2018,
+    20300,
+    82056
+   ],
+   [
+    "Overlord II",
+    2018,
+    66800,
+    443731
+   ],
+   [
+    "Yowamushi Pedal: Glory Line",
+    2018,
+    19700,
+    30843
+   ],
+   [
+    "Basilisk: Ouka Ninpouchou",
+    2018,
+    21800,
+    25171
+   ],
+   [
+    "Dame x Prince Anime Caravan",
+    2018,
+    45000,
+    17616
+   ],
+   [
+    "Violet Evergarden",
+    2018,
+    388400,
+    635262
+   ],
+   [
+    "Death March kara Hajimaru Isekai Kyousoukyoku",
+    2018,
+    80000,
+    241616
+   ],
+   [
+    "Märchen Mädchen",
+    2018,
+    72300,
+    31634
+   ],
+   [
+    "Koi wa Ameagari no You ni",
+    2018,
+    181300,
+    147831
+   ],
+   [
+    "Miira no Kaikata",
+    2018,
+    114100,
+    61459
+   ],
+   [
+    "Hakata Tonkotsu Ramens",
+    2018,
+    31200,
+    99011
+   ],
+   [
+    "Hakyuu Houshin Engi",
+    2018,
+    38300,
+    16031
+   ],
+   [
+    "Hakumei to Mikochi",
+    2018,
+    113000,
+    39786
+   ],
+   [
+    "Nanatsu no Taizai: Imashime no Fukkatsu",
+    2018,
+    70200,
+    470365
+   ],
+   [
+    "Killing Bites",
+    2018,
+    80900,
+    100623
+   ],
+   [
+    "Gin no Guardian II",
+    2018,
+    50600,
+    36149
+   ],
+   [
+    "Darling in the FranXX",
+    2018,
+    68000,
+    580308
+   ],
+   [
+    "Beatless",
+    2018,
+    183300,
+    114108
+   ],
+   [
+    "Saiki Kusuo no Ψ-nan 2",
+    2018,
+    63000,
+    180322
+   ],
+   [
+    "Fate/Extra: Last Encore",
+    2018,
+    45300,
+    116477
+   ],
+   [
+    "Hug tto! Precure",
+    2018,
+    9300,
+    8748
+   ],
+   [
+    "Ling Qi 2",
+    2018,
+    61900,
+    19271
+   ],
+   [
+    "Juushinki Pandora",
+    2018,
+    18500,
+    25205
+   ],
+   [
+    "Gegege no Kitarou (2018)",
+    2018,
+    17500,
+    32858
+   ],
+   [
+    "Duel Masters!",
+    2018,
+    5700,
+    746
+   ],
+   [
+    "Uma Musume: Pretty Derby (TV)",
+    2018,
+    30600,
+    64377
+   ],
+   [
+    "Kakuriyo no Yadomeshi",
+    2018,
+    47600,
+    70545
+   ],
+   [
+    "Mahou Shoujo Ore",
+    2018,
+    53200,
+    58437
+   ],
+   [
+    "Beyblade Burst Chouzetsu",
+    2018,
+    6500,
+    2774
+   ],
+   [
+    "Ginga Eiyuu Densetsu: Die Neue These - Kaikou",
+    2018,
+    27500,
+    53631
+   ],
+   [
+    "Tokyo Ghoul:re",
+    2018,
+    177900,
+    432650
+   ],
+   [
+    "Captain Tsubasa (2018)",
+    2018,
+    64100,
+    43954
+   ],
+   [
+    "Gundam Build Divers",
+    2018,
+    23600,
+    15232
+   ],
+   [
+    "Lupin III: Part 5",
+    2018,
+    30300,
+    21342
+   ],
+   [
+    "3D Kanojo: Real Girl",
+    2018,
+    56800,
+    139055
+   ],
+   [
+    "Comic Girls",
+    2018,
+    75100,
+    89921
+   ],
+   [
+    "Tada-kun wa Koi wo Shinai",
+    2018,
+    54700,
+    139022
+   ],
+   [
+    "Aikatsu Friends!",
+    2018,
+    10600,
+    6809
+   ],
+   [
+    "Inazuma Eleven: Ares no Tenbin",
+    2018,
+    4400,
+    16658
+   ],
+   [
+    "Saredo Tsumibito wa Ryuu to Odoru",
+    2018,
+    103100,
+    41990
+   ],
+   [
+    "Gurazeni",
+    2018,
+    43400,
+    8925
+   ],
+   [
+    "Hinamatsuri",
+    2018,
+    57400,
+    254075
+   ],
+   [
+    "Megalo Box",
+    2018,
+    17600,
+    245621
+   ],
+   [
+    "Lostorage Conflated WIXOSS",
+    2018,
+    28600,
+    21585
+   ],
+   [
+    "Devils Line",
+    2018,
+    126500,
+    107641
+   ],
+   [
+    "Mahou Shoujo Site",
+    2018,
+    159900,
+    108393
+   ],
+   [
+    "Boku no Hero Academia 3rd Season",
+    2018,
+    207700,
+    781026
+   ],
+   [
+    "Major 2nd (TV)",
+    2018,
+    9800,
+    16909
+   ],
+   [
+    "Amanchu! Advance",
+    2018,
+    89600,
+    24153
+   ],
+   [
+    "Future Card Buddyfight Battsu: All-Star Fight",
+    2018,
+    5000,
+    875
+   ],
+   [
+    "Nil Admirari no Tenbin",
+    2018,
+    33500,
+    24213
+   ],
+   [
+    "Lost Song",
+    2018,
+    48400,
+    20054
+   ],
+   [
+    "Persona 5 the Animation",
+    2018,
+    28200,
+    132740
+   ],
+   [
+    "Sword Art Online Alternative: Gun Gale Online",
+    2018,
+    76100,
+    290106
+   ],
+   [
+    "Caligula",
+    2018,
+    25700,
+    57239
+   ],
+   [
+    "Cutie Honey Universe",
+    2018,
+    68100,
+    14095
+   ],
+   [
+    "Hoozuki no Reitetsu 2nd Season: Sono Ni",
+    2018,
+    38100,
+    16465
+   ],
+   [
+    "Kiratto Pri☆chan",
+    2018,
+    4800,
+    2652
+   ],
+   [
+    "Golden Kamuy",
+    2018,
+    32600,
+    131442
+   ],
+   [
+    "Piano no Mori (TV)",
+    2018,
+    31200,
+    57314
+   ],
+   [
+    "Shokugeki no Souma: San no Sara - Tootsuki Ressha-hen",
+    2018,
+    67900,
+    305580
+   ],
+   [
+    "Binan Koukou Chikyuu Boueibu Happy Kiss!",
+    2018,
+    10700,
+    7902
+   ],
+   [
+    "Rokuhoudou Yotsuiro Biyori",
+    2018,
+    45600,
+    18575
+   ],
+   [
+    "Steins;Gate 0",
+    2018,
+    62300,
+    420190
+   ],
+   [
+    "Butlers: Chitose Momotose Monogatari",
+    2018,
+    51000,
+    18285
+   ],
+   [
+    "Last Period: Owarinaki Rasen no Monogatari",
+    2018,
+    29200,
+    26036
+   ],
+   [
+    "Full Metal Panic! Invisible Victory",
+    2018,
+    67800,
+    62820
+   ],
+   [
+    "Wotaku ni Koi wa Muzukashii",
+    2018,
+    177000,
+    307339
+   ],
+   [
+    "Dorei-ku The Animation",
+    2018,
+    131300,
+    42996
+   ],
+   [
+    "Hisone to Maso-tan",
+    2018,
+    75500,
+    52218
+   ],
+   [
+    "High School DxD Hero",
+    2018,
+    136600,
+    205795
+   ],
+   [
+    "Cardfight!! Vanguard (2018)",
+    2018,
+    6800,
+    5189
+   ],
+   [
+    "Future Card Shin Buddyfight",
+    2018,
+    6300,
+    1146
+   ],
+   [
+    "Island",
+    2018,
+    61000,
+    83683
+   ],
+   [
+    "Hanebado!",
+    2018,
+    60400,
+    103159
+   ],
+   [
+    "Senjuushi",
+    2018,
+    17400,
+    10026
+   ],
+   [
+    "Back Street Girls: Gokudolls",
+    2018,
+    59200,
+    64490
+   ],
+   [
+    "Chuukan Kanriroku Tonegawa",
+    2018,
+    187300,
+    25102
+   ],
+   [
+    "Yume Oukoku to Nemureru 100-nin no Ouji-sama",
+    2018,
+    15900,
+    11825
+   ],
+   [
+    "Sunohara-sou no Kanrinin-san",
+    2018,
+    81200,
+    65680
+   ],
+   [
+    "Isekai Maou to Shoukan Shoujo no Dorei Majutsu",
+    2018,
+    29000,
+    277413
+   ],
+   [
+    "Chio-chan no Tsuugakuro",
+    2018,
+    59600,
+    71325
+   ],
+   [
+    "Harukana Receive",
+    2018,
+    48600,
+    64166
+   ],
+   [
+    "Satsuriku no Tenshi",
+    2018,
+    75600,
+    230475
+   ],
+   [
+    "Shichisei no Subaru",
+    2018,
+    137400,
+    75742
+   ],
+   [
+    "Banana Fish",
+    2018,
+    67100,
+    183300
+   ],
+   [
+    "Ongaku Shoujo (TV)",
+    2018,
+    24300,
+    10964
+   ],
+   [
+    "Zoids Wild",
+    2018,
+    2700,
+    3967
+   ],
+   [
+    "Hataraku Saibou (TV)",
+    2018,
+    64100,
+    259080
+   ],
+   [
+    "Asobi Asobase",
+    2018,
+    122400,
+    172610
+   ],
+   [
+    "Hyakuren no Haou to Seiyaku no Valkyria",
+    2018,
+    72900,
+    91549
+   ],
+   [
+    "Planet With",
+    2018,
+    38900,
+    41814
+   ],
+   [
+    "Space Bug",
+    2018,
+    20600,
+    472
+   ],
+   [
+    "Gintama.: Shirogane no Tamashii-hen - Kouhan-sen",
+    2018,
+    20300,
+    67444
+   ],
+   [
+    "Jashin-chan Dropkick",
+    2018,
+    54100,
+    51921
+   ],
+   [
+    "Kyoto Teramachi Sanjou no Holmes",
+    2018,
+    40500,
+    35171
+   ],
+   [
+    "Phantom in the Twilight",
+    2018,
+    82200,
+    27989
+   ],
+   [
+    "Overlord III",
+    2018,
+    81900,
+    348792
+   ],
+   [
+    "Aguu: Tensai Ningyou",
+    2018,
+    125500,
+    5380
+   ],
+   [
+    "Angolmois: Genkou Kassenki",
+    2018,
+    63500,
+    39035
+   ],
+   [
+    "Shinya! Tensai Bakabon",
+    2018,
+    48600,
+    2469
+   ],
+   [
+    "Free!: Dive to the Future",
+    2018,
+    58200,
+    67348
+   ],
+   [
+    "Sirius",
+    2018,
+    60500,
+    117987
+   ],
+   [
+    "Shoujo☆Kageki Revue Starlight",
+    2018,
+    43900,
+    45185
+   ],
+   [
+    "High Score Girl",
+    2018,
+    68600,
+    101399
+   ],
+   [
+    "Yuragi-sou no Yuuna-san",
+    2018,
+    45700,
+    123299
+   ],
+   [
+    "Grand Blue",
+    2018,
+    45900,
+    236595
+   ],
+   [
+    "Happy Sugar Life",
+    2018,
+    172400,
+    117492
+   ],
+   [
+    "Lord of Vermilion: Guren no Ou",
+    2018,
+    35900,
+    28493
+   ],
+   [
+    "Shingeki no Kyojin Season 3",
+    2018,
+    292200,
+    608172
+   ],
+   [
+    "Tsukumogami Kashimasu",
+    2018,
+    12700,
+    11326
+   ],
+   [
+    "Fate/Extra: Last Encore - Illustrias Tendousetsu",
+    2018,
+    35800,
+    32186
+   ],
+   [
+    "Muhyo to Rouji no Mahouritsu Soudan Jimusho",
+    2018,
+    91100,
+    26789
+   ],
+   [
+    "RErideD: Tokigoe no Derrida",
+    2018,
+    45800,
+    32987
+   ],
+   [
+    "Beatless Final Stage",
+    2018,
+    144800,
+    19848
+   ],
+   [
+    "Double Decker! Doug & Kirill",
+    2018,
+    28900,
+    26567
+   ],
+   [
+    "Akanesasu Shoujo",
+    2018,
+    32600,
+    25329
+   ],
+   [
+    "Tensei shitara Slime Datta Ken",
+    2018,
+    129300,
+    439570
+   ],
+   [
+    "Ken En Ken: Aoki Kagayaki",
+    2018,
+    13800,
+    11556
+   ],
+   [
+    "Kaze ga Tsuyoku Fuiteiru",
+    2018,
+    32000,
+    118998
+   ],
+   [
+    "Sora to Umi no Aida",
+    2018,
+    7200,
+    15932
+   ],
+   [
+    "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
+    2018,
+    120100,
+    479848
+   ],
+   [
+    "Zombieland Saga",
+    2018,
+    37500,
+    228184
+   ],
+   [
+    "Toaru Majutsu no Index III",
+    2018,
+    130800,
+    121989
+   ],
+   [
+    "Hinomaruzumou",
+    2018,
+    38400,
+    58387
+   ],
+   [
+    "Tonari no Kyuuketsuki-san",
+    2018,
+    63900,
+    59329
+   ],
+   [
+    "Bakumatsu",
+    2018,
+    27500,
+    14878
+   ],
+   [
+    "Gakuen Basara",
+    2018,
+    45700,
+    12776
+   ],
+   [
+    "Uchi no Maid ga Uzasugiru!",
+    2018,
+    65700,
+    69697
+   ],
+   [
+    "Yagate Kimi ni Naru",
+    2018,
+    134600,
+    126027
+   ],
+   [
+    "Gurazeni Season 2",
+    2018,
+    34300,
+    3132
+   ],
+   [
+    "Inazuma Eleven: Orion no Kokuin",
+    2018,
+    4400,
+    8897
+   ],
+   [
+    "Radiant",
+    2018,
+    31800,
+    92363
+   ],
+   [
+    "Kishuku Gakkou no Juliet",
+    2018,
+    158700,
+    138078
+   ],
+   [
+    "Gyakuten Saiban: Sono \"Shinjitsu\", Igi Ari! Season 2",
+    2018,
+    29900,
+    19120
+   ],
+   [
+    "Irozuku Sekai no Ashita kara",
+    2018,
+    95700,
+    164419
+   ],
+   [
+    "Dakaretai Otoko 1-i ni Odosarete Imasu.",
+    2018,
+    82500,
+    39590
+   ],
+   [
+    "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
+    2018,
+    70500,
+    255280
+   ],
+   [
+    "SSSS.Gridman",
+    2018,
+    58600,
+    145858
+   ],
+   [
+    "Fairy Tail: Final Series",
+    2018,
+    44600,
+    204865
+   ],
+   [
+    "Sword Art Online: Alicization",
+    2018,
+    104400,
+    388815
+   ],
+   [
+    "Ulysses: Jehanne Darc to Renkin no Kishi",
+    2018,
+    100800,
+    62118
+   ],
+   [
+    "Anima Yell!",
+    2018,
+    53600,
+    25601
+   ],
+   [
+    "Release the Spyce",
+    2018,
+    57100,
+    45524
+   ],
+   [
+    "Goblin Slayer",
+    2018,
+    150100,
+    450543
+   ],
+   [
+    "Golden Kamuy 2nd Season",
+    2018,
+    25800,
+    64691
+   ],
+   [
+    "Tokyo Ghoul:re 2nd Season",
+    2018,
+    177900,
+    250452
+   ],
+   [
+    "Hashiri Tsuzukete Yokattatte.",
+    2018,
+    37900,
+    8258
+   ],
+   [
+    "Ore ga Suki nano wa Imouto dakedo Imouto ja Nai",
+    2018,
+    102800,
+    68689
+   ],
+   [
+    "Conception",
+    2018,
+    40200,
+    60108
+   ],
+   [
+    "Merc Storia: Mukiryoku no Shounen to Bin no Naka no Shoujo",
+    2018,
+    22700,
+    20289
+   ],
+   [
+    "Karakuri Circus (TV)",
+    2018,
+    77600,
+    56787
+   ],
+   [
+    "Beelzebub-jou no Okinimesu mama.",
+    2018,
+    116700,
+    45033
+   ],
+   [
+    "Senran Kagura Shinovi Master: Tokyo Youma-hen",
+    2018,
+    33800,
+    24253
+   ],
+   [
+    "Tsurune: Kazemai Koukou Kyuudoubu",
+    2018,
+    318600,
+    58953
+   ],
+   [
+    "Hangyakusei Million Arthur",
+    2018,
+    32300,
+    18754
+   ]
+  ]
+ },
+ "estimator": {
+  "coef": {
+   "Action": 0.0851,
+   "Adventure": -0.0823,
+   "Comedy": -0.0527,
+   "Demons": -0.0342,
+   "Drama": 0.0379,
+   "Ecchi": -0.025,
+   "Fantasy": -0.0266,
+   "Game": -0.1336,
+   "Harem": -0.0493,
+   "Historical": -0.2142,
+   "Horror": 0.051,
+   "Magic": -0.0721,
+   "Martial Arts": -0.2589,
+   "Mecha": -0.1234,
+   "Military": -0.0146,
+   "Music": -0.113,
+   "Mystery": 0.0635,
+   "Parody": -0.0055,
+   "Psychological": 0.3099,
+   "Romance": 0.1387,
+   "Samurai": 0.0949,
+   "School": 0.0309,
+   "Sci-Fi": -0.0351,
+   "Seinen": -0.0393,
+   "Shoujo": -0.1375,
+   "Shounen": 0.0471,
+   "Slice of Life": 0.0321,
+   "Space": -0.1956,
+   "Sports": -0.1156,
+   "Super Power": 0.2025,
+   "Supernatural": 0.0156,
+   "Vampire": 0.0894,
+   "from manga": 0.2226,
+   "from light novel": 0.4056,
+   "from visual novel": 0.1531,
+   "from game": -0.0745,
+   "from 4-koma manga": 0.2399,
+   "from web manga": 0.3169,
+   "from novel": 0.0056,
+   "from other": -0.3111,
+   "studio_record": 1.0381,
+   "sequel": -0.0894
+  },
+  "genres": [
+   "Action",
+   "Adventure",
+   "Comedy",
+   "Demons",
+   "Drama",
+   "Ecchi",
+   "Fantasy",
+   "Game",
+   "Harem",
+   "Historical",
+   "Horror",
+   "Magic",
+   "Martial Arts",
+   "Mecha",
+   "Military",
+   "Music",
+   "Mystery",
+   "Parody",
+   "Psychological",
+   "Romance",
+   "Samurai",
+   "School",
+   "Sci-Fi",
+   "Seinen",
+   "Shoujo",
+   "Shounen",
+   "Slice of Life",
+   "Space",
+   "Sports",
+   "Super Power",
+   "Supernatural",
+   "Vampire"
+  ],
+  "sources": [
+   "from manga",
+   "from light novel",
+   "from visual novel",
+   "from game",
+   "from 4-koma manga",
+   "from web manga",
+   "from novel",
+   "from other"
+  ],
+  "average": {
+   "genre": 0.0,
+   "source": 0.1475,
+   "studio": 0.0439,
+   "sequel": -0.0211
+  },
+  "level": 4.714,
+  "last_year_members": [
+   472,
+   836,
+   1606,
+   2671,
+   3086,
+   4660,
+   5801,
+   7915,
+   8627,
+   8910,
+   10206,
+   11296,
+   11727,
+   13235,
+   14906,
+   15789,
+   16255,
+   16717,
+   17587,
+   18345,
+   18646,
+   19138,
+   19754,
+   20185,
+   21409,
+   24153,
+   24241,
+   24673,
+   25176,
+   25314,
+   25861,
+   26637,
+   28008,
+   28551,
+   31220,
+   32319,
+   32976,
+   35793,
+   39233,
+   39944,
+   41954,
+   42675,
+   44210,
+   45178,
+   49781,
+   52156,
+   53634,
+   56274,
+   57280,
+   58400,
+   58953,
+   59674,
+   60698,
+   62229,
+   64002,
+   64444,
+   65005,
+   67351,
+   68388,
+   69901,
+   70700,
+   75378,
+   80064,
+   85877,
+   91613,
+   93742,
+   98552,
+   100808,
+   103088,
+   108151,
+   115049,
+   117551,
+   118835,
+   120914,
+   124056,
+   131441,
+   136562,
+   139036,
+   146171,
+   151788,
+   169285,
+   181269,
+   204902,
+   208934,
+   229280,
+   235729,
+   238653,
+   241186,
+   247349,
+   254171,
+   258315,
+   283942,
+   306001,
+   347031,
+   409883,
+   435404,
+   444542,
+   467135,
+   533745,
+   615638,
+   781025
+  ],
+  "studios": {
+   "8bit": 0.188,
+   "A-1 Pictures": 0.269,
+   "A.C.G.T.": -0.088,
+   "AIC": 0.071,
+   "Arms": -0.011,
+   "Artland": 0.092,
+   "Bee Train": 0.053,
+   "Bones": 0.372,
+   "Brain's Base": 0.092,
+   "David Production": 0.191,
+   "Diomedéa": 0.084,
+   "Doga Kobo": 0.065,
+   "feel.": 0.111,
+   "Gainax": 0.116,
+   "Gonzo": 0.158,
+   "Group TAC": -0.117,
+   "Hal Film Maker": 0.025,
+   "J.C.Staff": 0.13,
+   "Kyoto Animation": 0.596,
+   "Lerche": 0.32,
+   "LIDENFILMS": 0.144,
+   "Madhouse": 0.234,
+   "Manglobe": 0.258,
+   "MAPPA": 0.195,
+   "Nippon Animation": -0.384,
+   "OLM": -0.708,
+   "P.A. Works": 0.279,
+   "Production I.G": 0.105,
+   "Satelight": -0.108,
+   "Shaft": 0.188,
+   "SILVER LINK.": 0.145,
+   "Studio Comet": -0.404,
+   "Studio Deen": -0.037,
+   "Studio Gokumi": -0.096,
+   "Studio Hibari": -0.294,
+   "Studio Pierrot": 0.118,
+   "Sunrise": -0.103,
+   "SynergySP": -0.204,
+   "Tatsunoko Production": -0.451,
+   "Telecom Animation Film": -0.219,
+   "TMS Entertainment": -0.311,
+   "TNK": -0.006,
+   "Toei Animation": -0.448,
+   "White Fox": 0.332,
+   "Xebec": -0.092,
+   "Zexcs": -0.108
+  }
+ }
+}
