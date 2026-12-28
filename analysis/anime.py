@@ -14,19 +14,18 @@ LATER_SEASON = re.compile(
 
 
 def load(anime_csv, details_csv):
-    """Return (rows as shipped, one row per anime with format, source and studios added)."""
-    raw = pd.read_csv(anime_csv)
+    """One row per anime, with format, source, studios and episode length added."""
     details = pd.read_csv(details_csv, usecols=["MAL_ID", "Type", "Source", "Studios", "Duration"]).rename(
         columns={"MAL_ID": "uid", "Type": "type", "Source": "source", "Studios": "studios", "Duration": "minutes"})
     details["minutes"] = details["minutes"].map(minutes)
-    df = raw.drop_duplicates("uid").merge(details, on="uid", how="left")
+    df = pd.read_csv(anime_csv).drop_duplicates("uid").merge(details, on="uid", how="left")
     df["genres"] = df["genre"].map(lambda g: sorted(set(ast.literal_eval(g))) if isinstance(g, str) else [])
     df["studios"] = df["studios"].map(lambda s: [] if s in ("Unknown", None) or s != s else s.split(", "))
     df["date"] = pd.to_datetime(df["aired"].astype(str).str.split(" to ").str[0], errors="coerce", format="mixed")
     df["year"] = df["date"].dt.year
     df["log_members"] = np.log10(df["members"])
     df["sequel"] = sequels(df)
-    return raw, df
+    return df
 
 
 def minutes(text):
@@ -96,13 +95,3 @@ def features(d, min_titles=40):
         "studio": d[["studio_record"]].astype(float),
         "sequel": d[["sequel"]].astype(float),
     }
-
-
-def original_rows(raw, low, high):
-    """The rows the 2023 notebook really read for ranks low < r < high.
-
-    It looped over popularity *values* and used each one as a row *number*:
-        for i in df['popularity']: if i < 5000: group.append(df.synopsis[i])
-    """
-    ranks = raw["popularity"]
-    return raw.iloc[ranks[(ranks > low) & (ranks < high)].tolist()]

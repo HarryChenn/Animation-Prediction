@@ -2,13 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from anime import franchise, minutes, original_rows, sequels, studio_record
+from anime import franchise, minutes, sequels, studio_record
 from models import effects, predict
-
-
-def test_original_rows_uses_rank_as_row_number():
-    raw = pd.DataFrame({"title": list("abcd"), "popularity": [3, 1, 2, 0]})
-    assert original_rows(raw, -1, 3)["title"].tolist() == ["b", "c", "a"]
 
 
 def test_minutes():
