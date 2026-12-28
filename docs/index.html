@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animation Prediction</title>
+<meta name="claude:search" content="A one-page data story about which anime become popular on MyAnimeList, by genre, synopsis wording and studio. It opens with barcode-like strips on a yellow field that show where each genre sits in the popularity ranking, then compares words, studios and scores, and explains a bug found in the first version of the study. Also: anime popularity analysis, research project page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+2:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1a16);--ink:light-dark(#17150f,#f4f0e4);--soft:light-dark(#5b574b,#b9b3a2);--line:light-dark(#dedacd,#3b372e);--track:light-dark(#f1eee4,#2a2720);--pop:light-dark(#d7263d,#e8495f);--obs:light-dark(#2b59c3,#5580ea);--field:light-dark(#ffd60a,#e9c000);--red:light-dark(#c01e35,#8f1728)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS 2","Hiragino Sans","Noto Sans",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,76px);padding-inline:max(16px,calc((100% - 1160px)/2),4vw)}
+h1,h2{font-family:"Dela Gothic One","M PLUS 2",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(25px,3.4vw,36px);max-width:22em}
+h3{font-size:18px;line-height:1.35;margin:0 0 4px}
+p{margin:14px 0 0;max-width:66ch}
+.note{color:var(--soft);font-size:14px;line-height:1.55}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--obs);outline-offset:2px}
+nav{display:flex;gap:4px 22px;overflow-x:auto;margin-bottom:clamp(20px,3vw,36px);font-weight:500;font-size:15px}
+nav a{flex:none;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:700}
+.field{background:var(--field);color:#17150f}
+.field a:focus-visible,.red a:focus-visible,.red .scroll:focus-visible{outline-color:currentColor}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.top p{margin:0;font-size:17px}
+#strips{margin-top:clamp(22px,3vw,38px)}
+.strip{display:grid;grid-template-columns:84px minmax(0,1fr) 52px;gap:0 14px;align-items:center;margin-top:7px;font-weight:700}
+.strip canvas{display:block;width:100%;height:clamp(26px,4.2vw,40px);background:rgb(23 21 15/.07)}
+.strip b{font-variant-numeric:tabular-nums;text-align:right}
+.ends{font-weight:500;font-size:14px;line-height:1.35}
+.ends span{display:flex;justify-content:space-between;gap:12px}
+.cap{font-size:14px;margin-top:16px;max-width:76ch}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:28px}
+.bars{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:var(--w,112px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.3}
+.t{position:relative;height:14px;background:var(--track)}
+.t i{position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--c,var(--pop));border-radius:0 4px 4px 0;min-width:2px}
+.t b{position:absolute;left:calc(var(--v) + 6px);top:50%;translate:0 -50%;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;background:var(--bg);padding-inline:3px;line-height:14px;z-index:1}
+.t u{position:absolute;inset:-5px auto -5px var(--m);border-left:1.5px dashed var(--soft)}
+.two{display:grid;gap:2px}
+details{margin-top:26px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 14px 7px 0;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child,.lead th,.lead td{text-align:left}
+th{font-weight:500;color:var(--soft);line-height:1.3;vertical-align:bottom}
+ol{list-style:none;margin:14px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.rank .t{background:none}
+.old .t{--c:light-dark(#a39d8c,#7b7566)}
+.rng{position:relative;height:22px}
+.rng::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid var(--line)}
+.rng i{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--obs);left:var(--a);width:var(--b);opacity:.45}
+.rng em{position:absolute;top:4px;left:var(--m);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--obs);box-shadow:0 0 0 2px var(--bg)}
+.rng u{position:absolute;inset:-5px auto -4px var(--r);border-left:1.5px dashed var(--soft)}
+.axis{position:relative;height:20px;font-size:13px;color:var(--soft)}
+.axis span{position:absolute;translate:-50% 0}
+.ans{margin-top:44px}
+.red{background:var(--red);color:#fff}
+.red .note{color:#ffe3e6}
+.red pre{overflow-x:auto;margin:22px 0 0;padding:16px 18px;background:#17150f;color:#f4f0e4;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.red pre mark{background:#ffd60a;color:#17150f;padding:0 3px}
+.red th{color:#ffe3e6}.red th,.red td{border-color:rgb(255 255 255/.28)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:34px}
+.big b{display:block;font:400 clamp(32px,5vw,50px)/1.1 "Dela Gothic One","M PLUS 2",sans-serif}
+.big span{display:block;margin-top:6px;font-size:15px;line-height:1.5}
+.list{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:14px}
+.list li{max-width:66ch}
+.code{overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0;padding:14px 16px;background:#17150f;color:#f4f0e4}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#17150f;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:4px;max-width:240px;opacity:0;left:0;top:0}
+@media(max-width:760px){.top,.cols{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:66px minmax(0,1fr) 42px;gap:0 8px;font-size:14px}.big{grid-template-columns:minmax(0,1fr)}#genres .bars{gap:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band field" id="top">
+  <nav aria-label="Sections"><a href="#top">Animation Prediction</a><a href="#genres">Genres</a><a href="#words">Words</a><a href="#studios">Studios</a><a href="#questions">Open questions</a><a href="#bug">What went wrong</a><a href="#method">Method</a></nav>
+  <div class="top">
+    <h1>Popular anime goes to school. Songs and kids’ shows stay obscure.</h1>
+    <p>What separates a well-known anime from one nobody lists? This is a 2023 study of MyAnimeList data, rerun on 16,216 titles after its original results turned out to come from the wrong rows.</p>
+  </div>
+  <div id="strips">
+    <div class="strip ends"><span></span><span><span>Rank 1, Death Note</span><span>Rank 16,338</span></span><b>Top 5,000</b></div>
+  </div>
+  <p class="cap">Each hairline covers 16 places in the popularity ranking, and it is darker where more titles of that genre sit. The number is the share of the genre’s titles ranked above 5,000. For all anime it is 30.6%.</p>
+</header>
+
+<main>
+<section class="band" id="genres">
+  <h2>Harem, ecchi and school titles reach the top 5,000 most often</h2>
+  <p>Eight in ten harem titles are in the popular group, against one in twenty-five kids’ titles. Shounen, the genre the 2023 study suspected, does do well: 57.8% of its titles are popular.</p>
+  <div class="cols" id="genreBars"></div>
+  <p class="note">Share of each genre’s titles ranked above 5,000. The dashed line is all anime, 30.6%. Genres with at least 150 titles; a title counts in every genre it carries. One adult-only genre (14.2%) is in the table but not drawn.</p>
+  <details><summary>Table: every genre, all three groups</summary><div class="scroll" tabindex="0"><table id="genreTable"></table></div></details>
+</section>
+
+<section class="band" id="words" style="padding-top:0">
+  <h2>Popular synopses are about students, obscure ones about songs</h2>
+  <p>These are the eight words that lean hardest towards each end of the ranking, with the share of synopses that use them.</p>
+  <div class="key"><span><i style="--c:var(--pop)"></i>Popular, rank 1 to 4,999</span><span><i style="--c:var(--obs)"></i>Obscure, rank 10,000 and below</span></div>
+  <div class="cols"><div><h3>Lean popular</h3><div class="bars" id="wPop"></div></div><div><h3>Lean obscure</h3><div class="bars" id="wObs"></div></div></div>
+  <p class="note">Popular titles also have longer synopses (a median of 95 words against 24), which lifts every word’s share in that group. The order of the words allows for this; the bar lengths do not. “Uta” is Japanese for song. The middle group is not shown because adult titles, a fifth of it, dominate its words.</p>
+</section>
+
+<section class="band" id="studios" style="padding-top:0">
+  <h2>Madhouse, not Sunrise, made the most top-200 titles</h2>
+  <p>The 2023 list put Sunrise first. With the ranking read correctly, Sunrise falls to seven titles, and Shaft drops from third place to four titles. Madhouse was missing from the published list altogether.</p>
+  <div class="cols">
+    <div class="old"><h3>Published in 2023</h3><p class="note" style="margin:0">Counts from 349 links, repeats included</p><ol class="rank" id="sOld"></ol></div>
+    <div><h3>Corrected</h3><p class="note" style="margin:0">Titles among the 199 most popular anime</p><ol class="rank" id="sNew"></ol></div>
+  </div>
+  <p class="note">A co-production counts once for each of its studios.</p>
+</section>
+
+<section class="band" id="questions" style="padding-top:0">
+  <h2>Three questions the first version left open</h2>
+  <div class="ans">
+    <h3>Are a popular studio’s anime all well liked?</h3>
+    <p style="margin-top:0">No. Every studio with five or more top-200 titles also has a long tail. Madhouse’s scores run from 5.93 to 8.19 once the best and worst tenth are set aside. Bones and Kyoto Animation have the highest medians, about 0.7 above the 6.75 of all titles with a known studio.</p>
+    <div id="ranges" class="bars" style="margin-top:22px;--w:132px"></div>
+    <p class="note">Dot: median score. Bar: the middle 80% of the studio’s scores. Dashed line: median of all titles with a known studio, 6.75.</p>
+    <details><summary>Table: studios with five or more top-200 titles</summary><div class="scroll" tabindex="0"><table id="studioTable"></table></div></details>
+  </div>
+  <div class="cols ans">
+    <div><h3>Do school anime run longer?</h3>
+      <p style="margin-top:0">Yes, among popular titles: 62.7% of school anime have ten or more episodes, against 49.8% of the rest. In the other two groups the gap is 2 to 4 points.</p>
+      <div class="key"><span><i style="--c:var(--pop)"></i>School</span><span><i style="--c:light-dark(#a39d8c,#7b7566)"></i>Not school</span></div>
+      <div class="bars" id="qSchool" style="margin-top:14px"></div>
+      <p class="note">Share of titles with ten or more episodes.</p></div>
+    <div><h3>Does action get better scores?</h3>
+      <p style="margin-top:0">Only slightly. Action’s median is half a point higher overall, but mostly because more action anime are popular. Compared within a group, the gap is 0.1 to 0.2 points.</p>
+      <div class="key"><span><i style="--c:var(--pop)"></i>Action</span><span><i style="--c:light-dark(#a39d8c,#7b7566)"></i>Not action</span></div>
+      <div class="bars" id="qAction" style="margin-top:14px"></div>
+      <p class="note">Median score out of 10.</p></div>
+  </div>
+</section>
+
+<section class="band red" id="bug">
+  <h2>The 2023 code read the wrong anime</h2>
+  <p>To collect popular titles, the notebook looped over popularity ranks and then used each rank as a row number. The file is not sorted by popularity, so row 28 is not the anime ranked 28th.</p>
+<pre><code>for i in df_anime['popularity']:        # i is a rank
+    if i &lt; 5000:
+        pop1.append(df_anime.synopsis<mark>[i]</mark>)  # used as a row number</code></pre>
+  <div class="scroll" tabindex="0" style="margin-top:22px"><table class="lead" id="bugTable"></table></div>
+  <div class="big">
+    <div><b>42%</b><span>of the texts in the “popular” group were from popular anime. Picking at random gives about 31%.</span></div>
+    <div><b>23</b><span>of the 196 different anime in the “top 200” were in the top 200.</span></div>
+    <div><b>17 of 20</b><span>topics for the popular group contain the word “source”, from credit lines such as “(Source: ANN)”, not from the story.</span></div>
+  </div>
+  <p>The written conclusion also cited “trying” and “gain” as typical words. Neither is in any of the 60 topic lists saved in the notebook.</p>
+</section>
+
+<section class="band" id="method">
+  <h2>How it was rerun, and what it cannot say</h2>
+  <div class="cols">
+    <div><h3>What changed</h3>
+      <ul class="list">
+        <li>Titles are selected by their own rank, and 3,095 duplicate rows are removed. That leaves 4,966 popular, 4,971 middle and 6,279 obscure titles.</li>
+        <li>Credit lines and release words such as “episode” or “DVD” are removed from the synopses.</li>
+        <li>Topic lists are replaced by word comparisons. A corrected topic model gave different topics each time it was run, so it could not support a conclusion.</li>
+        <li>Studios come from a second public dataset instead of page-by-page scraping. The genre comparison is new.</li>
+      </ul></div>
+    <div><h3>Limits</h3>
+      <ul class="list">
+        <li>Popularity here is how many MyAnimeList members listed a title by January 2020. It favours newer anime and an international, mostly online audience.</li>
+        <li>These are associations. A school setting does not make an anime popular by itself; genre, year, studio and marketing move together.</li>
+        <li>Only 9,804 of the 16,216 titles have a known studio, and they are more popular than average.</li>
+        <li>Despite the project’s name, there is no prediction model yet. These results show which features one could start from.</li>
+      </ul></div>
+  </div>
+  <h3 style="margin-top:36px">Run it yourself</h3>
+<pre class="code"><code>pip install -r analysis/requirements.txt
+python analysis/run.py data/kaggle/animes.csv data/studios/anime.csv</code></pre>
+  <p class="note">Data: <a href="https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews">MyAnimeList dataset by Marlesson Santana</a> and, for studios, the <a href="https://www.kaggle.com/datasets/hernan4444/anime-recommendation-database-2020">Anime Recommendation Database 2020</a>. Code and the original notebook: <a href="https://github.com/HarryChenn/Animation-Prediction">HarryChenn/Animation-Prediction</a>.</p>
+</section>
+</main>
+<div id="tip" role="status"></div>
+
+<script type="application/json" id="data">{"data":{"rows":19311,"duplicates":3095,"anime":16216,"groups":{"popular":4966,"middle":4971,"obscure":6279},"no_synopsis":{"popular":1.0,"middle":4.6,"obscure":7.8},"credit_line":48.9,"median_words":{"popular":95,"middle":53,"obscure":24},"median_score":{"popular":7.24,"middle":6.39,"obscure":5.73}},"index_bug":{"popular":{"texts_read":6378,"in_right_group":2682},"middle":{"texts_read":6292,"in_right_group":1760},"obscure":{"texts_read":6639,"in_right_group":3484},"top200":{"links_read":349,"distinct":196,"really_top200":23},"examples":[{"wanted":"Haikyuu!! Second Season","rank":141,"read":"Seihou Bukyou Outlaw Star","read_rank":1016},{"wanted":"Shigatsu wa Kimi no Uso","rank":28,"read":"InuYasha Movie 3: Tenka Hadou no Ken","read_rank":1527},{"wanted":"Made in Abyss","rank":98,"read":"Jungle wa Itsumo Hare nochi Guu","read_rank":2696},{"wanted":"Fullmetal Alchemist: Brotherhood","rank":4,"read":"Kizumonogatari III: Reiketsu-hen","read_rank":502},{"wanted":"Kizumonogatari III: Reiketsu-hen","rank":502,"read":"Diamond no Ace: Act II","read_rank":2537}]},"genres":[{"genre":"Harem","titles":374,"median_score":6.93,"popular":6.2,"middle":1.2,"obscure":0.1,"popular_rate":82.6},{"genre":"Ecchi","titles":740,"median_score":6.65,"popular":10.2,"middle":3.8,"obscure":0.7,"popular_rate":68.5},{"genre":"Psychological","titles":322,"median_score":7.2,"popular":4.3,"middle":1.4,"obscure":0.6,"popular_rate":66.8},{"genre":"Romance","titles":1762,"median_score":6.96,"popular":22.8,"middle":9.0,"obscure":2.9,"popular_rate":64.2},{"genre":"School","titles":1567,"median_score":6.9,"popular":19.7,"middle":7.8,"obscure":3.2,"popular_rate":62.5},{"genre":"Mystery","titles":674,"median_score":7.24,"popular":8.4,"middle":3.5,"obscure":1.3,"popular_rate":61.9},{"genre":"Supernatural","titles":1358,"median_score":6.96,"popular":16.9,"middle":6.9,"obscure":2.9,"popular_rate":61.6},{"genre":"Shounen","titles":1915,"median_score":7.08,"popular":22.3,"middle":10.8,"obscure":4.3,"popular_rate":57.8},{"genre":"Super Power","titles":600,"median_score":6.85,"popular":6.7,"middle":2.7,"obscure":2.1,"popular_rate":55.3},{"genre":"Seinen","titles":805,"median_score":7.0,"popular":8.9,"middle":4.9,"obscure":1.9,"popular_rate":55.0},{"genre":"Police","titles":239,"median_score":7.1,"popular":2.6,"middle":1.4,"obscure":0.6,"popular_rate":54.0},{"genre":"Military","titles":541,"median_score":6.99,"popular":5.9,"middle":3.9,"obscure":0.9,"popular_rate":53.8},{"genre":"Action","titles":3572,"median_score":6.77,"popular":35.5,"middle":23.7,"obscure":10.1,"popular_rate":49.4},{"genre":"Magic","titles":1013,"median_score":6.77,"popular":9.8,"middle":6.9,"obscure":2.9,"popular_rate":48.3},{"genre":"Drama","titles":2457,"median_score":6.91,"popular":23.8,"middle":12.8,"obscure":10.1,"popular_rate":48.2},{"genre":"Demons","titles":453,"median_score":6.71,"popular":4.1,"middle":3.3,"obscure":1.4,"popular_rate":44.8},{"genre":"Horror","titles":434,"median_score":6.31,"popular":3.9,"middle":3.2,"obscure":1.3,"popular_rate":44.5},{"genre":"Shoujo","titles":668,"median_score":6.88,"popular":5.7,"middle":5.4,"obscure":1.9,"popular_rate":42.2},{"genre":"Martial Arts","titles":367,"median_score":6.8,"popular":3.1,"middle":2.7,"obscure":1.3,"popular_rate":42.0},{"genre":"Slice of Life","titles":1744,"median_score":6.62,"popular":14.6,"middle":8.5,"obscure":9.5,"popular_rate":41.5},{"genre":"Comedy","titles":5640,"median_score":6.58,"popular":46.9,"middle":31.7,"obscure":27.6,"popular_rate":41.3},{"genre":"Sci-Fi","titles":2462,"median_score":6.62,"popular":20.4,"middle":18.8,"obscure":8.2,"popular_rate":41.1},{"genre":"Samurai","titles":199,"median_score":6.65,"popular":1.6,"middle":1.3,"obscure":0.9,"popular_rate":40.7},{"genre":"Fantasy","titles":2971,"median_score":6.59,"popular":23.7,"middle":17.6,"obscure":14.6,"popular_rate":39.6},{"genre":"Game","titles":348,"median_score":6.5,"popular":2.7,"middle":2.3,"obscure":1.6,"popular_rate":38.2},{"genre":"Sports","titles":679,"median_score":6.66,"popular":5.2,"middle":3.9,"obscure":3.6,"popular_rate":38.1},{"genre":"Mecha","titles":1060,"median_score":6.6,"popular":7.8,"middle":8.8,"obscure":3.7,"popular_rate":36.7},{"genre":"Adventure","titles":2753,"median_score":6.66,"popular":20.1,"middle":18.9,"obscure":13.0,"popular_rate":36.2},{"genre":"Space","titles":475,"median_score":6.67,"popular":3.4,"middle":3.9,"obscure":1.7,"popular_rate":36.0},{"genre":"Parody","titles":619,"median_score":6.13,"popular":3.6,"middle":3.8,"obscure":4.0,"popular_rate":29.2},{"genre":"Historical","titles":1051,"median_score":6.61,"popular":5.6,"middle":5.9,"obscure":7.7,"popular_rate":26.5},{"genre":"Hentai","titles":1295,"median_score":6.24,"popular":3.7,"middle":19.9,"obscure":1.9,"popular_rate":14.2},{"genre":"Music","titles":1863,"median_score":5.57,"popular":4.0,"middle":7.9,"obscure":20.2,"popular_rate":10.7},{"genre":"Dementia","titles":402,"median_score":4.99,"popular":0.7,"middle":1.4,"obscure":4.7,"popular_rate":9.2},{"genre":"Kids","titles":2458,"median_score":6.03,"popular":1.9,"middle":5.8,"obscure":33.0,"popular_rate":3.9}],"strips":{"bin":16,"last_rank":16338,"genres":{"Harem":"00010221103423044322332111442023454213230001233210112112122202103121101102410123021222010313202120001101110121011000101010011101012112111120111010210111020011110100230000211011010201023310012210020110000010001112110141000122111020000111110100101000010011002110100000001011000110011001022001000111100100101030021000000000000110010100000003002102000000000200000000101100000130010000101000010110000000000000101000010000000000100000021001001100000011000000000100101200000000000002000000000010100000000000000000000000000010000000002100000001100000000000000000000000000000000100001000000000010000000000000000100000011000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000100001000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","School":"53257657456826654744535743844325756523742347536645537436543324534426512386343422363344614643119313326254142364205345343530215425415255106663402122313633112212553462133450512341443204533246012437243421131413124011411184236344301444043103322222213202136420331131143212441534203410120112110432214313205211522102113410101121121004102222102113101252020101412101130220210310520102122122321122114100141023100001020121011123011221114010210310210231001322130332320122402201144110131101102010213001230041110142034122212032224001021112211112101124000111130013101112211210120003111001203201000121020111111001211100121020220201011001220001011000110110000101000302100422111011001200001014011010211100001000121121000111101100110201102010110111013100101100000122011111011000002022010311011000001210002000000100012000000100120011200000000000020300201100002110100100000011000021011010100110011001001000000110201101000010000001010100000001000020000110000000100001010000010010110110200000000011000100000010000000000100001000011100110000000041","Shounen":"6a56456165752663444243334316345446231463165224402a433322362223244326724667552373866524824264412575334323552264452231463451444444353554182561542335235364724252543214532542442121422463322435141942411434152245253222043242671247444434344142436114353553434624142023236423534521115143321446135313323232533522552335151224210342202222014211201220212521210123010021022021411411332112100103413132410224312212140121130400240502113101413222122311032210230120322332201113301130330232125201123440323203102140340213222011122023222202122242332242021130124414133201242311222320012244121102221312102013112111110201123113612223002401401122101022100302123121211010212004022121213010221102412131100011210112011141220102111312111132000001000013010111142310101200301000000220100010000112001102100001011301101101020310002200100010103011010012010020000110012000120010110100100001100010210000001010000010201120100000014031111112111100201002010100010001000021000001000000010010011000000000000000001001000000000000000000000001001000010110011000000072","Action":"aea976b587a47588a657786647194a86796a66859784975767769869546385597872876869687768997645467969556867466468486875675675645865537755956655664575577a435656756563b4145938563556665444654455668616a85457654464559476847546574534253145246445443792634469235936743545574474623441526734553653556547265734346266644355532434544444353347715435264466441534454643321453443427204446451843637344755314325653452375434942246341162612492726821437432514262554664223042353434241135525434032441367433245054466325454623324523213254436461444632234022343455925550442434725636222455533453734614857662223471549324323424044142354145556542715432144535443124342334565525156222421353644352325253323431133321343122323252322412422733133242511101331311422213006414223164261312102521421312240123333320212111013111031134311111212310223230202010140002122312222113021120201121203233120113100202211401031120100110320101100113020100200004013313432112212102113012000231002200012101011000000001020021000000010000000001001211000100101200111000100001011021001111000010162","Comedy":"77679866a5b94a9a8698689ba79796688b95586a48598876ad88a875b94b447a58a84768aa786798a8a879b87586959a6a96646aa888888486b7aa87a5797ba4859b886aa9a9787a983da986888758a97a8759a775aaa7b7a48a98b67a9b666a8a8468576879ba56c6588894a885696779649877637ba7476377656869768956659459a6556865896666567449a7336474699557458976775a66575664564465257a77b76434677553749577655715775765885464549892564766677858454727664245554425555553565644542645556553644235057355567831366343865368662545246965444473696353577773764326563628336865451589766575595546123665734647225742537825684549493355525542544545422537536817422357652636578125306734a8443563744655837359456576745627764055356636471774335862752758456547435a6725548246651763685655454695745657955553586a6653685764535532367496674583256c85856468674444445549548486616453637637557288355554185658886369855748438455456651366935465756855675944655974585568342958636a75562558664465344455277444496035746552532201444354563433511250531331123234321311411202214310123211202300110202222201101103002232111122322213010010150","Music":"01000100000001000001100100012011000010101001100100010010011110100001011000011000021122100000202000101000000010300101000110010001002220010100000000202201111112000020101221010100010101101012202202112120110101111121000110111200100000411212001023200000102020300002211222210021111121010000100121100001011020001000012142030010100001130013220211021220110011110212221102002001100111300101002111003011010121010201111022022113001121121110002101110131000103011110111220013313100000001211500311101120412132112221226101011003112512221211121100332131131101110312223322201214133214111051202220102330103211423401313111242131121122301113211210212010020212122231120203212302130130315222200311334520130320422020141643012431144203503232223132111114232532313421314446131133004210141423231320243523121016233431111222311312525152322332334312551432224324413143434126213254313034234232142544431150325355351344525513441221344312453041335664562552144354523453316454353653535a556564564768535566675665d33754888b88396467a98a3654888858b75435883443422510","Kids":"000000000000000100000010000000000000000001001010000000000001001100000000010000000101000000010111010010000000011202100001100000110100011100000000011002000010000100000000010101010010010100002100000110011002010011000010001000100000000000021100110111010000000101111100001100010001000010101011001000011110100002101100011101110220011012101100000100010010010201002210200232200001001201100000010000220011031101101101121022111121000110000001101020021001203110132012000121101000210121100302010300210120103101101010101110101211220110111313000010110300121001121011132032110110031210421101112301211121021133212022100122210333102103322111114122200322310020122212111221122311131113141201323202231330212112222211413333223142421422040624210032335232204134435120434211423516306324424483544445358244444721325554745364657796453246443637466624427582538642554342757b84843935566549585574676668748975656648688648b64a7999959783685466657855bb89999656457aa5886a79a967b9aa9985a666b8ba79a7877b88a7bb99a5888db89bbabacc98a9cb8998b8a8e79a6a699acbcgdeec00"}},"words":{"popular":[{"word":"high","z":12.0,"share":{"popular":14.9,"middle":5.0,"obscure":2.0}},{"word":"academy","z":9.7,"share":{"popular":5.1,"middle":1.1,"obscure":0.3}},{"word":"despite","z":9.6,"share":{"popular":5.3,"middle":1.1,"obscure":0.5}},{"word":"student","z":9.0,"share":{"popular":10.2,"middle":4.1,"obscure":1.2}},{"word":"school","z":9.0,"share":{"popular":22.0,"middle":10.0,"obscure":4.5}},{"word":"soon","z":7.7,"share":{"popular":8.2,"middle":3.2,"obscure":1.2}},{"word":"quickly","z":6.8,"share":{"popular":3.2,"middle":0.8,"obscure":0.3}},{"word":"powerful","z":6.8,"share":{"popular":4.6,"middle":1.6,"obscure":0.5}},{"word":"hopes","z":6.7,"share":{"popular":2.8,"middle":0.6,"obscure":0.3}},{"word":"classmates","z":6.5,"share":{"popular":2.6,"middle":0.7,"obscure":0.2}},{"word":"begin","z":6.5,"share":{"popular":4.5,"middle":1.7,"obscure":0.5}},{"word":"fellow","z":6.2,"share":{"popular":2.7,"middle":0.6,"obscure":0.4}},{"word":"past","z":6.2,"share":{"popular":5.6,"middle":2.4,"obscure":0.7}},{"word":"council","z":6.1,"share":{"popular":1.7,"middle":0.2,"obscure":0.1}},{"word":"supernatural","z":6.1,"share":{"popular":2.5,"middle":0.6,"obscure":0.3}}],"middle":[{"word":"sex","z":12.2,"share":{"popular":1.0,"middle":3.2,"obscure":0.2}},{"word":"sexual","z":8.5,"share":{"popular":1.1,"middle":2.1,"obscure":0.1}},{"word":"erotic","z":7.4,"share":{"popular":0.7,"middle":1.5,"obscure":0.2}},{"word":"evil","z":7.1,"share":{"popular":3.7,"middle":4.7,"obscure":2.0}},{"word":"game","z":7.1,"share":{"popular":5.3,"middle":5.9,"obscure":2.4}},{"word":"women","z":6.9,"share":{"popular":2.1,"middle":2.7,"obscure":0.5}},{"word":"lust","z":6.4,"share":{"popular":0.3,"middle":0.9,"obscure":0.0}},{"word":"adult","z":6.3,"share":{"popular":0.7,"middle":1.6,"obscure":0.5}},{"word":"woman","z":6.2,"share":{"popular":3.1,"middle":3.6,"obscure":1.2}},{"word":"lupin","z":6.1,"share":{"popular":0.3,"middle":0.8,"obscure":0.1}},{"word":"nurse","z":5.7,"share":{"popular":0.2,"middle":0.8,"obscure":0.1}},{"word":"got","z":5.5,"share":{"popular":0.7,"middle":1.4,"obscure":0.4}},{"word":"sexy","z":5.5,"share":{"popular":0.3,"middle":0.8,"obscure":0.1}},{"word":"pleasure","z":5.4,"share":{"popular":0.3,"middle":0.7,"obscure":0.0}},{"word":"nobita","z":5.3,"share":{"popular":0.1,"middle":0.7,"obscure":0.2}}],"obscure":[{"word":"music","z":32.8,"share":{"popular":1.8,"middle":4.4,"obscure":12.7}},{"word":"song","z":30.0,"share":{"popular":0.5,"middle":2.1,"obscure":10.5}},{"word":"children","z":18.9,"share":{"popular":2.1,"middle":2.1,"obscure":5.1}},{"word":"program","z":17.4,"share":{"popular":0.7,"middle":0.7,"obscure":3.5}},{"word":"japanese","z":16.7,"share":{"popular":3.4,"middle":3.4,"obscure":5.5}},{"word":"album","z":14.6,"share":{"popular":0.2,"middle":0.6,"obscure":2.5}},{"word":"uta","z":14.5,"share":{"popular":0.1,"middle":0.2,"obscure":3.2}},{"word":"safety","z":14.1,"share":{"popular":0.7,"middle":0.4,"obscure":2.4}},{"word":"featured","z":14.1,"share":{"popular":0.2,"middle":0.4,"obscure":2.3}},{"word":"nhk","z":13.6,"share":{"popular":0.0,"middle":0.2,"obscure":3.1}},{"word":"collaboration","z":13.1,"share":{"popular":0.1,"middle":1.0,"obscure":2.1}},{"word":"aired","z":12.7,"share":{"popular":0.8,"middle":1.5,"obscure":2.5}},{"word":"directed","z":12.6,"share":{"popular":0.2,"middle":0.6,"obscure":1.9}},{"word":"educational","z":12.4,"share":{"popular":0.1,"middle":0.1,"obscure":3.5}},{"word":"story","z":12.4,"share":{"popular":11.0,"middle":10.7,"obscure":9.3}}]},"questions":{"action_score":{"all":{"with":6.77,"without":6.27},"popular":{"with":7.31,"without":7.21},"middle":{"with":6.48,"without":6.37},"obscure":{"with":5.91,"without":5.71}},"school_10_episodes":{"all":{"with":49.0,"without":29.5},"popular":{"with":62.7,"without":49.8},"middle":{"with":24.0,"without":22.3},"obscure":{"with":25.6,"without":21.3}}},"studios":{"anime_with_studio":9804,"top200_titles":199,"top200_with_studio":199,"studios_in_top200":53,"median_score_with_studio":6.75,"popular_rate_with_studio":48.6,"rows":[{"studio":"Madhouse","titles":357,"top200":18,"popular_rate":60.5,"score_p10":5.93,"median_score":7.02,"score_p90":8.19},{"studio":"A-1 Pictures","titles":202,"top200":17,"popular_rate":78.7,"score_p10":6.27,"median_score":7.3,"score_p90":8.09},{"studio":"Bones","titles":127,"top200":15,"popular_rate":82.7,"score_p10":6.41,"median_score":7.45,"score_p90":8.25},{"studio":"Kyoto Animation","titles":122,"top200":13,"popular_rate":81.1,"score_p10":6.32,"median_score":7.47,"score_p90":8.15},{"studio":"J.C.Staff","titles":367,"top200":13,"popular_rate":62.9,"score_p10":5.73,"median_score":6.92,"score_p90":7.79},{"studio":"Production I.G","titles":327,"top200":9,"popular_rate":62.7,"score_p10":5.97,"median_score":7.16,"score_p90":8.06},{"studio":"Studio Pierrot","titles":258,"top200":9,"popular_rate":49.6,"score_p10":5.81,"median_score":6.84,"score_p90":7.81},{"studio":"Wit Studio","titles":49,"top200":7,"popular_rate":69.4,"score_p10":5.99,"median_score":7.41,"score_p90":8.4},{"studio":"Sunrise","titles":484,"top200":7,"popular_rate":41.1,"score_p10":5.9,"median_score":7.0,"score_p90":7.88},{"studio":"Brain's Base","titles":92,"top200":6,"popular_rate":82.6,"score_p10":6.05,"median_score":7.21,"score_p90":8.18},{"studio":"White Fox","titles":40,"top200":6,"popular_rate":80.0,"score_p10":5.78,"median_score":7.38,"score_p90":8.39},{"studio":"ufotable","titles":62,"top200":5,"popular_rate":77.4,"score_p10":6.11,"median_score":7.2,"score_p90":8.37},{"studio":"Studio Deen","titles":278,"top200":5,"popular_rate":65.8,"score_p10":5.87,"median_score":7.15,"score_p90":7.89}]}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>x.toLocaleString('en-US');
+const G=D.genres,base=100*D.data.groups.popular/D.data.anime,rate=Object.fromEntries(G.map(g=>[g.genre,g.popular_rate]));
+
+$('strips').insertAdjacentHTML('beforeend',Object.keys(D.strips.genres).map(g=>`<div class="strip"><span>${g}</span><canvas data-g="${g}" role="img" aria-label="${g}: ${rate[g]}% of titles ranked above 5,000"></canvas><b>${rate[g].toFixed(0)}%</b></div>`).join(''));
+const draw=c=>{const s=D.strips.genres[c.dataset.g],r=devicePixelRatio||1,w=c.width=Math.round(c.clientWidth*r),h=c.height=Math.round(c.clientHeight*r),x=c.getContext('2d');
+  for(let i=0;i<w;i++){const a=Math.floor(i*s.length/w),b=Math.max(a+1,Math.floor((i+1)*s.length/w));let t=0;for(let k=a;k<b;k++)t+=parseInt(s[k],36);t/=b-a;if(t){x.fillStyle=`rgb(23 21 15/${Math.min(1,Math.sqrt(t/8))})`;x.fillRect(i,0,1,h)}}};
+const sizes=new ResizeObserver(e=>e.forEach(x=>draw(x.target)));document.querySelectorAll('canvas').forEach(c=>sizes.observe(c));
+
+const bar=(v,label,o={})=>`<div class="t" style="--v:${v}%;${o.c?`--c:${o.c};`:''}${o.m?`--m:${o.m}%`:''}"${o.tip?` data-t="${esc(o.tip)}"`:''}><i></i>${o.m?'<u></u>':''}<b>${label}</b></div>`;
+const shown=G.filter(g=>g.genre!=='Hentai'),half=Math.ceil(shown.length/2);
+$('genreBars').innerHTML=[shown.slice(0,half),shown.slice(half)].map(p=>`<div class="bars">${p.map(g=>`<div class="row"><span>${esc(g.genre)}</span>${bar(g.popular_rate,g.popular_rate.toFixed(0)+'%',{m:base,tip:`${g.genre}: ${n(g.titles)} titles, ${g.popular_rate}% ranked above 5,000, median score ${g.median_score}`})}</div>`).join('')}</div>`).join('');
+$('genreTable').innerHTML='<thead><tr><th>Genre<th>Titles<th>Ranked above 5,000<th>Share of popular group<th>Share of middle group<th>Share of obscure group<th>Median score</tr></thead><tbody>'+G.map(g=>`<tr><td>${esc(g.genre)}<td>${n(g.titles)}<td>${g.popular_rate}%<td>${g.popular}%<td>${g.middle}%<td>${g.obscure}%<td>${g.median_score.toFixed(2)}</tr>`).join('')+'</tbody>';
+
+const pair=(name,a,b,ca,cb,max,f)=>`<div class="row"><span>${esc(name)}</span><div class="two">${bar(100*a/max,f(a),{c:ca})}${bar(100*b/max,f(b),{c:cb})}</div></div>`;
+const pc=v=>v.toFixed(1)+'%',words=k=>D.words[k].slice(0,8).map(w=>pair(w.word,w.share.popular,w.share.obscure,'var(--pop)','var(--obs)',31,pc)).join('');
+$('wPop').innerHTML=words('popular');$('wObs').innerHTML=words('obscure');
+
+const old=[['Sunrise',31],['Production I.G',26],['Shaft',18],['A-1 Pictures',16],['Kyoto Animation',15],['TMS Entertainment',14],['Bones',12],['Studio Deen',11]];
+const rank=(a,max)=>a.map(([s,v])=>`<li><span>${esc(s)}</span>${bar(76*v/max,v)}</li>`).join('');
+$('sOld').innerHTML=rank(old,31);$('sNew').innerHTML=rank(D.studios.rows.slice(0,9).map(s=>[s.studio,s.top200]),18);
+
+const lo=5,hi=9,X=v=>100*(v-lo)/(hi-lo),R=[...D.studios.rows].sort((a,b)=>b.median_score-a.median_score);
+$('ranges').innerHTML=R.map(s=>`<div class="row"><span>${esc(s.studio)}</span><div class="rng" style="--a:${X(s.score_p10)}%;--b:${X(s.score_p90)-X(s.score_p10)}%;--m:${X(s.median_score)}%;--r:${X(D.studios.median_score_with_studio)}%" data-t="${esc(`${s.studio}: median ${s.median_score}, middle 80% from ${s.score_p10} to ${s.score_p90}, ${s.titles} titles`)}"><i></i><u></u><em></em></div></div>`).join('')+`<div class="row"><span></span><div class="axis">${[5,6,7,8,9].map(v=>`<span style="left:${X(v)}%">${v}</span>`).join('')}</div></div>`;
+$('studioTable').innerHTML='<thead><tr><th>Studio<th>Titles<th>In top 200<th>Ranked above 5,000<th>Lowest tenth ends<th>Median score<th>Top tenth starts</tr></thead><tbody>'+D.studios.rows.map(s=>`<tr><td>${esc(s.studio)}<td>${s.titles}<td>${s.top200}<td>${s.popular_rate}%<td>${s.score_p10.toFixed(2)}<td>${s.median_score.toFixed(2)}<td>${s.score_p90.toFixed(2)}</tr>`).join('')+'</tbody>';
+
+const grey='light-dark(#a39d8c,#7b7566)',Q=(o,max,f)=>[['Popular','popular'],['Middle','middle'],['Obscure','obscure']].map(([l,k])=>pair(l,o[k].with,o[k].without,'var(--pop)',grey,max,f)).join('');
+$('qSchool').innerHTML=Q(D.questions.school_10_episodes,88,pc);$('qAction').innerHTML=Q(D.questions.action_score,10,v=>v.toFixed(2));
+$('bugTable').innerHTML='<thead><tr><th>The loop reached<th>Its rank, used as row number<th>What that row holds<th>Its rank</tr></thead><tbody>'+D.index_bug.examples.map(e=>`<tr><td>${esc(e.wanted)}<td>${n(e.rank)}<td>${esc(e.read)}<td>${n(e.read_rank)}</tr>`).join('')+'</tbody>';
+
+const tip=$('tip'),hide=()=>tip.style.opacity=0;
+addEventListener('pointermove',e=>{const c=e.target.closest?.('canvas,[data-t]');if(!c)return hide();
+  if(c.dataset.g){const s=D.strips.genres[c.dataset.g],b=c.getBoundingClientRect(),k=Math.max(0,Math.min(s.length-1,Math.floor((e.clientX-b.left)/b.width*s.length))),v=parseInt(s[k],36);tip.textContent=`${c.dataset.g}, ranks ${n(Math.max(1,k*16))} to ${n(k*16+15)}: ${v} ${v===1?'title':'titles'}`}else tip.textContent=c.dataset.t;
+  tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.transform=`translate(${Math.max(8,Math.min(innerWidth-w-8,e.clientX-w/2))}px,${e.clientY-h-14<4?e.clientY+18:e.clientY-h-14}px)`});
+addEventListener('scroll',hide,{passive:true});document.addEventListener('pointerleave',hide);
+}
+</script>
+</body>
+</html>
