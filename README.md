@@ -1,34 +1,47 @@
 # Animation Prediction
 
-What separates a popular anime from an obscure one? A study of 16,216 titles on MyAnimeList, by genre, synopsis wording and studio.
+How well can the popularity of a TV anime be predicted before it airs, and what matters most?
 
-**Read it as a page:** [`docs/index.html`](docs/index.html) (one self-contained file; download it and open it in a browser).
+**Read it as a page:** [`docs/index.html`](docs/index.html) (one self-contained file; download it and open it in a browser). It includes a search over all tested titles and an estimator for made-up ones.
 
 ## Findings
 
-Popularity is a title's rank by the number of members who list it. "Popular" is rank 1–4,999, "obscure" is rank 10,000 and below.
+From 2,044 TV anime (2000–2018) on MyAnimeList. "Popularity" is the number of members who listed a title, compared with other titles of the same year.
 
-- **Genre.** 83% of harem, 63% of school and 58% of shounen titles are popular, against 31% of all anime. For music it is 11%, for kids' titles 4%.
-- **Wording.** Popular synopses lean towards *high*, *academy*, *student* and *school*; obscure ones towards *music*, *song* and *children*.
-- **Studio.** Madhouse (18), A-1 Pictures (17) and Bones (15) made the most of the 199 most popular titles. None of the leading studios is well liked across its whole catalogue.
-- **School setting.** Among popular titles, 63% of school anime have ten or more episodes, against 50% of the rest.
-- **Action.** Scores are 0.1–0.2 points higher than for other titles in the same popularity group.
+- **About 40% can be seen coming.** Genre, source material, studio track record and franchise explain 39% of the differences in audience among 1,192 titles from 2010–2018, each predicted from earlier years only (30–42% depending on the year).
+- **Studio and source tell more than genre.** Leaving either out costs 11 points; leaving genre out costs 4.
+- **Light novel adaptations** have about 2.5 times the audience of similar original anime, **psychological** titles about twice the average tag.
+- **School and harem have no advantage of their own.** They look 1.6 and 2 times as popular, but not once source, studio, year and tags are equal.
+- **Popular is not the same as liked.** Harem, ecchi and horror score about 0.3 points lower without a smaller audience. Later seasons lose a fifth of the audience and score 0.29 points higher.
 
-These are associations, not causes, and there is no prediction model yet.
+These are associations, not causes. The page lists the limits.
 
-## The 2023 results were wrong
+## Why the 2023 results were dropped
 
-The original notebook looped over popularity *ranks* and used each one as a *row number* (`df_anime.synopsis[i]`), so it read the wrong anime. Only 42% of its "popular" texts came from popular titles, and only 23 of the 196 different anime in its "top 200" belonged there. Its topic lists were also full of credit lines such as "Source: ANN". The findings above replace the old ones; the notebook is kept unchanged, apart from its Colab link, as a record.
+The original study compared synopsis topics between popularity groups.
+
+1. **It read the wrong anime.** The code used popularity *ranks* as *row numbers* (`df_anime.synopsis[i]`). Only 42% of its "popular" texts were from popular anime.
+2. **Synopses give the answer away.** Volunteers rewrite the synopses of popular titles. Synopsis length and that credit line alone explain 37%, almost as much as the full model.
+3. **It mixed formats.** Series, films, music videos and children's shows were ranked together.
+
+The notebook is kept as a record, unchanged apart from its Colab link.
+
+## Method in short
+
+- **Sample:** TV series, first aired 2000–2018, not for young children, episodes of 15 minutes or more, with known source, studio and genre. Missing details mark obscure titles, so keeping them would inflate the results.
+- **Effects:** linear regression with year effects; genre effects are relative to the average tag, because little-known titles carry fewer tags; standard errors clustered by studio.
+- **Studios:** what is left after genre, source, franchise and year, shrunk towards zero for studios with few titles.
+- **Prediction:** ridge regression, refitted for each test year on earlier years. The number of tags earns no credit.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `docs/index.html` | The page. Works with GitHub Pages (branch `main`, folder `/docs`). |
+| `analysis/anime.py` | Loading, sample rules, features |
+| `analysis/models.py` | Effects, studio effects, prediction |
 | `analysis/run.py` | Computes every result and writes the data into the page |
-| `analysis/anime.py` | Loading, grouping and text cleaning |
-| `analysis/topic_check.py` | Shows why topic modeling was dropped: topics change with the random seed |
-| `analysis/test_anime.py` | Tests for the cleaning and grouping rules |
+| `analysis/test_analysis.py` | Tests, including that no prediction uses later years |
 | `results/results.json` | The numbers |
 | `notebooks/2023_original.ipynb` | The original study |
 
@@ -51,7 +64,7 @@ python -m pytest analysis
 
 ## Data
 
-- [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020
-- [Anime Recommendation Database 2020](https://www.kaggle.com/datasets/hernan4444/anime-recommendation-database-2020), used only for studio names
+- [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020: members, scores, genres, dates, synopses
+- [Anime Recommendation Database 2020](https://www.kaggle.com/datasets/hernan4444/anime-recommendation-database-2020): format, source, studio, episode length
 
 The data files are not included here.
