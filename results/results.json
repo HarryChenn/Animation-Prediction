@@ -1,6 +1,5 @@
 {
  "sample": {
-  "rows": 19311,
   "anime": 16216,
   "steps": [
    {
@@ -40,45 +39,6 @@
   "sequels": 482,
   "credit_top_half": 72.0,
   "credit_bottom_half": 17.0
- },
- "index_bug": {
-  "popular_texts": 6378,
-  "popular_right": 2682,
-  "popular_by_chance": 33.0,
-  "top200_distinct": 196,
-  "top200_right": 23,
-  "examples": [
-   {
-    "wanted": "Haikyuu!! Second Season",
-    "rank": 141,
-    "read": "Seihou Bukyou Outlaw Star",
-    "read_rank": 1016
-   },
-   {
-    "wanted": "Shigatsu wa Kimi no Uso",
-    "rank": 28,
-    "read": "InuYasha Movie 3: Tenka Hadou no Ken",
-    "read_rank": 1527
-   },
-   {
-    "wanted": "Made in Abyss",
-    "rank": 98,
-    "read": "Jungle wa Itsumo Hare nochi Guu",
-    "read_rank": 2696
-   },
-   {
-    "wanted": "Fullmetal Alchemist: Brotherhood",
-    "rank": 4,
-    "read": "Kizumonogatari III: Reiketsu-hen",
-    "read_rank": 502
-   },
-   {
-    "wanted": "Kizumonogatari III: Reiketsu-hen",
-    "rank": 502,
-    "read": "Diamond no Ace: Act II",
-    "read_rank": 2537
-   }
-  ]
  },
  "factors": {
   "rows": [

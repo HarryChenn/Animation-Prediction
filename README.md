@@ -2,7 +2,7 @@
 
 How well can the popularity of a TV anime be predicted before it airs, and what matters most?
 
-**Read it as a page:** [`docs/index.html`](docs/index.html) (one self-contained file; download it and open it in a browser). It includes a search over all tested titles and an estimator for made-up ones.
+**Read it as a page:** https://harrychenn.github.io/Animation-Prediction/. It includes a search over all tested titles and an estimator for made-up ones.
 
 ## Findings
 
@@ -16,34 +16,25 @@ From 2,044 TV anime (2000–2018) on MyAnimeList. "Popularity" is the number of 
 
 These are associations, not causes. The page lists the limits.
 
-## Why the 2023 results were dropped
-
-The original study compared synopsis topics between popularity groups.
-
-1. **It read the wrong anime.** The code used popularity *ranks* as *row numbers* (`df_anime.synopsis[i]`). Only 42% of its "popular" texts were from popular anime.
-2. **Synopses give the answer away.** Volunteers rewrite the synopses of popular titles. Synopsis length and that credit line alone explain 37%, almost as much as the full model.
-3. **It mixed formats.** Series, films, music videos and children's shows were ranked together.
-
-The notebook is kept as a record, unchanged apart from its Colab link.
-
 ## Method in short
 
 - **Sample:** TV series, first aired 2000–2018, not for young children, episodes of 15 minutes or more, with known source, studio and genre. Missing details mark obscure titles, so keeping them would inflate the results.
 - **Effects:** linear regression with year effects; genre effects are relative to the average tag, because little-known titles carry fewer tags; standard errors clustered by studio.
 - **Studios:** what is left after genre, source, franchise and year, shrunk towards zero for studios with few titles.
+- **Left out:** synopses, because volunteers rewrite those of popular titles and their length alone gives much of the answer away; and reviews, because they have no dates.
 - **Prediction:** ridge regression, refitted for each test year on earlier years. The number of tags earns no credit.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `docs/index.html` | The page. Works with GitHub Pages (branch `main`, folder `/docs`). |
+| `docs/index.html` | The page, one self-contained file served by GitHub Pages |
 | `analysis/anime.py` | Loading, sample rules, features |
 | `analysis/models.py` | Effects, studio effects, prediction |
 | `analysis/run.py` | Computes every result and writes the data into the page |
 | `analysis/test_analysis.py` | Tests, including that no prediction uses later years |
 | `results/results.json` | The numbers |
-| `notebooks/2023_original.ipynb` | The original study |
+| `notebooks/2023_original.ipynb` | Earlier exploratory version, superseded by this analysis |
 
 ## Run it
 
