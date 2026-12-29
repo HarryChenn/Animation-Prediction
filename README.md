@@ -29,17 +29,18 @@ These are associations, not causes. The page lists the limits.
 - **Studios:** what is left after genre, source, sequel and year, pulled towards zero for studios with few shows.
 - **Studios over time:** five-year averages of audience and score against the average show of the same year; the trend is a straight line, with the seasons of one franchise counted as one group.
 - **Sequels:** each season against the one before, matched by title and author, where the earlier one has at least 20,000 members.
+- **Older shows in the search:** 2010–2019 are predicted separately, each year from the years before it; 2000–2009 have no prediction.
 - **Left out:** synopses, because volunteers rewrite those of popular titles; reviews and awards, because they come after a show has aired.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `docs/` | The page, served by GitHub Pages: `index.html`, `style.css`, `page.js`, its words in three languages `text.js`, its data `data.js`, `names.js` and `shows.js`, `logos/`, and the title font in `fonts/` |
+| `docs/` | The page, served by GitHub Pages: `index.html`, `style.css`, `page.js`, its words in three languages `text.js`, its data `data.js`, `names.js`, `shows.js` and `search.js`, `logos/`, and the title font in `fonts/` |
 | `analysis/anime.py` | Loading, sample rules, track records, features |
 | `analysis/models.py` | Effects, studio effects, forecast |
 | `analysis/stories.py` | Studios over time, sequels, scores, other factors |
-| `analysis/titles.py` | Japanese and Chinese titles, addresses of the cover images |
+| `analysis/titles.py` | Japanese and Chinese titles, every further name for the search, addresses of the cover images |
 | `analysis/fonts.py` | Cuts the title font down to the characters the page uses |
 | `analysis/run.py` | Computes every result and writes the page's data |
 | `analysis/test_analysis.py` | Tests, including that no forecast uses later shows |
@@ -66,10 +67,10 @@ python -m pytest analysis
 
 ## Data and licences
 
-- [Comprehensive MyAnimeList Dataset 2026](https://www.kaggle.com/datasets/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026) by nafiulislam490, June 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The figures derived from it in `results/results.json`, `docs/data.js` and `docs/shows.js` carry the same licence.
+- [Comprehensive MyAnimeList Dataset 2026](https://www.kaggle.com/datasets/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026) by nafiulislam490, June 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The figures derived from it in `results/results.json`, `docs/data.js`, `docs/shows.js` and `docs/search.js` carry the same licence.
 - [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020, for the earlier member counts.
-- [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`, `docs/shows.js`).
-- Cover images: the page shows small covers to identify the shows. They load from MyAnimeList in the visitor's browser and are not stored here; only the end of each address is, in `docs/names.js` and `docs/shows.js`. They belong to their rights holders. Shows tagged ecchi or rated R+ or higher get a tile with the title instead, and so does any cover that does not load.
+- [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`, `docs/shows.js`, `docs/search.js`). Which traditional and Japanese characters match which simplified ones comes from [OpenCC](https://github.com/BYVoid/OpenCC), Apache License 2.0.
+- Cover images: the page shows small covers to identify the shows. They load from MyAnimeList in the visitor's browser and are not stored here; only the end of each address is, in `docs/names.js`, `docs/shows.js` and `docs/search.js`. They belong to their rights holders. Shows tagged ecchi or rated R+ or higher get a tile with the title instead, and so does any cover that does not load.
 - Title font: MaokenZhuyuanTi (猫啃珠圆体) by the LongZhuTi team, after RocknRoll by Fontworks, [SIL Open Font License 1.1](docs/fonts/OFL.txt). `docs/fonts/` holds only the characters the page uses.
 - Studio logos: Wikimedia Commons, where they are marked as public domain. [`docs/logos/sources.csv`](docs/logos/sources.csv) lists each one. The page loads a logo from `docs/logos/` if there is a file named after the studio, otherwise from Wikimedia Commons, and shows the studio's name if neither works. Logos remain trademarks of the studios and only identify them here.
 

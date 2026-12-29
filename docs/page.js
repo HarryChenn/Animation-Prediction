@@ -41,18 +41,44 @@ $('stars').innerHTML=Array.from({length:90},(_,i)=>[i*397%1600,i*211%560-130,i])
 const PICKS=["Frieren: Beyond Journey's End",'Attack on Titan: Final Season','Jujutsu Kaisen','Bocchi the Rock!','Spy x Family','Solo Leveling','[Oshi No Ko]','The Promised Neverland Season 2','The Apothecary Diaries','Chainsaw Man'].map(a=>T.find(t=>t[0]===a)).filter(Boolean);
 let now=PICKS[0];
 const verdict=(p,a)=>{const q=a/p,em=(v,c)=>`<em style="--c:var(--${c})">${x(v)}</em>`;return q>=1.25?X.above(em(q,'hot')):q<=.8?X.below(em(1/q,'blue')):X.right};
-function show(t){now=t;const m=Math.max(t[5],t[6]),l={genre:X.genre,source:X.from(t[3]),studio:X.studio(stu(t[4])),franchise:X.franchise,people:X.people},v=t.slice(7),base=t[5]/10**(v.reduce((a,b)=>a+b,0)/100);
+/* A show up to 2019 has a guess of its own, from earlier years; one before 2010 has none, and stands next to the average of its year. */
+function show(t){now=t;const bare=t.length<8,m=Math.max(t[5],t[6]),l={genre:X.genre,source:X.from(t[3]),studio:X.studio(stu(t[4])),franchise:X.franchise,people:X.people},v=t.slice(7),base=t[5]/10**(v.reduce((a,b)=>a+b,0)/100);
   $('out').innerHTML=`<div class="who">${cover(coverOf(t),brief(t))}<div><h2>${esc(title(t))}</h2><p>${esc(X.sub(second(t),t[2]))}</p></div>${logo(t[4])}</div>
-  <div class="duel">${[[X.expected,t[5],'blue'],[X.actual,t[6],'hot']].map(([w,q,c])=>`<div><span>${w}</span><span class="bar"><i style="--w:${q/m*72}%;--c:var(--${c})"></i><b>${X.short(q)}</b></span></div>`).join('')}</div>
-  <p id="verdict">${verdict(t[5],t[6])}</p>
-  <div class="why"><div>${tag('crowd',X.average(t[2]))}<span></span><b>${X.short(base)}</b></div>${P.parts.map((q,i)=>`<div>${tag(CLUE[q],esc(l[q]))}${pm(v[i],50)}<b>${(10**(v[i]/100)).toFixed(1)}×</b></div>`).join('')}</div>`;
+  <div class="duel">${[[bare?X.typical:X.expected,t[5],'blue'],[X.actual,t[6],'hot']].map(([w,q,c])=>`<div><span>${w}</span><span class="bar"><i style="--w:${q/m*72}%;--c:var(--${c})"></i><b>${X.short(q)}</b></span></div>`).join('')}</div>
+  <p id="verdict">${bare?X.timesAverage(`<em style="--c:var(--${t[6]<t[5]?'blue':'hot'})">${x(t[6]/t[5])}</em>`):verdict(t[5],t[6])}</p>
+  ${bare?'':`<div class="why"><div>${tag('crowd',X.average(t[2]))}<span></span><b>${X.short(base)}</b></div>${P.parts.map((q,i)=>`<div>${tag(CLUE[q],esc(l[q]))}${pm(v[i],50)}<b>${(10**(v[i]/100)).toFixed(1)}×</b></div>`).join('')}</div>`}${t[2]>2019?'':`<p class="when">${bare?X.tooEarly:X.earlier(t[2])}</p>`}`;
   $('picks').innerHTML=PICKS.map((q,i)=>`<button type="button" data-p="${i}" aria-pressed="${q===t}" aria-label="${esc(title(q))}">${cover(coverOf(q),brief(q))}</button>`).join('');drawCloud()}
 $('picks').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const s=$('picks').scrollLeft;show(PICKS[b.dataset.p]);$('picks').scrollLeft=s}};
 $('any').onclick=()=>{const w=T.filter(t=>t[6]>15e4);show(w[Math.floor(Math.random()*w.length)])};
-/* Search works in all three languages at once. */
-const flat=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·・:：!！?？~～\-]/g,''),index=T.map((t,i)=>flat([t[0],t[1],...N.titles[i]].join('|')));
-let hits=[];
-$('q').oninput=()=>{const q=flat($('q').value),few=q.length<(/[^\x00-\x7f]/.test(q)?1:2);hits=few?[]:T.filter((t,i)=>index[i].includes(q)).sort((a,b)=>b[6]-a[6]).slice(0,6);$('hits').innerHTML=hits.map((t,i)=>`<li><button type="button" data-h="${i}">${cover(coverOf(t),'')}<span>${esc(X.sub(title(t),t[2]))}</span></button></li>`).join('')||(few?'':`<li style="padding:10px">${X.none}</li>`)};
+const flat=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·・:：!！?？~～\-]/g,'');
+/* Search: every show of the study, by any name it is known by. The older shows and the further names load when the search is first used. */
+let ALL=T,ALSO=[],OUT=[],SAME=new Map(),index=[],hits=[],asked=false;
+const NTH='一二三四五六七八九',fold=s=>[...s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase()].map(c=>c==='×'?'x':c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-96):SAME.get(c)||c).join('').replace(/[\s\p{P}\p{S}]/gu,'').replace(/第(.)[季期]/g,(m,c)=>`第${NTH.indexOf(c)+1||c}季`);
+const short=s=>/^[\x20-\x7f’]+$/.test(s)?s.split(/[\s:;.\-]+/).map(w=>w[0]||'').join('').toLowerCase():'';
+const entry=names=>names.filter(Boolean).map(s=>[fold(s),s,short(s),/[a-z]/i.test(s)?' '+s.split(/[\s:;.,/\-]+/).map(fold).join(' '):'']).filter(e=>e[0]);
+const learn=()=>{index=ALL.map((t,i)=>entry([t[0],t[1],...N.titles[i],...(ALSO[i]||'').split('|')]))};learn();
+const CJK=/[^\x00-\u024f]/,pieces=s=>{const k=CJK.test(s)?2:3,o=new Set();for(let i=0;i+k<=s.length;i++)o.add(s.slice(i,i+k));return o};
+/* 3 the very name, 2 a part of it, and the name closest to what was typed; a few letters have to begin a word */
+const exact=(names,q,typed='')=>{let best=[0],close=0;for(const [s,w,a,words] of names){const v=s===q||a.length>2&&a===q?3:(q.length<5&&!CJK.test(q)&&words?words.includes(' '+q)||s.startsWith(q):s.includes(q))?2:0,c=(typed&&w.toLowerCase().includes(typed)?1e3:0)-s.length;if(v&&(v>best[0]||v===best[0]&&c>close)){best=[v,w];close=c}}return best};
+/* a differently worded name: the share of pieces in common */
+const alike=(names,q,p,typed)=>{let best=[0];for(const [s,w] of names){if(CJK.test(s)!==CJK.test(q))continue;const r=pieces(s);let k=0;for(const c of p)if(r.has(c))k++;const v=k<2?0:k/p.size*.6+2*k/(p.size+r.size)*.4+[...typed].filter(c=>w.includes(c)).length/1e4;if(v>best[0])best=[v,w]}return best};
+/* a short form made of characters of the name, in order: two from its start, more from anywhere if close together */
+const brevity=(names,q)=>{let best=[0];for(const [s,w] of names){if(!CJK.test(s))continue;for(let a=s.indexOf(q[0]);a>=0;a=q.length>2?s.indexOf(q[0],a+1):-1){if(a&&q.length<3)break;let i=0,e=a;for(;e<s.length&&i<q.length;e++)if(s[e]===q[i])i++;if(i<q.length)break;const v=q.length<3?1:q.length/(e-a);if(v>best[0])best=[v,w]}}return best};
+function find(text){const q=fold(text),typed=text.trim().toLowerCase();if(!q)return null;const lone=q.length<2&&!CJK.test(q);
+  const run=(f,min=0)=>index.map((names,i)=>[...f(names),ALL[i]]).filter(h=>h[0]>min);
+  let near=false,found=run(e=>exact(e,q,typed),lone?2:0);if(lone&&!found.length)return null;
+  if(!found.length&&q.length>1){near=true;const p=pieces(q);if(p.size>1)found=run(e=>alike(e,q,p,typed),.5);if(!found.length&&CJK.test(q)&&q.length<6)found=run(e=>brevity(e,q),.3)}
+  found.sort((a,b)=>b[0]-a[0]||b[2][6]-a[2][6]);
+  const other=OUT.map(o=>[...exact(o.names,q),o]).filter(o=>o[0]>(lone||found.length>3&&!near?2:0)).sort((a,b)=>b[0]-a[0]),same=other[0]?.[0]===3&&found[0]?.[0]!==3,out=other.slice(0,same||found.length&&!near?1:3).map(o=>o[2]);
+  if(near&&same)found=[];
+  return {q,near,same,found:found.slice(0,near?4:8),out}}
+function look(){const r=find($('q').value);hits=r?r.found.map(h=>h[2]):[];
+  const out=r?r.out.map(o=>`<li class="say"><b>${esc(own([o[1],o[2]],o[0]))}</b> ${X.out[o[3]]}</li>`).join(''):'',seen=t=>fold(title(t));
+  $('hits').innerHTML=!r?'':(r.same?out:'')+(r.near&&hits.length?`<li class="say">${X.near}</li>`:'')+r.found.map(([v,w,t],i)=>`<li><button type="button" data-h="${i}">${cover(coverOf(t),'')}<span>${esc(X.sub(title(t),t[2]))}${seen(t).includes(fold(w))||seen(t).includes(r.q)?'':`<small>${esc(w)}</small>`}</span></button></li>`).join('')+(r.same?'':out)||`<li class="say">${asked&&ALL===T?X.wait:X.none}</li>`}
+function more(){if(asked)return;asked=true;const e=document.createElement('script');e.src='search.js';
+  e.onload=()=>{const M=window.MORE;const to=[...M.same[1]];[...M.same[0]].forEach((c,i)=>SAME.set(c,to[i]));ALSO=M.also;M.titles.forEach(t=>at.set(t,at.size));N.titles.push(...M.names);N.covers.push(...M.covers);ALL=[...T,...M.titles];OUT=M.out;for(const o of OUT)o.names=entry([o[0],o[1],o[2],...o[4].split('|')]);learn();if($('q').value)look()};
+  e.onerror=()=>{e.remove();asked=false};document.head.append(e)}
+$('q').onfocus=more;$('q').oninput=()=>{more();look()};
 const choose=i=>{if(!hits[i])return;show(hits[i]);$('q').value='';$('hits').innerHTML='';hits=[]};
 $('hits').onclick=e=>{const b=e.target.closest('[data-h]');if(b)choose(b.dataset.h)};
 $('q').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter')choose(0);if(e.key==='Escape')$('hits').innerHTML=''};
@@ -61,14 +87,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('hits').in
 /* all shows */
 let cloud=[];
 const wide=s=>[...s].reduce((a,c)=>a+(c>'\u2e80'?14.5:7.8),0);
-function drawCloud(){const s=$('cloud'),w=s.clientWidth,h=s.clientHeight;if(!w)return;const l=46,b=h-50,lo=L(3e3),hi=L(3.4e6),lx=L(4e3),hx=L(2.8e6),X0=v=>l+(L(Math.max(v,4e3))-lx)/(hx-lx)*(w-l-8),Y=v=>b-(L(Math.max(v,3e3))-lo)/(hi-lo)*(b-26);
+function drawCloud(){const s=$('cloud'),w=s.clientWidth,h=s.clientHeight;if(!w)return;const l=46,b=h-50,lo=L(3e3),hi=L(4.6e6),lx=L(4e3),hx=L(2.8e6),X0=v=>l+(L(Math.min(2.8e6,Math.max(v,4e3)))-lx)/(hx-lx)*(w-l-8),Y=v=>b-(L(Math.max(v,3e3))-lo)/(hi-lo)*(b-26);
   let o='';for(const v of [1e4,1e5,1e6])o+=`<path d="M${l} ${Y(v)}H${w}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${X.short(v)}</text><text x="${X0(v)}" y="${b+22}" text-anchor="middle">${X.short(v)}</text>`;
   o+=`<text x="${l}" y="12">${X.actualAxis}</text><text x="${w}" y="${b+44}" text-anchor="end">${X.expectedAxis}</text>`;
   cloud=T.map(t=>[X0(t[5]),Y(t[6]),t]);o+=`<g fill="var(--blue)" fill-opacity=".34">${cloud.map(c=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${w<600?3.6:4.8}"/>`).join('')}</g><path d="M${X0(4e3)} ${Y(4e3)}L${X0(2.8e6)} ${Y(2.8e6)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
   const box=[],put=(c,txt)=>{const tw=wide(txt)+8;for(const [ax,dx,dy] of [['start',12,5],['end',-12,5],['middle',0,-13],['middle',0,24]]){const x0=ax==='start'?c[0]+dx:ax==='end'?c[0]+dx-tw:c[0]-tw/2,r=[x0,c[1]+dy-13,x0+tw,c[1]+dy+5];if(r[0]<l||r[2]>w||r[1]<14||box.some(q=>q[0]<r[2]&&q[2]>r[0]&&q[1]<r[3]&&q[3]>r[1]))continue;box.push(r);return `<text class="in" x="${c[0]+dx}" y="${c[1]+dy}" text-anchor="${ax}" paint-order="stroke" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round">${esc(txt)}</text>`}return ''};
-  const sel=cloud.find(c=>c[2]===now),rest=PICKS.slice(0,w<600?4:9).filter(t=>t!==now).map(t=>cloud.find(c=>c[2]===t));
-  for(const c of [sel,...rest])box.push([c[0]-9,c[1]-9,c[0]+9,c[1]+9]);
-  o+=`<g fill="var(--hot)" stroke="var(--bg)" stroke-width="2">${rest.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6.5"/>`).join('')}<circle cx="${sel[0]}" cy="${sel[1]}" r="10"/></g>`+put(sel,brief(now))+rest.map(c=>put(c,brief(c[2]))).join('');s.innerHTML=o}
+  const own_=cloud.find(c=>c[2]===now),sel=own_||now.length>7&&[X0(now[5]),Y(now[6]),now],rest=PICKS.slice(0,w<600?4:9).filter(t=>t!==now).map(t=>cloud.find(c=>c[2]===t));
+  for(const c of sel?[sel,...rest]:rest)box.push([c[0]-9,c[1]-9,c[0]+9,c[1]+9]);
+  o+=`<g fill="var(--hot)" stroke="var(--bg)" stroke-width="2">${rest.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6.5"/>`).join('')}${sel?`<circle cx="${sel[0]}" cy="${sel[1]}" ${own_?'r="10"':'r="8" fill="var(--bg)" stroke="var(--hot)" stroke-width="4"'}/>`:''}</g>`+(sel?put(sel,brief(now)):'')+rest.map(c=>put(c,brief(c[2]))).join('');s.innerHTML=o}
 const near=e=>{const b=$('cloud').getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let best=null,d=260;for(const c of cloud){const q=(c[0]-px)**2+(c[1]-py)**2;if(q<d){d=q;best=c[2]}}return best};
 $('cloud').onclick=e=>{const t=near(e);if(t){show(t);if(innerWidth<=820)$('show').scrollIntoView({block:'center'})}};
 

@@ -5,9 +5,10 @@
 
 The font is MaokenZhuyuanTi, SIL Open Font License 1.1. It writes docs/fonts/: `latin.woff2`,
 `words.woff2` with every other character of the page's own words, `names.woff2` with those only titles and
-studios need, and `fonts.css`, which has the browser load only the files it needs.
+studios need, `older.woff2` with those of the older shows, which only load with the search, and `fonts.css`, which has the browser load only the files it needs.
 Run it again when words or data change; the tests tell when a character is missing.
 """
+import json
 import re
 import sys
 import tempfile
@@ -23,10 +24,12 @@ def characters(*files):
 
 
 def wanted():
-    words, names = characters("index.html", "text.js"), characters("names.js", "data.js")
-    words, names = words - QUOTES, names - QUOTES
-    latin = set(range(0x20, 0x7F)) | {c for c in words | names if c < 0x2E80}
-    return {"latin": latin, "words": words - latin, "names": names - words - latin}
+    more = json.loads((DOCS / "search.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip(";\n"))
+    words, names = characters("index.html", "text.js") - QUOTES, characters("names.js", "data.js") - QUOTES
+    older = {ord(c) for t, pair in zip(more["titles"], more["names"]) for n in (t[0], t[1], *pair) for c in n} - QUOTES
+    latin = set(range(0x20, 0x7F)) | {c for c in words | names | older if c < 0x2E80}
+    return {"latin": latin, "words": words - latin, "names": names - words - latin,
+            "older": older - names - words - latin}
 
 
 def ranges(codes):

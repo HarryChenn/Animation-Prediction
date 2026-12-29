@@ -76,13 +76,16 @@ def forecast(d, blocks, reach="reach_2020", last=2019):
     return parts.set_axis(d.index[year > last])
 
 
-def rolling(d, blocks, first=2010):
-    """Predict each year from all earlier years, counted in 2026. NaN before the first test year."""
+def rolling_parts(d, blocks, first=2010):
+    """Predict each year from all earlier years, counted in 2026: what each block adds, from the first test year on."""
     year, y = d["year"].to_numpy(), d["reach"].to_numpy()
-    out = pd.Series(np.nan, index=d.index)
-    for t in range(first, year.max() + 1):
-        out[year == t] = fit_predict(blocks, y, year < t, year == t).sum(axis=1).to_numpy()
-    return out
+    return pd.concat([fit_predict(blocks, y, year < t, year == t).set_axis(d.index[year == t])
+                      for t in range(first, year.max() + 1) if (year == t).any()])
+
+
+def rolling(d, blocks, first=2010):
+    """The predicted reach itself. NaN before the first test year."""
+    return rolling_parts(d, blocks, first).sum(axis=1).reindex(d.index)
 
 
 def quality(d, p):
