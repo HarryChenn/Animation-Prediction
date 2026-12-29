@@ -10,6 +10,8 @@ from models import effects, fit_predict
 
 WINDOW = 2  # years on either side in a studio's moving average
 COMMON = {"studio", "studios", "animation", "production", "productions", "pictures", "film", "films", "works", "entertainment"}
+# New versions of an older anime, not sequels: Fullmetal Alchemist: Brotherhood and Unlimited Blade Works.
+REMAKES = {5114, 22297}
 PERIODS = [(2000, 2004), (2005, 2009), (2010, 2014), (2015, 2019), (2020, 2025)]
 WAITS = [("up to 1 year", 0, 1.1), ("1 to 2 years", 1.1, 2.1), ("2 to 3 years", 2.1, 3.1),
          ("3 to 5 years", 3.1, 5.1), ("more than 5 years", 5.1, 99)]
@@ -131,6 +133,26 @@ def sequels(d):
         "factors": {f: {"ratio": [round(float(10 ** v), 2) for v in kept[f]], "score": [round(float(v), 2) for v in change[f]],
                         "titles": int(X[f].sum()) if f != "wait doubled" else len(known)}
                     for f in ("new studio", "new director", "wait doubled")},
+    }
+
+
+def examples(d, sources, places=5):
+    """Well-known shows to picture a finding with, as MyAnimeList ids, one per franchise in each list."""
+    d = d.assign(key=d["franchise"].map(lambda f: f[0]))
+
+    def first(t, n=places):
+        return [int(i) for i in t.drop_duplicates("key")["mal_id"].head(n)]
+    top, best = d.nlargest(200, "members"), d.nlargest(200, "score")
+    pairs = season_pairs(d, 250000)
+    pairs = pairs[~pairs["mal_id"].isin(REMAKES)].sort_values("score_change").dropna(subset=["score_change"])
+    before = d.sort_values(["date", "mal_id"]).groupby("key")["mal_id"].shift()
+    before.index = d.sort_values(["date", "mal_id"])["mal_id"]
+    pair = lambda ids: [[int(before[i]), i] for i in ids]
+    return {
+        "source": {s: first(d[on == 1].nlargest(1, "members"))[0] for s, on in sources.items()},
+        "crash": pair(first(pairs, 4)), "recover": pair(first(pairs[::-1], 4)),
+        "seen_not_liked": first(top[~top["mal_id"].isin(best["mal_id"])].sort_values("score")),
+        "liked_not_seen": first(best[~best["mal_id"].isin(top["mal_id"])].sort_values("members")),
     }
 
 

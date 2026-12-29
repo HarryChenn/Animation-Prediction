@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animation Prediction</title>
-<meta name="claude:search" content="An interactive study of how well a TV anime's popularity on MyAnimeList can be predicted before it airs. Six topics from one front page: predictions for 1,077 shows, what makes a hit, how 115 studios rose or faded year by year, what makes sequels and scores better or worse, build your own anime, and the method. Drawn as an anime summer sky over rooftops, with a night version. In English, Chinese and Japanese.">
+<meta name="claude:search" content="An interactive study of how well a TV anime's popularity on MyAnimeList can be predicted before it airs. Six topics on one front page, each with example shows and their covers: predictions for 1,077 shows, what makes a hit, how 115 studios rose or faded year by year, what makes sequels and scores better or worse, build your own anime, and the method. Drawn as an anime sky over rooftops, in a different colour for each topic, with a night version. In English, Chinese and Japanese.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <script>
 /* The language comes from the link (?lang=zh), then the last choice, then the browser. */
@@ -16,7 +16,7 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 <body class="home">
 <div class="top"><div class="bar1"><a class="brand" href="#home" data-i="title">Animation Prediction</a>
   <div id="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="zh" lang="zh-CN">中文</button><button type="button" data-l="ja" lang="ja">日本語</button></div></div>
-  <nav aria-label="Topics"><a href="#predict" data-i="nPredict">Predict</a><a href="#hits" data-i="nHits">Hits</a><a href="#studios" data-i="nStudios">Studios</a><a href="#quality" data-i="nQuality">Good or bad</a><a href="#make" data-i="nMake">Make one</a><a href="#method" data-i="nMethod">Method</a></nav></div>
+  <nav aria-label="Topics"><a href="#predict" data-i="nPredict">Predictions</a><a href="#hits" data-i="nHits">Hits</a><a href="#studios" data-i="nStudios">Studios</a><a href="#quality" data-i="nQuality">Good or bad</a><a href="#make" data-i="nMake">Make your own</a><a href="#method" data-i="nMethod">Method</a></nav></div>
 <header>
   <svg id="scene" viewBox="0 0 1600 760" aria-hidden="true">
     <defs><clipPath id="cc"></clipPath></defs>
@@ -53,15 +53,9 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 <main>
 <div class="view" data-v="home">
 <section class="band">
-  <h2 data-i="doorsH">What do you want to know?</h2>
-  <div class="doors">
-    <a href="#predict"><div class="pic"><svg id="pDots" aria-hidden="true"></svg></div><h3 data-i="tPredict">Can a hit be seen coming?</h3><p data-i="cPredict">Half of it can. The biggest hits are the hardest.</p></a>
-    <a class="wide" href="#studios"><div class="pic"><svg id="pLines" aria-hidden="true"></svg></div><h3 data-i="tStudios">Which studios rise, and which fade?</h3><p data-i="cStudios">ufotable went from half to 9.5 times the average audience. Gonzo went the other way.</p></a>
-    <a href="#hits"><div class="pic bars" id="pBars"></div><h3 data-i="tHits">What makes a show popular?</h3><p data-i="cHits">A shounen manga brings about three times the audience of an original story.</p></a>
-    <a href="#quality"><div class="pic bars" id="pScore"></div><h3 data-i="tQuality">What makes an anime good, or worse?</h3><p data-i="cQuality">A long wait hurts a sequel. A new studio, by itself, does not seem to.</p></a>
-    <a href="#make"><div class="pic mix" id="pMix"></div><h3 data-i="tMake">Make your own anime</h3><p data-i="cMake">Mix source, studio and genres, and get an audience.</p></a>
-  </div>
-  <a class="next" href="#method"><span data-i="tMethod">How it works</span><span aria-hidden="true">→</span></a>
+  <h2 data-i="doorsH">Six topics, one page each</h2>
+  <p data-i="doorsP">Open a topic, or go straight to one of its parts.</p>
+  <div class="doors" id="doors"></div>
 </section>
 </div>
 
@@ -69,8 +63,8 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 <section class="band">
   <h2 data-i="allH">The biggest hits are the hardest to see coming</h2>
   <p data-i="allP">Each dot is a show. On the line, the guess was right. Above it, more people came than expected, and 44 of the 50 biggest shows are up there. Tap a dot to see the show.</p>
-  <div class="two"><div><svg id="cloud" role="img" aria-label="Predicted against actual audience for 1,077 TV anime from 2020 to 2025"></svg></div><div id="hostPredict"></div></div>
-  <div class="facts">
+  <div class="two"><div id="chart"><svg id="cloud" role="img" aria-label="Predicted against actual audience for 1,077 TV anime from 2020 to 2025"></svg></div><div id="look"></div></div>
+  <div class="facts" id="accuracy">
     <div><b>48%</b><span data-i="f1">of the differences in audience between shows of the same year are explained</span></div>
     <div><b>47%</b><span data-i="f2">of each year’s biggest fifth are found. Picking at random finds 20%.</span></div>
     <div><b>1.8×</b><span data-i="f3">is the typical miss, up or down</span></div>
@@ -80,23 +74,24 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 </div>
 
 <div class="view" data-v="hits" hidden>
-<section class="band">
+<section class="band" id="clues">
   <h2 data-i="clueH">What a show is based on is the best clue</h2>
   <p data-i="clueP">How much each clue explains when the model sees nothing else.</p>
   <div class="rows" id="alone"></div>
   <p data-i="clueN" class="note">The clues overlap, so they do not add up. Taking the source away hurts most: the model drops from 48% to 38%.</p>
 </section>
-<section class="band">
+<section class="band" id="source">
   <h2 data-i="srcH">Original anime are giving way to light novels</h2>
   <p data-i="srcP">In the 2000s, one TV anime in four was an original story. Now it is one in seven, and almost one in four comes from a light novel.</p>
   <div class="key" id="skey"></div>
   <div id="mix"></div>
+  <h3 class="over" data-i="srcEx">The most listed show from each source</h3><div class="strip wide8" id="srcEx"></div>
   <div class="split"><div><h3 data-i="srcA">Audience compared with an original anime</h3><div class="dots" id="src"></div></div>
   <div><h3 data-i="srcB">An adaptation brings its readers</h3><p data-i="srcP1" style="margin-top:0">Take two shows with the same genres and year, from equally strong studios. The one based on a shounen manga draws about three times the audience of the original. For light novels and web manga it is about 2.6 times.</p>
   <p data-i="srcP2">Light novels became a safer bet over time: 1.7 times the audience in the 2000s, about 3 times since 2010.</p>
   <p data-i="srcN" class="note">The bar around each dot is the 95% range. A bar that crosses the line at 1 means the difference is not certain.</p></div></div>
 </section>
-<section class="band">
+<section class="band" id="genre">
   <h2 data-i="genH">Romance and suspense pull people in. Detectives do not.</h2>
   <p data-i="genP">What a genre is worth once source, studio and year are the same, compared with the average genre.</p>
   <div class="split"><div><h3 data-i="genUp">Bigger audience</h3><div class="dots" id="gup"></div></div><div><h3 data-i="genDown">Smaller audience</h3><div class="dots" id="gdown"></div></div></div>
@@ -112,9 +107,10 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
     <div class="seg" id="seg" role="group"><button type="button" data-m="audience" data-i="mAudience">Audience</button><button type="button" data-m="score" data-i="mScore">Score</button></div></div>
   <svg id="exp" role="img" aria-label="Shows of the chosen studios by year"></svg>
   <div id="tale" aria-live="polite"></div>
+  <div id="best"></div>
   <p class="note" data-i="expN">Films, streaming-only series and shows for young children are not counted. There are few shows a year before 2003, so the lines are rough there.</p>
 </section>
-<section class="band">
+<section class="band" id="rise">
   <h2 data-i="riseH">Eleven studios fade, five climb, four hold the top</h2>
   <p data-i="riseP">The first and last five-year average of each. Tap one to see its shows.</p>
   <h3 style="margin-top:30px" data-i="riseUp">Climbing</h3><div class="minis" id="mUp"></div>
@@ -122,12 +118,12 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
   <h3 style="margin-top:34px" data-i="riseDown">Fading</h3><div class="minis" id="mDown"></div>
   <p class="note" data-i="riseN">Climbing and fading mean a change larger than chance would explain. 64 studios with 15 shows or more were tested, so about three may be here by luck. Holding the top means no clear change and at least twice the average audience today.</p>
 </section>
-<section class="band">
+<section class="band" id="top5">
   <h2 data-i="eraH">Only Bones is nearly always in the top five</h2>
   <p data-i="eraP">The five studios with the largest average audience in each period, among those with at least four shows.</p>
   <div class="eras" id="eras"></div>
 </section>
-<section class="band">
+<section class="band" id="beat">
   <h2 data-i="stH">Some studios beat what their projects suggest</h2>
   <p data-i="stP">A studio that gets popular manga has it easy. These reach more people than the genre, source and year of their shows would lead you to expect, all years taken together. Kyoto Animation leads with almost four times. Under each is its most listed show.</p>
   <div class="wall" id="wall"></div>
@@ -138,27 +134,31 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 </div>
 
 <div class="view" data-v="quality" hidden>
-<section class="band">
+<section class="band" id="foresee">
   <h2 data-i="scoreH">A good score is harder to foresee than a big audience</h2>
   <p data-i="scoreP">The same test, for the score instead of the audience: 31% can be explained, against 48%. Source and genre say much less about quality. The director, writer and cast say about as much about the score as about the audience.</p>
   <div class="key" id="k2"></div>
   <div class="pair" id="both"></div>
 </section>
-<section class="band">
+<section class="band" id="liked">
   <h2 data-i="likH">Popular is not the same as liked</h2>
   <p data-i="likP">Only 72 of the 200 most listed shows are also among the 200 best rated. Harem, ecchi and horror score about 0.3 points lower without a clear loss of audience. Later seasons do the reverse: fewer viewers, better scores, probably because the fans are the ones who stay.</p>
   <div class="lk" id="lk" style="margin-top:28px"></div>
+  <div class="split"><div><h3 data-i="likA">Among the 200 most listed, but low scores</h3><div class="strip" id="seen_not_liked"></div></div>
+  <div><h3 data-i="likB">Among the 200 best scores, but few viewers</h3><div class="strip" id="liked_not_seen"></div></div></div>
   <p data-i="likN" class="note">Pale audience figures are not clearly different from 1.</p>
 </section>
-<section class="band">
+<section class="band" id="sequels">
   <h2 data-i="seqH">A second season keeps half the audience</h2>
   <div class="split"><div><h3 data-i="seqA">Audience compared with the first season</h3><div class="rows" id="keep"></div>
   <p data-i="seqP1">After that the losses shrink. A third season keeps two thirds of the second’s audience, and so does a fourth of the third’s.</p></div>
   <div><h3 data-i="seqB">The longer the wait, the more is lost</h3><div class="rows" id="wait"></div>
   <p data-i="seqP2">A sequel within a year keeps 59% of the season before and scores 0.2 points higher. After more than five years it keeps 36% and scores 0.2 lower.</p></div></div>
+  <h3 class="over" data-i="seqC">Some sequels crash</h3><div class="strip duos" id="crash"></div>
+  <h3 data-i="seqD">Others win people back</h3><div class="strip duos" id="recover"></div>
   <p class="note" data-i="seqN">542 seasons whose predecessor had at least 20,000 members, matched by title. Each part of a split season counts as a season.</p>
 </section>
-<section class="band">
+<section class="band" id="blame">
   <h2 data-i="belH">What fans blame, and what the numbers say</h2>
   <p data-i="belP">A new studio is the usual suspect when a sequel disappoints, as with One Punch Man. But across 73 sequels that changed studio, no clear difference is left once the wait is taken into account.</p>
   <div class="duo" id="bel"></div>
@@ -217,7 +217,8 @@ python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json</
 </section>
 </div>
 </main>
-<div class="band" id="nextHost"></div>
+<div class="band" id="nextHost"><div></div><p class="note" data-i="credit">Cover images are loaded from MyAnimeList and belong to their rights holders. They are shown small, only to identify the shows.</p></div>
+<div id="toc"></div>
 <button id="up" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16V3M3 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="up">Back to top</span></button>
 <div id="tip" role="status"></div>
 <script src="text.js"></script>
