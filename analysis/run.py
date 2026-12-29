@@ -1,4 +1,4 @@
-"""Rebuild results/results.json and the data behind the page, docs/data.js and docs/names.js.
+"""Rebuild results/results.json and the data behind the page, docs/data.js, docs/names.js and docs/shows.js.
 
 python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json
 """
@@ -13,12 +13,14 @@ import pandas as pd
 
 from anime import LAST_YEAR, features, load, sample, simple, track_record
 from models import effects, forecast, quality, r_squared, rolling, studio_effects
+from stories import leaders, other_factors, score_forecast, sequels, studio_history, workload
 from titles import native_titles
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
 SITE_DATA = ROOT / "docs" / "data.js"
 SITE_NAMES = ROOT / "docs" / "names.js"
+SITE_SHOWS = ROOT / "docs" / "shows.js"
 LOGOS = ROOT / "docs" / "logos"
 PERIODS = [(2000, 2009), (2010, 2019), (2020, 2025)]
 
@@ -155,6 +157,22 @@ def names(d, result, info_csv, bangumi_json):
     return {"titles": native_titles(new, info_csv, bangumi_json), "studios": native_titles(best, info_csv, bangumi_json)}
 
 
+def shows(d, studios, info_csv, bangumi_json):
+    """Every show of the studios on the page: title, year, members, audience and score, studios, other titles.
+
+    Audience is in log10 x 100 and score in points x 100, both against the average show of the same year.
+    """
+    place = {s: i for i, s in enumerate(studios)}
+    d = d.assign(shown=d.apply(name, axis=1), at=d["studios"].map(lambda s: [place[x] for x in s if x in place]),
+                 rating=d["score"] - d.groupby("year")["score"].transform("mean"))
+    d = d[d["at"].map(bool)]
+    other = native_titles(d, info_csv, bangumi_json)
+    return [[t, int(y), int(m), int(round(100 * a)), None if np.isnan(r_) else int(round(100 * r_)), at,
+             *["" if n == t else n for n in pair]]
+            for t, y, m, a, r_, at, pair in
+            zip(d["shown"], d["year"], d["members"], d["reach"], d["rating"], d["at"], other)]
+
+
 def script(path, variable, value):
     # A script rather than a JSON file, so that the page also opens straight from disk.
     path.write_text(f"window.{variable}=" + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + ";\n")
@@ -168,6 +186,7 @@ def main(folder, early_csv, bangumi_json):
     frozen, current = features(d, "reach_2020"), features(d)
     blocks = simple(current)
     credit = d["synopsis"].fillna("").str.contains("MAL Rewrite")
+    early_scores = pd.read_csv(early_csv, usecols=["uid", "score"]).drop_duplicates("uid").set_index("uid")["score"]
     top = lambda c: set(d.nlargest(200, c)["mal_id"])
     high = d["reach"] > d["reach"].median()
     result = {
@@ -184,12 +203,19 @@ def main(folder, early_csv, bangumi_json):
         "studios": studio_table(d, blocks),
         "prediction": prediction(d, frozen, current),
         "estimator": estimator(d, blocks),
+        "history": studio_history(d),
+        "leaders": leaders(d),
+        "score": score_forecast(d, early_scores),
+        "sequels": sequels(d),
+        "beliefs": other_factors(d, blocks) | {"twice the workload": workload(d)},
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     print("wrote", OUT)
     studios = dict.fromkeys([s["studio"] for s in result["studios"]] + [t[4] for t in result["prediction"]["titles"]])
     script(SITE_DATA, "DATA", result | {"logos": logos(studios)})
+    listed = [h["studio"] for h in result["history"]]
+    script(SITE_SHOWS, "SHOWS", shows(d, listed, folder / "anime_info.csv", bangumi_json))
     script(SITE_NAMES, "NAMES", names(d, result, folder / "anime_info.csv", bangumi_json))
 
 

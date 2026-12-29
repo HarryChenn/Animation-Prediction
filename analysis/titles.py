@@ -7,7 +7,7 @@ from difflib import SequenceMatcher
 import pandas as pd
 
 # Well-known titles missing from bangumi-data.
-CHINESE = {48583: "进击的巨人 最终季 Part 2"}
+CHINESE = {48583: "进击的巨人 最终季 Part 2", 37521: "冰海战记"}
 
 
 def plain(title):

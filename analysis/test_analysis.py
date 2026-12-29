@@ -4,6 +4,7 @@ import pytest
 
 from anime import franchise, minutes, sequels, source, track_record
 from models import effects, forecast, rolling
+from stories import experience, house, leaders, moving_average, season_pairs, trend, workload
 from titles import pick
 
 
@@ -87,3 +88,63 @@ def test_titles_come_from_the_right_season():
     assert pick(1, "Alley", "たまゆら", []) == ("たまゆら", "Alley")
     assert pick(1, "Whirlwind", "篮球旋风", []) == ("篮球旋风", "篮球旋风")
     assert pick(1, "FLCL: Grunge", float("nan"), []) == ("FLCL: Grunge", "FLCL: Grunge")
+
+
+def test_moving_average_needs_three_shows():
+    d = pd.DataFrame({"year": [2000, 2001, 2002, 2010], "reach": [0.0, 1.0, 2.0, 9.0]})
+    found = moving_average(d, "reach", 2000, 2010)
+    assert found[2000] == found[2002] == pytest.approx(1)
+    assert 2010 not in found
+
+
+def test_trend_is_per_decade():
+    d = pd.DataFrame({"year": range(2000, 2020), "reach": [0.05 * i for i in range(20)],
+                      "franchise": [[str(i)] for i in range(20)]})
+    assert trend(d) == pytest.approx((0.5, 0.5, 0.5))
+
+
+def test_leaders_need_enough_shows():
+    d = pd.DataFrame({"year": [2001] * 9, "studios": [["A"]] * 4 + [["B"]] * 4 + [["C"]], "reach": [0.0] * 4 + [1.0] * 4 + [2.0]})
+    first, *later = leaders(d)
+    assert [(s["studio"], s["ratio"]) for s in first["studios"]] == [("B", 10.0), ("A", 1.0)]
+    assert not any(p["studios"] for p in later)
+
+
+def seasons(**changed):
+    d = pd.DataFrame({
+        "mal_id": [1, 2, 3], "title": ["Overlord", "Overlord II", "Overlord III"], "franchise": [["overlord"]] * 3,
+        "year": [2015, 2016, 2019], "date": pd.to_datetime(["2015-07-01", "2016-07-01", "2019-07-01"]),
+        "members": [100000, 50000, 40000], "score": [8.0, 7.5, 7.7], "creator": [["A"]] * 3,
+        "studios": [["Bones"], ["Bones Film"], ["Madhouse"]], "director": [["D"], ["D"], ["E"]]})
+    return season_pairs(d.assign(**changed))
+
+
+def test_season_pairs_compare_with_the_season_before():
+    p = seasons()
+    assert p["season"].tolist() == [2, 3]
+    assert p["kept"].tolist() == [0.5, 0.8] and p["of_first"].tolist() == [0.5, 0.4]
+    assert p["score_change"].tolist() == pytest.approx([-0.5, 0.2])
+    # Bones and Bones Film are one house, Madhouse is another.
+    assert p["new_studio"].tolist() == [False, True] and p["same_director"].tolist() == [True, False]
+    assert p["wait"].round().tolist() == [1, 3]
+
+
+def test_season_pairs_need_the_same_author():
+    assert len(seasons(creator=[["A"], ["B"], ["B"]])) == 1
+
+
+def test_house_ignores_common_words():
+    assert house(["Studio Pierrot"]) & house(["Pierrot Films"])
+    assert not house(["Studio Deen"]) & house(["Studio Comet"])
+
+
+def test_experience_counts_earlier_years_only():
+    d = pd.DataFrame({"year": [2001, 2002, 2002, 2003], "director": [["A"], ["A"], ["A"], ["A", "B"]]})
+    assert experience(d, "director").tolist() == [0, 1, 1, 3]
+
+
+def test_workload_compares_a_studio_with_itself():
+    # Studio A scores the same in busy and quiet years, studio B is always better but never busy.
+    d = pd.DataFrame({"mal_id": range(9), "year": [2000, 2001, 2001, 2002, 2002, 2002, 2002, 2003, 2004],
+                      "studios": [["A"]] * 7 + [["B"]] * 2, "reach": [0.0] * 7 + [1.0] * 2, "score": [6.0] * 7 + [9.0] * 2})
+    assert workload(d, min_titles=2)["ratio"][0] == 1
