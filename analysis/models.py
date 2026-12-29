@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import RidgeCV
 
-TEST_YEARS = range(2010, 2019)
+PENALTIES = np.logspace(-1, 3, 9)
 
 
 def effects(d, blocks, outcome):
@@ -46,23 +46,42 @@ def studio_effects(d, resid, min_titles=15):
     return pd.DataFrame({"titles": g["size"], "effect": g["mean"] * keep, "sd": np.sqrt(tau2 * (1 - keep))})
 
 
-def predict(d, blocks, neutral_tags=True):
-    """Predict each test year from earlier years only. Returns predicted reach (NaN before the first test year)."""
+def fit_predict(blocks, y, train, test):
+    """Ridge regression on the `train` rows. Returns what each block adds for the `test` rows.
+
+    The sum over blocks is the predicted reach. What the model gives for the mere
+    number of genre tags is taken back, because it depends on later popularity.
+    """
+    out = {}
     X = pd.concat(blocks.values(), axis=1)
-    A, y, year = X.to_numpy(), d["reach"].to_numpy(), d["year"].to_numpy()
-    g = [X.columns.get_loc(c) for c in blocks.get("genre", pd.DataFrame())]
-    out = np.full(len(d), np.nan)
-    for t in TEST_YEARS:
-        train, test = year < t, year == t
-        fit = RidgeCV(np.logspace(-1, 3, 9)).fit(A[train], y[train])
-        p = fit.predict(A[test])
-        if g and neutral_tags:
-            # Take back what the model gives for the mere number of tags.
-            used = A[train][:, g].sum(0)
-            per_tag = fit.coef_[g] @ used / used.sum()
-            tags = A[:, g].sum(1)
-            p = p - per_tag * (tags[test] - tags[train].mean())
-        out[test] = p
+    A = X.to_numpy(float)
+    fit = RidgeCV(PENALTIES).fit(A[train], y[train])
+    start = 0
+    for name, block in blocks.items():
+        cols = slice(start, start + block.shape[1])
+        start += block.shape[1]
+        coef = fit.coef_[cols]
+        if name == "genre":
+            used = A[train][:, cols].sum(0)
+            coef = coef - coef @ used / used.sum()
+        out[name] = (A[test][:, cols] - A[train][:, cols].mean(0)) @ coef
+    return pd.DataFrame(out) + (y[train].mean() / len(blocks))
+
+
+def forecast(d, blocks, reach="reach_2020", last=2019):
+    """Learn from titles up to `last`, then predict everything that aired later."""
+    year = d["year"].to_numpy()
+    y = d[reach].to_numpy()
+    parts = fit_predict(blocks, y, (year <= last) & ~np.isnan(y), year > last)
+    return parts.set_axis(d.index[year > last])
+
+
+def rolling(d, blocks, first=2010):
+    """Predict each year from all earlier years, counted in 2026. NaN before the first test year."""
+    year, y = d["year"].to_numpy(), d["reach"].to_numpy()
+    out = pd.Series(np.nan, index=d.index)
+    for t in range(first, year.max() + 1):
+        out[year == t] = fit_predict(blocks, y, year < t, year == t).sum(axis=1).to_numpy()
     return out
 
 
@@ -73,8 +92,12 @@ def quality(d, p):
              for _, g in t.groupby("year")]
     return {
         "titles": len(t),
-        "r2": round(float(1 - ((t["reach"] - t["p"]) ** 2).sum() / (t["reach"] ** 2).sum()), 2),
+        "r2": round(r_squared(t), 2),
         "rank_corr": round(float(t["reach"].corr(t["p"], "spearman")), 2),
         "top_fifth_found": round(100 * float(np.mean(picks))),
         "typical_miss": round(float(10 ** (t["reach"] - t["p"]).abs().median()), 1),
     }
+
+
+def r_squared(t):
+    return float(1 - ((t["reach"] - t["p"]) ** 2).sum() / (t["reach"] ** 2).sum())
