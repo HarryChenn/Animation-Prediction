@@ -1,0 +1,21 @@
+# After the site is published, refresh its screenshot in the profile README (HarryChenn/HarryChenn).
+# Needs a token that may only run Actions in that repository, saved under
+# Settings > Secrets > Actions as PROFILE_TOKEN. Without it this does nothing.
+name: Refresh profile preview
+on:
+  workflow_run:
+    workflows: [pages build and deployment, pages-build-deployment]
+    types: [completed]
+    branches: [main]
+permissions: {}
+jobs:
+  notify:
+    if: github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::PROFILE_TOKEN is not set, so the profile preview was not refreshed"; exit 0; fi
+          gh api -X POST repos/HarryChenn/HarryChenn/actions/workflows/previews.yml/dispatches -f ref=main
