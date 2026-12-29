@@ -4,6 +4,7 @@ import pytest
 
 from anime import franchise, minutes, sequels, source, track_record
 from models import effects, forecast, rolling
+from titles import pick
 
 
 def test_minutes():
@@ -74,3 +75,15 @@ def test_rolling_never_uses_the_test_year_or_later():
     same = d["year"].between(2010, 2014)
     assert np.allclose(before[same], after[same])
     assert before[d["year"] < 2010].isna().all()
+
+
+def test_titles_come_from_the_right_season():
+    item = lambda ja, zh: {"title": ja, "titleTranslate": {"zh-Hans": [zh]} if zh else {}}
+    # Two entries share one id: the one with the same title counts.
+    items = [item("鬼滅の刃 浅草編", "鬼灭之刃 浅草篇"), item("鬼滅の刃 無限列車編", "鬼灭之刃 无限列车篇")]
+    assert pick(1, "Demon Slayer", "鬼滅の刃 無限列車編", items) == ("鬼滅の刃 無限列車編", "鬼灭之刃 无限列车篇")
+    assert pick(1, "Spy", "SPY×FAMILY", [item("SPY×FAMILY(第2クール)", "间谍过家家 第二部分")])[0] == "SPY×FAMILY (第2クール)"
+    # Without a Chinese title: English if the Japanese one has kana.
+    assert pick(1, "Alley", "たまゆら", []) == ("たまゆら", "Alley")
+    assert pick(1, "Whirlwind", "篮球旋风", []) == ("篮球旋风", "篮球旋风")
+    assert pick(1, "FLCL: Grunge", float("nan"), []) == ("FLCL: Grunge", "FLCL: Grunge")

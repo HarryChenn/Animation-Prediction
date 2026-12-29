@@ -1,7 +1,8 @@
-"""Rebuild results/results.json and docs/data.js, the data behind the page.
+"""Rebuild results/results.json and the data behind the page, docs/data.js and docs/names.js.
 
-python analysis/run.py data/2026 data/kaggle/animes.csv
+python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json
 """
+import csv
 import json
 import re
 import sys
@@ -12,10 +13,12 @@ import pandas as pd
 
 from anime import LAST_YEAR, features, load, sample, simple, track_record
 from models import effects, forecast, quality, r_squared, rolling, studio_effects
+from titles import native_titles
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
 SITE_DATA = ROOT / "docs" / "data.js"
+SITE_NAMES = ROOT / "docs" / "names.js"
 LOGOS = ROOT / "docs" / "logos"
 PERIODS = [(2000, 2009), (2010, 2019), (2020, 2025)]
 
@@ -66,7 +69,7 @@ def studio_table(d, blocks):
     recent = long[long["year"] >= 2020].groupby("studios").size()
     return [{"studio": s, "titles": int(a["titles"]), "since_2020": int(recent.get(s, 0)),
              "ratio": [r(10 ** (a["effect"] + k * a["sd"])) for k in (0, -1.96, 1.96)],
-             "best": name(best.loc[s])}
+             "best": name(best.loc[s]), "best_id": int(best.loc[s, "mal_id"])}
             for s, a in reach.sort_values("effect", ascending=False).iterrows()]
 
 
@@ -135,13 +138,30 @@ def estimator(d, blocks):
 
 
 def logos(studios):
-    """{studio: file name} for the studios that have a logo in docs/logos."""
-    files = {f.stem: f.name for f in LOGOS.glob("*.*")}
+    """{studio: image} from the file in docs/logos, or else its address on Wikimedia Commons."""
+    files = {f.stem: "logos/" + f.name for f in LOGOS.glob("*.*") if f.suffix != ".csv"}
     slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-    return {s: files[slug(s)] for s in studios if slug(s) in files}
+    with open(LOGOS / "sources.csv", encoding="utf8") as f:
+        remote = {row["studio"]: row["image"] for row in csv.DictReader(f)}
+    return {s: files.get(slug(s)) or remote[s] for s in studios if slug(s) in files or s in remote}
 
 
-def main(folder, early_csv):
+def names(d, result, info_csv, bangumi_json):
+    """[Japanese, Chinese] titles of the shows in the forecast and of each studio's best show, in page order."""
+    new = d[d["year"] > 2019]
+    new = pd.DataFrame({"mal_id": new["mal_id"], "shown": new.apply(name, axis=1)})
+    assert new["shown"].tolist() == [t[0] for t in result["prediction"]["titles"]]
+    best = pd.DataFrame([{"mal_id": s["best_id"], "shown": s["best"]} for s in result["studios"]])
+    return {"titles": native_titles(new, info_csv, bangumi_json), "studios": native_titles(best, info_csv, bangumi_json)}
+
+
+def script(path, variable, value):
+    # A script rather than a JSON file, so that the page also opens straight from disk.
+    path.write_text(f"window.{variable}=" + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("wrote", path)
+
+
+def main(folder, early_csv, bangumi_json):
     folder = Path(folder)
     df = load(folder / "anime_info.csv", folder / "staff.csv", folder / "characters.csv", early_csv)
     d, steps = sample(df)
@@ -168,10 +188,9 @@ def main(folder, early_csv):
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     print("wrote", OUT)
-    # A script rather than a JSON file, so that the page also opens straight from disk.
-    shown = result | {"logos": logos(s["studio"] for s in result["studios"])}
-    SITE_DATA.write_text("window.DATA=" + json.dumps(shown, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    print("wrote", SITE_DATA)
+    studios = dict.fromkeys([s["studio"] for s in result["studios"]] + [t[4] for t in result["prediction"]["titles"]])
+    script(SITE_DATA, "DATA", result | {"logos": logos(studios)})
+    script(SITE_NAMES, "NAMES", names(d, result, folder / "anime_info.csv", bangumi_json))
 
 
 if __name__ == "__main__":

@@ -1155,7 +1155,8 @@
     2.78,
     5.52
    ],
-   "best": "Violet Evergarden"
+   "best": "Violet Evergarden",
+   "best_id": 33352
   },
   {
    "studio": "ufotable",
@@ -1166,7 +1167,8 @@
     1.59,
     3.7
    ],
-   "best": "Demon Slayer: Kimetsu no Yaiba"
+   "best": "Demon Slayer: Kimetsu no Yaiba",
+   "best_id": 38000
   },
   {
    "studio": "Bones",
@@ -1177,7 +1179,8 @@
     1.75,
     2.91
    ],
-   "best": "Fullmetal Alchemist: Brotherhood"
+   "best": "Fullmetal Alchemist: Brotherhood",
+   "best_id": 5114
   },
   {
    "studio": "CloverWorks",
@@ -1188,7 +1191,8 @@
     1.59,
     3.05
    ],
-   "best": "The Promised Neverland"
+   "best": "The Promised Neverland",
+   "best_id": 37779
   },
   {
    "studio": "A-1 Pictures",
@@ -1199,7 +1203,8 @@
     1.66,
     2.48
    ],
-   "best": "Sword Art Online"
+   "best": "Sword Art Online",
+   "best_id": 11757
   },
   {
    "studio": "P.A. Works",
@@ -1210,7 +1215,8 @@
     1.46,
     2.82
    ],
-   "best": "Angel Beats!"
+   "best": "Angel Beats!",
+   "best_id": 6547
   },
   {
    "studio": "MAPPA",
@@ -1221,7 +1227,8 @@
     1.49,
     2.62
    ],
-   "best": "Jujutsu Kaisen"
+   "best": "Jujutsu Kaisen",
+   "best_id": 40748
   },
   {
    "studio": "Wit Studio",
@@ -1232,7 +1239,8 @@
     1.21,
     2.58
    ],
-   "best": "Attack on Titan"
+   "best": "Attack on Titan",
+   "best_id": 16498
   },
   {
    "studio": "Production I.G",
@@ -1243,7 +1251,8 @@
     1.21,
     1.98
    ],
-   "best": "Haikyu!!"
+   "best": "Haikyu!!",
+   "best_id": 20583
   },
   {
    "studio": "Seven Arcs",
@@ -1254,7 +1263,8 @@
     1.01,
     2.35
    ],
-   "best": "Tonikawa: Over The Moon For You"
+   "best": "Tonikawa: Over The Moon For You",
+   "best_id": 41389
   },
   {
    "studio": "David Production",
@@ -1265,7 +1275,8 @@
     1.05,
     2.21
    ],
-   "best": "JoJo's Bizarre Adventure (2012)"
+   "best": "JoJo's Bizarre Adventure (2012)",
+   "best_id": 14719
   },
   {
    "studio": "White Fox",
@@ -1276,7 +1287,8 @@
     1.04,
     2.21
    ],
-   "best": "Steins;Gate"
+   "best": "Steins;Gate",
+   "best_id": 9253
   },
   {
    "studio": "Manglobe",
@@ -1287,7 +1299,8 @@
     0.95,
     2.4
    ],
-   "best": "Samurai Champloo"
+   "best": "Samurai Champloo",
+   "best_id": 205
   },
   {
    "studio": "Gonzo",
@@ -1298,7 +1311,8 @@
     1.18,
     1.92
    ],
-   "best": "Welcome to the N.H.K."
+   "best": "Welcome to the N.H.K.",
+   "best_id": 1210
   },
   {
    "studio": "Sunrise",
@@ -1309,7 +1323,8 @@
     1.15,
     1.77
    ],
-   "best": "Code Geass: Lelouch of the Rebellion"
+   "best": "Code Geass: Lelouch of the Rebellion",
+   "best_id": 1575
   },
   {
    "studio": "Doga Kobo",
@@ -1320,7 +1335,8 @@
     1.07,
     1.84
    ],
-   "best": "[Oshi No Ko]"
+   "best": "[Oshi No Ko]",
+   "best_id": 52034
   },
   {
    "studio": "Madhouse",
@@ -1331,7 +1347,8 @@
     1.16,
     1.67
    ],
-   "best": "Death Note"
+   "best": "Death Note",
+   "best_id": 1535
   },
   {
    "studio": "Gainax",
@@ -1342,7 +1359,8 @@
     0.87,
     2.18
    ],
-   "best": "Gurren Lagann"
+   "best": "Gurren Lagann",
+   "best_id": 2001
   },
   {
    "studio": "Lerche",
@@ -1353,7 +1371,8 @@
     0.96,
     1.9
    ],
-   "best": "Assassination Classroom"
+   "best": "Assassination Classroom",
+   "best_id": 24833
   },
   {
    "studio": "Studio Pierrot",
@@ -1364,7 +1383,8 @@
     1.03,
     1.75
    ],
-   "best": "Naruto"
+   "best": "Naruto",
+   "best_id": 20
   },
   {
    "studio": "Shaft",
@@ -1375,7 +1395,8 @@
     0.94,
     1.66
    ],
-   "best": "Bakemonogatari"
+   "best": "Bakemonogatari",
+   "best_id": 5081
   },
   {
    "studio": "AIC",
@@ -1386,7 +1407,8 @@
     0.78,
     1.79
    ],
-   "best": "Amagami SS"
+   "best": "Amagami SS",
+   "best_id": 8676
   },
   {
    "studio": "Xebec",
@@ -1397,7 +1419,8 @@
     0.85,
     1.5
    ],
-   "best": "To Love Ru"
+   "best": "To Love Ru",
+   "best_id": 3455
   },
   {
    "studio": "8bit",
@@ -1408,7 +1431,8 @@
     0.8,
     1.59
    ],
-   "best": "That Time I Got Reincarnated as a Slime"
+   "best": "That Time I Got Reincarnated as a Slime",
+   "best_id": 37430
   },
   {
    "studio": "J.C.Staff",
@@ -1419,7 +1443,8 @@
     0.94,
     1.3
    ],
-   "best": "Toradora!"
+   "best": "Toradora!",
+   "best_id": 4224
   },
   {
    "studio": "feel.",
@@ -1430,7 +1455,8 @@
     0.79,
     1.49
    ],
-   "best": "My Teen Romantic Comedy SNAFU TOO!"
+   "best": "My Teen Romantic Comedy SNAFU TOO!",
+   "best_id": 23847
   },
   {
    "studio": "Passione",
@@ -1441,7 +1467,8 @@
     0.72,
     1.62
    ],
-   "best": "Rokka: Braves of the Six Flowers"
+   "best": "Rokka: Braves of the Six Flowers",
+   "best_id": 28497
   },
   {
    "studio": "Zero-G",
@@ -1452,7 +1479,8 @@
     0.7,
     1.57
    ],
-   "best": "Grand Blue Dreaming"
+   "best": "Grand Blue Dreaming",
+   "best_id": 37105
   },
   {
    "studio": "Kinema Citrus",
@@ -1463,7 +1491,8 @@
     0.72,
     1.46
    ],
-   "best": "The Rising of the Shield Hero"
+   "best": "The Rising of the Shield Hero",
+   "best_id": 35790
   },
   {
    "studio": "Satelight",
@@ -1474,7 +1503,8 @@
     0.78,
     1.32
    ],
-   "best": "Fairy Tail"
+   "best": "Fairy Tail",
+   "best_id": 6702
   },
   {
    "studio": "HAL Film Maker",
@@ -1485,7 +1515,8 @@
     0.65,
     1.54
    ],
-   "best": "Yamada's First Time: B Gata H Kei"
+   "best": "Yamada's First Time: B Gata H Kei",
+   "best_id": 7817
   },
   {
    "studio": "Brain's Base",
@@ -1496,7 +1527,8 @@
     0.75,
     1.32
    ],
-   "best": "My Teen Romantic Comedy SNAFU"
+   "best": "My Teen Romantic Comedy SNAFU",
+   "best_id": 14813
   },
   {
    "studio": "Artland",
@@ -1507,7 +1539,8 @@
     0.63,
     1.55
    ],
-   "best": "Mushi-Shi"
+   "best": "Mushi-Shi",
+   "best_id": 457
   },
   {
    "studio": "LIDENFILMS",
@@ -1518,7 +1551,8 @@
     0.74,
     1.29
    ],
-   "best": "Tokyo Revengers"
+   "best": "Tokyo Revengers",
+   "best_id": 42249
   },
   {
    "studio": "Arms",
@@ -1529,7 +1563,8 @@
     0.64,
     1.45
    ],
-   "best": "Elfen Lied"
+   "best": "Elfen Lied",
+   "best_id": 226
   },
   {
    "studio": "SILVER LINK.",
@@ -1540,7 +1575,8 @@
     0.75,
     1.23
    ],
-   "best": "Chivalry of a Failed Knight"
+   "best": "Chivalry of a Failed Knight",
+   "best_id": 30296
   },
   {
    "studio": "Bee Train",
@@ -1551,7 +1587,8 @@
     0.62,
     1.47
    ],
-   "best": "Phantom: Requiem for the Phantom"
+   "best": "Phantom: Requiem for the Phantom",
+   "best_id": 5682
   },
   {
    "studio": "SANZIGEN",
@@ -1562,7 +1599,8 @@
     0.6,
     1.45
    ],
-   "best": "The Heroic Legend of Arslan"
+   "best": "The Heroic Legend of Arslan",
+   "best_id": 28249
   },
   {
    "studio": "EMT Squared",
@@ -1573,7 +1611,8 @@
     0.61,
     1.41
    ],
-   "best": "Love Tyrant"
+   "best": "Love Tyrant",
+   "best_id": 32262
   },
   {
    "studio": "Studio Hibari",
@@ -1584,7 +1623,8 @@
     0.61,
     1.33
    ],
-   "best": "Clean Freak! Aoyama-kun"
+   "best": "Clean Freak! Aoyama-kun",
+   "best_id": 34825
   },
   {
    "studio": "SynergySP",
@@ -1595,7 +1635,8 @@
     0.6,
     1.33
    ],
-   "best": "A Couple of Cuckoos"
+   "best": "A Couple of Cuckoos",
+   "best_id": 48675
   },
   {
    "studio": "TMS Entertainment",
@@ -1606,7 +1647,8 @@
     0.72,
     1.11
    ],
-   "best": "Dr. Stone"
+   "best": "Dr. Stone",
+   "best_id": 38691
   },
   {
    "studio": "Studio Gokumi",
@@ -1617,7 +1659,8 @@
     0.62,
     1.24
    ],
-   "best": "The Ambition of Oda Nobuna"
+   "best": "The Ambition of Oda Nobuna",
+   "best_id": 11933
   },
   {
    "studio": "Telecom Animation Film",
@@ -1628,7 +1671,8 @@
     0.59,
     1.29
    ],
-   "best": "Tower of God"
+   "best": "Tower of God",
+   "best_id": 40221
   },
   {
    "studio": "Ajia-do",
@@ -1639,7 +1683,8 @@
     0.53,
     1.32
    ],
-   "best": "How Not to Summon a Demon Lord"
+   "best": "How Not to Summon a Demon Lord",
+   "best_id": 37210
   },
   {
    "studio": "TNK",
@@ -1650,7 +1695,8 @@
     0.58,
     1.21
    ],
-   "best": "High School DxD"
+   "best": "High School DxD",
+   "best_id": 11617
   },
   {
    "studio": "Bridge",
@@ -1661,7 +1707,8 @@
     0.53,
     1.3
    ],
-   "best": "Fairy Tail Series 2"
+   "best": "Fairy Tail Series 2",
+   "best_id": 22043
   },
   {
    "studio": "Shin-Ei Animation",
@@ -1672,7 +1719,8 @@
     0.52,
     1.17
    ],
-   "best": "Teasing Master Takagi-san"
+   "best": "Teasing Master Takagi-san",
+   "best_id": 35860
   },
   {
    "studio": "Studio Deen",
@@ -1683,7 +1731,8 @@
     0.65,
     0.94
    ],
-   "best": "KonoSuba: God's Blessing on This Wonderful World!"
+   "best": "KonoSuba: God's Blessing on This Wonderful World!",
+   "best_id": 30831
   },
   {
    "studio": "Diomedéa",
@@ -1694,7 +1743,8 @@
     0.55,
     1.08
    ],
-   "best": "Domestic Girlfriend"
+   "best": "Domestic Girlfriend",
+   "best_id": 37982
   },
   {
    "studio": "Project No.9",
@@ -1705,7 +1755,8 @@
     0.54,
     1.1
    ],
-   "best": "Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway"
+   "best": "Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway",
+   "best_id": 40938
   },
   {
    "studio": "Tezuka Productions",
@@ -1716,7 +1767,8 @@
     0.51,
     1.12
    ],
-   "best": "Dororo"
+   "best": "Dororo",
+   "best_id": 37520
   },
   {
    "studio": "Bandai Namco Pictures",
@@ -1727,7 +1779,8 @@
     0.53,
     1.07
    ],
-   "best": "Gintama Season 4"
+   "best": "Gintama Season 4",
+   "best_id": 28977
   },
   {
    "studio": "A.C.G.T.",
@@ -1738,7 +1791,8 @@
     0.5,
     1.14
    ],
-   "best": "Kino's Journey"
+   "best": "Kino's Journey",
+   "best_id": 486
   },
   {
    "studio": "Nomad",
@@ -1749,7 +1803,8 @@
     0.47,
     1.07
    ],
-   "best": "Kämpfer"
+   "best": "Kämpfer",
+   "best_id": 6205
   },
   {
    "studio": "Gallop",
@@ -1760,7 +1815,8 @@
     0.43,
     1.09
    ],
-   "best": "Yu-Gi-Oh!"
+   "best": "Yu-Gi-Oh!",
+   "best_id": 481
   },
   {
    "studio": "Yumeta Company",
@@ -1771,7 +1827,8 @@
     0.43,
     1.07
    ],
-   "best": "The Ossan Newbie Adventurer, Trained to Death by the Most Powerful Party, Became Invincible"
+   "best": "The Ossan Newbie Adventurer, Trained to Death by the Most Powerful Party, Became Invincible",
+   "best_id": 54913
   },
   {
    "studio": "Group TAC",
@@ -1782,7 +1839,8 @@
     0.44,
     1.01
    ],
-   "best": "Baki the Grappler"
+   "best": "Baki the Grappler",
+   "best_id": 287
   },
   {
    "studio": "Toei Animation",
@@ -1793,7 +1851,8 @@
     0.52,
     0.8
    ],
-   "best": "Dragon Ball Super"
+   "best": "Dragon Ball Super",
+   "best_id": 30694
   },
   {
    "studio": "Zexcs",
@@ -1804,7 +1863,8 @@
     0.43,
     0.85
    ],
-   "best": "Say \"I Love You.\""
+   "best": "Say \"I Love You.\"",
+   "best_id": 14289
   },
   {
    "studio": "OLM",
@@ -1815,7 +1875,8 @@
     0.47,
     0.75
    ],
-   "best": "Komi Can't Communicate"
+   "best": "Komi Can't Communicate",
+   "best_id": 48926
   },
   {
    "studio": "Studio Comet",
@@ -1826,7 +1887,8 @@
     0.39,
     0.79
    ],
-   "best": "School Rumble"
+   "best": "School Rumble",
+   "best_id": 24
   },
   {
    "studio": "Nippon Animation",
@@ -1837,7 +1899,8 @@
     0.36,
     0.83
    ],
-   "best": "The Wallflower"
+   "best": "The Wallflower",
+   "best_id": 1562
   },
   {
    "studio": "Tatsunoko Production",
@@ -1848,7 +1911,8 @@
     0.39,
     0.77
    ],
-   "best": "Psycho-Pass 2"
+   "best": "Psycho-Pass 2",
+   "best_id": 23281
   }
  ],
  "prediction": {

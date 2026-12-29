@@ -2,7 +2,7 @@
 
 How well can the popularity of a TV anime be predicted before it airs, and what matters most?
 
-**Read it as a page:** https://harrychenn.github.io/Animation-Prediction/. Pick a show to see what the model expected and why, compare all of them, or make up your own.
+**Read it as a page:** [English](https://harrychenn.github.io/Animation-Prediction/?lang=en), [中文](https://harrychenn.github.io/Animation-Prediction/?lang=zh) or [日本語](https://harrychenn.github.io/Animation-Prediction/?lang=ja). Pick a show to see what the model expected and why, compare all of them, or make up your own.
 
 ## Findings
 
@@ -29,9 +29,10 @@ These are associations, not causes. The page lists the limits.
 
 | Path | What it is |
 |---|---|
-| `docs/` | The page, served by GitHub Pages: `index.html`, its data `data.js`, and `logos/` |
+| `docs/` | The page, served by GitHub Pages: `index.html`, its words in three languages `text.js`, its data `data.js` and `names.js`, and `logos/` |
 | `analysis/anime.py` | Loading, sample rules, track records, features |
 | `analysis/models.py` | Effects, studio effects, forecast |
+| `analysis/titles.py` | Japanese and Chinese titles |
 | `analysis/run.py` | Computes every result and writes the page's data |
 | `analysis/test_analysis.py` | Tests, including that no forecast uses later shows |
 | `results/results.json` | The numbers |
@@ -41,23 +42,25 @@ These are associations, not causes. The page lists the limits.
 
 ```sh
 pip install -r analysis/requirements.txt
-mkdir -p data/2026 data/kaggle
+mkdir -p data/2026 data/kaggle data/bangumi
 K=https://www.kaggle.com/api/v1/datasets/download
 curl -L -o data/2026.zip $K/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026
 unzip data/2026.zip anime_info.csv staff.csv characters.csv -d data/2026
 curl -L -o data/mal.zip $K/marlesson/myanimelist-dataset-animes-profiles-reviews
 unzip data/mal.zip animes.csv -d data/kaggle
+curl -L -o data/bangumi/data.json https://unpkg.com/bangumi-data@0.3/dist/data.json
 
-python analysis/run.py data/2026 data/kaggle/animes.csv
+python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json
 python -m pytest analysis
 ```
 
-`run.py` updates the charts and tables in the page. The sentences around them are written by hand, so check them if the data changes.
+`run.py` updates the charts and tables in the page. The sentences around them are written by hand, in English in `docs/index.html` and in Chinese and Japanese in `docs/text.js`, so check them if the data changes.
 
 ## Data and licences
 
 - [Comprehensive MyAnimeList Dataset 2026](https://www.kaggle.com/datasets/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026) by nafiulislam490, June 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The figures derived from it in `results/results.json` and `docs/data.js` carry the same licence.
 - [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020, for the earlier member counts.
-- Studio logos: see [`docs/logos/SOURCES.md`](docs/logos/SOURCES.md).
+- [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`).
+- Studio logos: Wikimedia Commons, where they are marked as public domain. [`docs/logos/sources.csv`](docs/logos/sources.csv) lists each one. The page loads a logo from `docs/logos/` if there is a file named after the studio, otherwise from Wikimedia Commons, and shows the studio's name if neither works. Logos remain trademarks of the studios and only identify them here.
 
 The data files are not included here.
