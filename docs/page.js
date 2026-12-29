@@ -55,28 +55,29 @@ const flat=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·・:：!！?？~�
 let ALL=T,ALSO=[],OUT=[],SAME=new Map(),index=[],hits=[],asked=false;
 const NTH='一二三四五六七八九',fold=s=>[...s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase()].map(c=>c==='×'?'x':c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-96):SAME.get(c)||c).join('').replace(/[\s\p{P}\p{S}]/gu,'').replace(/第(.)[季期]/g,(m,c)=>`第${NTH.indexOf(c)+1||c}季`);
 const short=s=>/^[\x20-\x7f’]+$/.test(s)?s.split(/[\s:;.\-]+/).map(w=>w[0]||'').join('').toLowerCase():'';
-const entry=names=>names.filter(Boolean).map(s=>[fold(s),s,short(s),/[a-z]/i.test(s)?' '+s.split(/[\s:;.,/\-]+/).map(fold).join(' '):'']).filter(e=>e[0]);
-const learn=()=>{index=ALL.map((t,i)=>entry([t[0],t[1],...N.titles[i],...(ALSO[i]||'').split('|')]))};learn();
+const entry=(names,also='')=>{const [own_='',series='']=also.split('||');return [...[...names,...own_.split('|')].map(s=>[s,3]),...series.split('|').map(s=>[s,2])].filter(e=>e[0]).map(([s,most])=>[fold(s),s,short(s),/[a-z]/i.test(s)?' '+s.split(/[\s:;.,/\-]+/).map(fold).join(' '):'',most]).filter(e=>e[0])};
+const learn=()=>{index=ALL.map((t,i)=>entry([t[0],t[1],...N.titles[i]],ALSO[i]))};learn();
 const CJK=/[^\x00-\u024f]/,pieces=s=>{const k=CJK.test(s)?2:3,o=new Set();for(let i=0;i+k<=s.length;i++)o.add(s.slice(i,i+k));return o};
-/* 3 the very name, 2 a part of it, and the name closest to what was typed; a few letters have to begin a word */
-const exact=(names,q,typed='')=>{let best=[0],close=0;for(const [s,w,a,words] of names){const v=s===q||a.length>2&&a===q?3:(q.length<5&&!CJK.test(q)&&words?words.includes(' '+q)||s.startsWith(q):s.includes(q))?2:0,c=(typed&&w.toLowerCase().includes(typed)?1e3:0)-s.length;if(v&&(v>best[0]||v===best[0]&&c>close)){best=[v,w];close=c}}return best};
+/* 3 the very name, 2 a part of it or the name of its series, and the name closest to what was typed; a few letters have to begin a word */
+const exact=(names,q,typed='')=>{let best=[0],close=0;for(const [s,w,a,words,most] of names){const v=s===q||a.length>2&&a===q?most:(q.length<5&&!CJK.test(q)&&words?words.includes(' '+q)||s.startsWith(q):s.includes(q))?2:0,c=(typed&&w.toLowerCase().includes(typed)?1e3:0)-s.length;if(v&&(v>best[0]||v===best[0]&&c>close)){best=[v,w];close=c}}return best};
 /* a differently worded name: the share of pieces in common */
 const alike=(names,q,p,typed)=>{let best=[0];for(const [s,w] of names){if(CJK.test(s)!==CJK.test(q))continue;const r=pieces(s);let k=0;for(const c of p)if(r.has(c))k++;const v=k<2?0:k/p.size*.6+2*k/(p.size+r.size)*.4+[...typed].filter(c=>w.includes(c)).length/1e4;if(v>best[0])best=[v,w]}return best};
 /* a short form made of characters of the name, in order: two from its start, more from anywhere if close together */
 const brevity=(names,q)=>{let best=[0];for(const [s,w] of names){if(!CJK.test(s))continue;for(let a=s.indexOf(q[0]);a>=0;a=q.length>2?s.indexOf(q[0],a+1):-1){if(a&&q.length<3)break;let i=0,e=a;for(;e<s.length&&i<q.length;e++)if(s[e]===q[i])i++;if(i<q.length)break;const v=q.length<3?1:q.length/(e-a);if(v>best[0])best=[v,w]}}return best};
 function find(text){const q=fold(text),typed=text.trim().toLowerCase();if(!q)return null;const lone=q.length<2&&!CJK.test(q);
-  const run=(f,min=0)=>index.map((names,i)=>[...f(names),ALL[i]]).filter(h=>h[0]>min);
-  let near=false,found=run(e=>exact(e,q,typed),lone?2:0);if(lone&&!found.length)return null;
-  if(!found.length&&q.length>1){near=true;const p=pieces(q);if(p.size>1)found=run(e=>alike(e,q,p,typed),.5);if(!found.length&&CJK.test(q)&&q.length<6)found=run(e=>brevity(e,q),.3)}
-  found.sort((a,b)=>b[0]-a[0]||b[2][6]-a[2][6]);
-  const other=OUT.map(o=>[...exact(o.names,q),o]).filter(o=>o[0]>(lone||found.length>3&&!near?2:0)).sort((a,b)=>b[0]-a[0]),same=other[0]?.[0]===3&&found[0]?.[0]!==3,out=other.slice(0,same||found.length&&!near?1:3).map(o=>o[2]);
-  if(near&&same)found=[];
-  return {q,near,same,found:found.slice(0,near?4:8),out}}
-function look(){const r=find($('q').value);hits=r?r.found.map(h=>h[2]):[];
-  const out=r?r.out.map(o=>`<li class="say"><b>${esc(own([o[1],o[2]],o[0]))}</b> ${X.out[o[3]]}</li>`).join(''):'',seen=t=>fold(title(t));
-  $('hits').innerHTML=!r?'':(r.same?out:'')+(r.near&&hits.length?`<li class="say">${X.near}</li>`:'')+r.found.map(([v,w,t],i)=>`<li><button type="button" data-h="${i}">${cover(coverOf(t),'')}<span>${esc(X.sub(title(t),t[2]))}${seen(t).includes(fold(w))||seen(t).includes(r.q)?'':`<small>${esc(w)}</small>`}</span></button></li>`).join('')+(r.same?'':out)||`<li class="say">${asked&&ALL===T?X.wait:X.none}</li>`}
+  const run=(f,min)=>index.map((names,i)=>[...f(names),ALL[i]]).filter(h=>h[0]>min).sort((a,b)=>b[0]-a[0]||b[2][6]-a[2][6]);
+  const found=run(e=>exact(e,q,typed),lone?2:0),other=OUT.map(o=>[...exact(o.names,q),o]).filter(o=>o[0]>(lone||found.length>3?2:0)).sort((a,b)=>b[0]-a[0]||b[2][5]-a[2][5]);
+  const first=other[0]?.[0]===3&&!(found[0]?.[0]===3&&found[0][2][6]>other[0][2][5]);
+  /* little by that name: the nearest others too, and short forms if all of it is little known */
+  let near=[];if(!lone&&!first&&found.length<3&&!found.some(h=>h[0]===3)){const p=pieces(q);if(p.size>1)near=run(e=>alike(e,q,p,typed),.5);if(!near.length&&CJK.test(q)&&q.length>1&&q.length<6&&!found.some(h=>h[2][6]>1e5))near=run(e=>brevity(e,q),.3);near=near.filter(h=>!found.some(f=>f[2]===h[2])).slice(0,4)}
+  if(lone&&!found.length&&!other.length)return null;
+  return {q,first,near,found:found.slice(0,8),out:other.slice(0,first||found.length||near.length?1:3).map(o=>o[2])}}
+function look(){const r=find($('q').value);hits=r?[...r.found,...r.near].map(h=>h[2]):[];if(!r){$('hits').innerHTML='';return}
+  const seen=t=>fold(title(t)),out=r.out.map(o=>`<li class="say"><b>${esc(own([o[1],o[2]],o[0]))}</b> ${X.out[o[3]]}</li>`).join('');
+  const row=([v,w,t],i)=>`<li><button type="button" data-h="${i}">${cover(coverOf(t),'')}<span>${esc(X.sub(title(t),t[2]))}${seen(t).includes(fold(w))||seen(t).includes(r.q)?'':`<small>${esc(w)}</small>`}</span></button></li>`;
+  $('hits').innerHTML=(r.first?out:'')+r.found.map(row).join('')+(r.near.length?`<li class="say">${X.near}</li>`+r.near.map((h,i)=>row(h,i+r.found.length)).join(''):'')+(r.first?'':out)||`<li class="say">${asked&&ALL===T?X.wait:X.none}</li>`}
 function more(){if(asked)return;asked=true;const e=document.createElement('script');e.src='search.js';
-  e.onload=()=>{const M=window.MORE;const to=[...M.same[1]];[...M.same[0]].forEach((c,i)=>SAME.set(c,to[i]));ALSO=M.also;M.titles.forEach(t=>at.set(t,at.size));N.titles.push(...M.names);N.covers.push(...M.covers);ALL=[...T,...M.titles];OUT=M.out;for(const o of OUT)o.names=entry([o[0],o[1],o[2],...o[4].split('|')]);learn();if($('q').value)look()};
+  e.onload=()=>{const M=window.MORE;const to=[...M.same[1]];[...M.same[0]].forEach((c,i)=>SAME.set(c,to[i]));ALSO=M.also;M.titles.forEach(t=>at.set(t,at.size));N.titles.push(...M.names);N.covers.push(...M.covers);ALL=[...T,...M.titles];OUT=M.out;for(const o of OUT)o.names=entry(o.slice(0,3),o[4]);learn();if($('q').value)look()};
   e.onerror=()=>{e.remove();asked=false};document.head.append(e)}
 $('q').onfocus=more;$('q').oninput=()=>{more();look()};
 const choose=i=>{if(!hits[i])return;show(hits[i]);$('q').value='';$('hits').innerHTML='';hits=[]};

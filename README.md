@@ -41,6 +41,7 @@ These are associations, not causes. The page lists the limits.
 | `analysis/models.py` | Effects, studio effects, forecast |
 | `analysis/stories.py` | Studios over time, sequels, scores, other factors |
 | `analysis/titles.py` | Japanese and Chinese titles, every further name for the search, addresses of the cover images |
+| `analysis/wikidata.py` | Fetches further names of anime for the search |
 | `analysis/fonts.py` | Cuts the title font down to the characters the page uses |
 | `analysis/run.py` | Computes every result and writes the page's data |
 | `analysis/test_analysis.py` | Tests, including that no forecast uses later shows |
@@ -51,7 +52,7 @@ These are associations, not causes. The page lists the limits.
 
 ```sh
 pip install -r analysis/requirements.txt
-mkdir -p data/2026 data/kaggle data/bangumi
+mkdir -p data/2026 data/kaggle data/bangumi data/wikidata
 K=https://www.kaggle.com/api/v1/datasets/download
 curl -L -o data/2026.zip $K/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026
 unzip data/2026.zip anime_info.csv staff.csv characters.csv -d data/2026
@@ -59,7 +60,8 @@ curl -L -o data/mal.zip $K/marlesson/myanimelist-dataset-animes-profiles-reviews
 unzip data/mal.zip animes.csv -d data/kaggle
 curl -L -o data/bangumi/data.json https://unpkg.com/bangumi-data@0.3/dist/data.json
 
-python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json
+python analysis/wikidata.py data/wikidata
+python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json data/wikidata
 python -m pytest analysis
 ```
 
@@ -69,7 +71,8 @@ python -m pytest analysis
 
 - [Comprehensive MyAnimeList Dataset 2026](https://www.kaggle.com/datasets/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026) by nafiulislam490, June 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The figures derived from it in `results/results.json`, `docs/data.js`, `docs/shows.js` and `docs/search.js` carry the same licence.
 - [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020, for the earlier member counts.
-- [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`, `docs/shows.js`, `docs/search.js`). Which traditional and Japanese characters match which simplified ones comes from [OpenCC](https://github.com/BYVoid/OpenCC), Apache License 2.0.
+- [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`, `docs/shows.js`, `docs/search.js`).
+- [Wikidata](https://www.wikidata.org/), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), for further names and short forms in the search (`docs/search.js`). Which traditional and Japanese characters match which simplified ones comes from [OpenCC](https://github.com/BYVoid/OpenCC), Apache License 2.0.
 - Cover images: the page shows small covers to identify the shows. They load from MyAnimeList in the visitor's browser and are not stored here; only the end of each address is, in `docs/names.js`, `docs/shows.js` and `docs/search.js`. They belong to their rights holders. Shows tagged ecchi or rated R+ or higher get a tile with the title instead, and so does any cover that does not load.
 - Title font: MaokenZhuyuanTi (猫啃珠圆体) by the LongZhuTi team, after RocknRoll by Fontworks, [SIL Open Font License 1.1](docs/fonts/OFL.txt). `docs/fonts/` holds only the characters the page uses.
 - Studio logos: Wikimedia Commons, where they are marked as public domain. [`docs/logos/sources.csv`](docs/logos/sources.csv) lists each one. The page loads a logo from `docs/logos/` if there is a file named after the studio, otherwise from Wikimedia Commons, and shows the studio's name if neither works. Logos remain trademarks of the studios and only identify them here.

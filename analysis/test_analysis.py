@@ -9,7 +9,7 @@ from anime import franchise, minutes, sequels, source, track_record
 from models import effects, forecast, rolling, rolling_parts
 from run import rows, why_not
 from stories import experience, house, leaders, moving_average, season_pairs, trend, workload
-from titles import covers, other_names, pick, same_characters
+from titles import covers, other_names, pick, regional, same_characters
 
 
 def test_minutes():
@@ -100,12 +100,17 @@ def test_other_names_leave_out_what_the_page_has(tmp_path):
                   "title_synonyms": ["Kimiuso|YOUR LIE!"]}).to_csv(info, index=False)
     items.write_text(json.dumps({"items": [{"title": "四月", "sites": [{"site": "mal", "id": "7"}], "titleTranslate": {
         "zh-Hans": ["四月谎言", "四月的谎"], "zh-Hant": ["四月謊言"]}}]}), encoding="utf8")
+    pd.DataFrame({"mal": ["7", "7", "7", "8"], "name": ["四月的謊", "Lie, season 1", "四谎 (動畫)", "Kimiuso"],
+                  "lang": "zh"}).to_csv(tmp_path / "own.csv", index=False)
+    pd.DataFrame({"mal": ["7", "7", "8"], "name": ["四謊", "四月系列", "noitaminA"],
+                  "lang": "zh"}).to_csv(tmp_path / "series.csv", index=False)
     shows = pd.DataFrame({"mal_id": [7, 8], "known": [["Your Lie", "四月", "四月谎言"], ["Another"]]})
-    assert other_names(shows, info, items) == ["Shigatsu|Kimiuso|四月的谎|四月謊言", ""]
+    # Names that differ only in regional characters count as one; those of the series come last.
+    assert other_names(shows, info, items, tmp_path, regional()) == ["Shigatsu|Kimiuso|四月的谎|Lie|四谎||四月系列", "Kimiuso"]
 
 
 def test_characters_of_other_regions_match():
-    form = dict(zip(*same_characters("谎转姐樱")))
+    form = dict(zip(*same_characters("谎转姐樱", regional())))
     assert [form[c] for c in "謊轉転姊櫻桜"] == list("谎转转姐樱樱")
     assert "謎" not in form
 

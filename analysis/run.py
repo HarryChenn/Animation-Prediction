@@ -1,6 +1,6 @@
 """Rebuild results/results.json and the data behind the page, docs/data.js, docs/names.js, docs/shows.js and docs/search.js.
 
-python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json
+python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json data/wikidata
 """
 import csv
 import json
@@ -14,7 +14,7 @@ import pandas as pd
 from anime import LAST_YEAR, features, load, sample, simple, track_record
 from models import effects, forecast, quality, r_squared, rolling, rolling_parts, studio_effects
 from stories import examples, leaders, other_factors, score_forecast, sequels, studio_history, workload
-from titles import covers, native_titles, other_names, same_characters
+from titles import covers, native_titles, other_names, regional, same_characters
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
@@ -210,12 +210,14 @@ def why_not(s):
     return "kids" if s["kids"] else "short" if s["minutes"] < 15 else "unknown"
 
 
-def search(df, d, current, info_csv, bangumi_json, min_members=100_000):
+def search(df, d, current, info_csv, bangumi_json, wikidata, min_series=10_000, min_others=100_000):
     """What the search needs beyond data.js and names.js: the shows up to 2019, every further name of all shows,
     and the well-known anime that are not in the study, with the reason."""
+    form = regional()
     level = d.groupby("year")["log_members"].mean()
     new, old = d[d["year"] > 2019], d[d["year"] <= 2019]
-    out = df[~df["mal_id"].isin(d["mal_id"]) & df["members"].ge(min_members) & df["year"].notna()
+    out = df[~df["mal_id"].isin(d["mal_id"]) & df["year"].notna()
+             & df["members"].ge(df["type"].map({"TV": min_series}).fillna(min_others))
              & df["type"].isin(["TV", "Movie", "ONA", "OVA", "Special", "TV Special"])
              & ~df["content_rating"].fillna("").str.startswith("Rx")].sort_values("members", ascending=False)
 
@@ -223,18 +225,15 @@ def search(df, d, current, info_csv, bangumi_json, min_members=100_000):
         shown = pd.DataFrame({"mal_id": rows_["mal_id"], "shown": rows_.apply(name, axis=1)})
         pairs = native_titles(shown, info_csv, bangumi_json)
         shown["known"] = [[s, *p] for s, p in zip(shown["shown"], pairs)]
-        return pairs, other_names(shown, info_csv, bangumi_json), shown["shown"]
+        return pairs, other_names(shown, info_csv, bangumi_json, wikidata, form), shown["shown"]
 
+    names_new, also_new, _ = named(new)
     names_old, also_old, _ = named(old)
     names_out, also_out, shown_out = named(out)
     data = {"titles": rows(old, rolling_parts(old, {k: b.loc[old.index] for k, b in current.items()}), level),
-            "names": names_old, "covers": covers(old), "also": [*named(new)[1], *also_old],
-            "out": [[t, *p, why_not(s), a] for (_, s), t, p, a in zip(out.iterrows(), shown_out, names_out, also_out)]}
-    return data | {"same": same_characters(json.dumps([data, names_of(new, info_csv, bangumi_json)], ensure_ascii=False))}
-
-
-def names_of(d, info_csv, bangumi_json):
-    return native_titles(pd.DataFrame({"mal_id": d["mal_id"], "shown": d.apply(name, axis=1)}), info_csv, bangumi_json)
+            "names": names_old, "covers": covers(old), "also": [*also_new, *also_old],
+            "out": [[t, *p, why_not(s), a, int(s["members"])] for (_, s), t, p, a in zip(out.iterrows(), shown_out, names_out, also_out)]}
+    return data | {"same": same_characters(json.dumps([data, names_new], ensure_ascii=False), form)}
 
 
 def script(path, variable, value):
@@ -243,7 +242,7 @@ def script(path, variable, value):
     print("wrote", path)
 
 
-def main(folder, early_csv, bangumi_json):
+def main(folder, early_csv, bangumi_json, wikidata):
     folder = Path(folder)
     df = load(folder / "anime_info.csv", folder / "staff.csv", folder / "characters.csv", early_csv)
     d, steps = sample(df)
@@ -282,7 +281,7 @@ def main(folder, early_csv, bangumi_json):
     listed = [h["studio"] for h in result["history"]]
     script(SITE_SHOWS, "SHOWS", shows(d, listed, folder / "anime_info.csv", bangumi_json))
     script(SITE_NAMES, "NAMES", names(d, result, folder / "anime_info.csv", bangumi_json))
-    script(SITE_SEARCH, "MORE", search(df, d, current, folder / "anime_info.csv", bangumi_json))
+    script(SITE_SEARCH, "MORE", search(df, d, current, folder / "anime_info.csv", bangumi_json, wikidata))
 
 
 if __name__ == "__main__":
