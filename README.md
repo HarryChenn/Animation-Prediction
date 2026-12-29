@@ -2,7 +2,7 @@
 
 How well can the popularity of a TV anime be predicted before it airs, what matters most, which studios rise or fade, and what makes a sequel better or worse?
 
-**Read it as a page:** [English](https://harrychenn.github.io/Animation-Prediction/?lang=en), [中文](https://harrychenn.github.io/Animation-Prediction/?lang=zh) or [日本語](https://harrychenn.github.io/Animation-Prediction/?lang=ja). The front page leads to six topics: predictions, hits, studios, good or bad, make your own, and the method.
+**Read it as a page:** [English](https://harrychenn.github.io/Animation-Prediction/?lang=en), [中文](https://harrychenn.github.io/Animation-Prediction/?lang=zh) or [日本語](https://harrychenn.github.io/Animation-Prediction/?lang=ja). The front page shows six topics, each with example shows and links to its parts: predictions, hits, studios, good or bad, make your own, and the method.
 
 ## Findings
 
@@ -39,7 +39,7 @@ These are associations, not causes. The page lists the limits.
 | `analysis/anime.py` | Loading, sample rules, track records, features |
 | `analysis/models.py` | Effects, studio effects, forecast |
 | `analysis/stories.py` | Studios over time, sequels, scores, other factors |
-| `analysis/titles.py` | Japanese and Chinese titles |
+| `analysis/titles.py` | Japanese and Chinese titles, addresses of the cover images |
 | `analysis/run.py` | Computes every result and writes the page's data |
 | `analysis/test_analysis.py` | Tests, including that no forecast uses later shows |
 | `results/results.json` | The numbers |
@@ -68,6 +68,7 @@ python -m pytest analysis
 - [Comprehensive MyAnimeList Dataset 2026](https://www.kaggle.com/datasets/nafiulislam490/comprehensive-myanimelist-mal-dataset-2026) by nafiulislam490, June 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The figures derived from it in `results/results.json`, `docs/data.js` and `docs/shows.js` carry the same licence.
 - [MyAnimeList dataset](https://www.kaggle.com/datasets/marlesson/myanimelist-dataset-animes-profiles-reviews) by Marlesson Santana, January 2020, for the earlier member counts.
 - [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`, `docs/shows.js`).
+- Cover images: the page shows small covers to identify the shows. They load from MyAnimeList in the visitor's browser and are not stored here; only the end of each address is, in `docs/names.js` and `docs/shows.js`. They belong to their rights holders. Shows tagged ecchi or rated R+ or higher get a tile with the title instead, and so does any cover that does not load.
 - Studio logos: Wikimedia Commons, where they are marked as public domain. [`docs/logos/sources.csv`](docs/logos/sources.csv) lists each one. The page loads a logo from `docs/logos/` if there is a file named after the studio, otherwise from Wikimedia Commons, and shows the studio's name if neither works. Logos remain trademarks of the studios and only identify them here.
 
 The data files are not included here.

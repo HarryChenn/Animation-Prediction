@@ -1,4 +1,4 @@
-"""Japanese and Chinese titles for the page."""
+"""Japanese and Chinese titles, and cover images, for the page."""
 import json
 import re
 import unicodedata
@@ -6,6 +6,8 @@ from difflib import SequenceMatcher
 
 import pandas as pd
 
+# A cover's address on MyAnimeList; the page only keeps the part that differs.
+COVER = r"^https://cdn\.myanimelist\.net/images/anime/(\d+/\d+)\.jpg$"
 # Well-known titles missing from bangumi-data.
 CHINESE = {48583: "进击的巨人 最终季 Part 2", 37521: "冰海战记"}
 
@@ -44,3 +46,10 @@ def native_titles(shows, info_csv, bangumi_json):
     with open(bangumi_json, encoding="utf8") as f:
         items = by_id(json.load(f)["items"])
     return [pick(m, t, japanese.get(m), items.get(str(m), [])) for m, t in zip(shows["mal_id"], shows["shown"])]
+
+
+def covers(d):
+    """The cover of each show, or "" where there is none or the show is tagged for nudity."""
+    found = d["image_url"].str.extract(COVER)[0].fillna("")
+    bare = d["content_rating"].fillna("").str.startswith(("R+", "Rx")) | d["genres"].map(lambda g: "Ecchi" in g)
+    return found.where(~bare, "").tolist()

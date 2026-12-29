@@ -13,8 +13,8 @@ import pandas as pd
 
 from anime import LAST_YEAR, features, load, sample, simple, track_record
 from models import effects, forecast, quality, r_squared, rolling, studio_effects
-from stories import leaders, other_factors, score_forecast, sequels, studio_history, workload
-from titles import native_titles
+from stories import examples, leaders, other_factors, score_forecast, sequels, studio_history, workload
+from titles import covers, native_titles
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
@@ -22,6 +22,8 @@ SITE_DATA = ROOT / "docs" / "data.js"
 SITE_NAMES = ROOT / "docs" / "names.js"
 SITE_SHOWS = ROOT / "docs" / "shows.js"
 LOGOS = ROOT / "docs" / "logos"
+# Shows pictured on the front page, by MyAnimeList id.
+FRONT = {"hits": [1535, 11757, 1575], "studios": [38000, 38691, 270], "quality": [30276, 34134, 52807]}
 PERIODS = [(2000, 2009), (2010, 2019), (2020, 2025)]
 
 
@@ -149,16 +151,30 @@ def logos(studios):
 
 
 def names(d, result, info_csv, bangumi_json):
-    """[Japanese, Chinese] titles of the shows in the forecast and of each studio's best show, in page order."""
+    """[Japanese, Chinese] titles of the shows in the forecast and of each studio's best show, in page order,
+    their covers, and the shows that stand for a finding: [title, Japanese, Chinese, cover, year, score]."""
     new = d[d["year"] > 2019]
     new = pd.DataFrame({"mal_id": new["mal_id"], "shown": new.apply(name, axis=1)})
     assert new["shown"].tolist() == [t[0] for t in result["prediction"]["titles"]]
     best = pd.DataFrame([{"mal_id": s["best_id"], "shown": s["best"]} for s in result["studios"]])
-    return {"titles": native_titles(new, info_csv, bangumi_json), "studios": native_titles(best, info_csv, bangumi_json)}
+    cover = dict(zip(d["mal_id"], covers(d)))
+    by_id = d.set_index("mal_id")
+
+    def picture(ids):
+        if isinstance(ids, dict):
+            return {k: picture(v) for k, v in ids.items()}
+        if isinstance(ids, list):
+            return [picture(i) for i in ids]
+        row = by_id.loc[ids]
+        native = native_titles(pd.DataFrame({"mal_id": [ids], "shown": [name(row)]}), info_csv, bangumi_json)[0]
+        return [name(row), *native, cover[ids], int(row["year"]), r(row["score"])]
+    return {"titles": native_titles(new, info_csv, bangumi_json), "studios": native_titles(best, info_csv, bangumi_json),
+            "covers": [cover[i] for i in new["mal_id"]], "best": [cover[i] for i in best["mal_id"]],
+            "examples": picture(FRONT | result["examples"])}
 
 
 def shows(d, studios, info_csv, bangumi_json):
-    """Every show of the studios on the page: title, year, members, audience and score, studios, other titles.
+    """Every show of the studios on the page: title, year, members, audience and score, studios, other titles, cover.
 
     Audience is in log10 x 100 and score in points x 100, both against the average show of the same year.
     """
@@ -168,9 +184,9 @@ def shows(d, studios, info_csv, bangumi_json):
     d = d[d["at"].map(bool)]
     other = native_titles(d, info_csv, bangumi_json)
     return [[t, int(y), int(m), int(round(100 * a)), None if np.isnan(r_) else int(round(100 * r_)), at,
-             *["" if n == t else n for n in pair]]
-            for t, y, m, a, r_, at, pair in
-            zip(d["shown"], d["year"], d["members"], d["reach"], d["rating"], d["at"], other)]
+             *["" if n == t else n for n in pair], c]
+            for t, y, m, a, r_, at, pair, c in
+            zip(d["shown"], d["year"], d["members"], d["reach"], d["rating"], d["at"], other, covers(d))]
 
 
 def script(path, variable, value):
@@ -207,6 +223,7 @@ def main(folder, early_csv, bangumi_json):
         "leaders": leaders(d),
         "score": score_forecast(d, early_scores),
         "sequels": sequels(d),
+        "examples": examples(d, {"original": d["source"] == "Original"} | dict(blocks["source"].items())),
         "beliefs": other_factors(d, blocks) | {"twice the workload": workload(d)},
     }
     OUT.parent.mkdir(exist_ok=True)

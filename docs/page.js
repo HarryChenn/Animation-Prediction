@@ -3,8 +3,9 @@
 const D=window.DATA,P=D.prediction,E=D.estimator,T=P.titles,N=window.NAMES,TEXT=window.TEXT,LOGO=D.logos,H=D.history,$=i=>document.getElementById(i),L=Math.log10;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),n=v=>Math.round(v).toLocaleString('en-US'),x=v=>v>=9.95?v.toFixed(0):v.toFixed(1),times=v=>v<.095?'<0.1×':x(v)+'×',signed=(v,d=1)=>Math.abs(v)<.5/10**d?'0':(v<0?'−':'+')+Math.abs(v).toFixed(d),cap=s=>s[0].toUpperCase()+s.slice(1);
 
-/* The page is one file; each topic is a view, chosen by the part of the address after #. */
-const VIEWS=['home','predict','hits','studios','quality','make','method'],OLD={all:'predict',clues:'hits',source:'hits',genre:'hits',studio:'studios',liked:'quality',try:'make',how:'method'};
+/* The page is one file; each topic is a view, chosen by the part of the address after #. A topic's parts can be opened directly. */
+const VIEWS=['home','predict','hits','studios','quality','make','method'],INSIDE={predict:['look','chart','accuracy'],hits:['clues','source','genre'],studios:['follow','rise','top5','beat'],quality:['foresee','liked','sequels','blame']};
+const WHERE={all:['predict','chart'],studio:['studios','beat'],try:['make'],how:['method']};for(const v in INSIDE)for(const i of INSIDE[v])WHERE[i]=[v,i];
 let view='home';
 
 /* language: X holds the words in use */
@@ -20,6 +21,10 @@ const brief=t=>title(t).replace(/:.*| Season 2$| 第二季$| 最终季$| The Fin
 /* logos: a studio whose image does not load is shown by name */
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('.logo img'))return;delete LOGO[i.dataset.s];const p=i.parentNode;p.classList.add('txt');p.textContent=stu(i.dataset.s)},true);
 const logo=s=>`<span class="logo">${LOGO[s]?`<img src="${LOGO[s]}" alt="${esc(stu(s))}" data-s="${esc(s)}">`:esc(stu(s))}</span>`;
+/* covers come from MyAnimeList; under each lies the title, which shows if the image does not */
+document.addEventListener('error',e=>{if(e.target.matches?.('.cv img'))e.target.remove()},true);
+const cover=(path,words,c='')=>`<span class="cv ${c}"><b>${esc(words)}</b>${path?`<img src="https://cdn.myanimelist.net/images/anime/${path}.jpg" alt="" loading="lazy" decoding="async">`:''}</span>`;
+const EX=N.examples,said=e=>own([e[1],e[2]],e[0]),coverOf=t=>N.covers[at.get(t)];
 const pm=(v,m)=>`<span class="pm"><i style="--l:${v<0?50-Math.min(1,-v/m)*50:50}%;--w:${Math.min(1,Math.abs(v)/m)*50}%;--c:var(--${v<0?'hot':'blue'})"></i></span>`;
 
 const tip=$('tip'),hide=()=>tip.style.opacity=0;
@@ -36,17 +41,17 @@ const PICKS=["Frieren: Beyond Journey's End",'Attack on Titan: Final Season','Ju
 let now=PICKS[0];
 const verdict=(p,a)=>{const q=a/p;return q>=1.25?X.above(x(q)):q<=.8?X.below(x(1/q)):X.right};
 function show(t){now=t;const m=Math.max(t[5],t[6]),l={genre:X.genre,source:X.from(t[3]),studio:X.studio(stu(t[4])),franchise:X.franchise,people:X.people},v=t.slice(7),base=t[5]/10**(v.reduce((a,b)=>a+b,0)/100);
-  $('out').innerHTML=`<div class="who"><div><h2>${esc(title(t))}</h2><p>${esc(X.sub(second(t),t[2]))}</p></div>${logo(t[4])}</div>
+  $('out').innerHTML=`<div class="who">${cover(coverOf(t),brief(t))}<div><h2>${esc(title(t))}</h2><p>${esc(X.sub(second(t),t[2]))}</p></div>${logo(t[4])}</div>
   <div class="duel">${[[X.expected,t[5],'blue'],[X.actual,t[6],'hot']].map(([w,q,c])=>`<div><span>${w}</span><span class="bar"><i style="--w:${q/m*72}%;--c:var(--${c})"></i><b>${X.short(q)}</b></span></div>`).join('')}</div>
   <p id="verdict">${verdict(t[5],t[6])}</p>
   <div class="why"><div><span>${X.average(t[2])}</span><span></span><b>${X.short(base)}</b></div>${P.parts.map((q,i)=>`<div><span>${esc(l[q])}</span>${pm(v[i],50)}<b>${(10**(v[i]/100)).toFixed(1)}×</b></div>`).join('')}</div>`;
-  $('picks').innerHTML=PICKS.map((q,i)=>`<button class="pill" type="button" data-p="${i}" aria-pressed="${q===t}">${esc(brief(q))}</button>`).join('');drawCloud()}
+  $('picks').innerHTML=PICKS.map((q,i)=>`<button type="button" data-p="${i}" aria-pressed="${q===t}" aria-label="${esc(title(q))}">${cover(coverOf(q),brief(q))}</button>`).join('');drawCloud()}
 $('picks').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const s=$('picks').scrollLeft;show(PICKS[b.dataset.p]);$('picks').scrollLeft=s}};
 $('any').onclick=()=>{const w=T.filter(t=>t[6]>15e4);show(w[Math.floor(Math.random()*w.length)])};
 /* Search works in all three languages at once. */
 const flat=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·・:：!！?？~～\-]/g,''),index=T.map((t,i)=>flat([t[0],t[1],...N.titles[i]].join('|')));
 let hits=[];
-$('q').oninput=()=>{const q=flat($('q').value),few=q.length<(/[^\x00-\x7f]/.test(q)?1:2);hits=few?[]:T.filter((t,i)=>index[i].includes(q)).sort((a,b)=>b[6]-a[6]).slice(0,6);$('hits').innerHTML=hits.map((t,i)=>`<li><button type="button" data-h="${i}">${esc(X.sub(title(t),t[2]))}</button></li>`).join('')||(few?'':`<li style="padding:10px">${X.none}</li>`)};
+$('q').oninput=()=>{const q=flat($('q').value),few=q.length<(/[^\x00-\x7f]/.test(q)?1:2);hits=few?[]:T.filter((t,i)=>index[i].includes(q)).sort((a,b)=>b[6]-a[6]).slice(0,6);$('hits').innerHTML=hits.map((t,i)=>`<li><button type="button" data-h="${i}">${cover(coverOf(t),'')}<span>${esc(X.sub(title(t),t[2]))}</span></button></li>`).join('')||(few?'':`<li style="padding:10px">${X.none}</li>`)};
 const choose=i=>{if(!hits[i])return;show(hits[i]);$('q').value='';$('hits').innerHTML='';hits=[]};
 $('hits').onclick=e=>{const b=e.target.closest('[data-h]');if(b)choose(b.dataset.h)};
 $('q').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter')choose(0);if(e.key==='Escape')$('hits').innerHTML=''};
@@ -73,16 +78,18 @@ const dots=fs=>fs.map(f=>{const [m,a,b]=f.ratio;return `<div data-t="${esc(X.ran
 const by=(a,b)=>b.ratio[0]-a.ratio[0],G=D.factors.rows.filter(f=>f.kind==='genre').sort(by),ST=D.studios;
 const MIX=[[s=>s.original,'light-dark(#b9d6ee,#2f4a78)','light-dark(#13253c,#edf2fb)'],[s=>s['from shounen manga']+s['from seinen manga']+s['from shoujo or josei manga']+s['from 4-koma manga'],'var(--blue)','light-dark(#fff,#0c1428)'],[s=>s['from light novel'],'var(--hot)','light-dark(#fff,#0c1428)'],[s=>s['from web manga'],'light-dark(#123f73,#9cc6f2)','light-dark(#fff,#0c1428)']];
 MIX.push([s=>100-MIX.slice(0,4).reduce((a,q)=>a+q[0](s),0),'light-dark(#e3e8ee,#26314f)','light-dark(#13253c,#edf2fb)']);
-const tile=s=>`<div data-t="${esc(X.range(stu(s.studio),...s.ratio,s.titles))}">${logo(s.studio)}<b>${s.ratio[0].toFixed(1)}×</b><span>${LOGO[s.studio]?`<span class="nm">${esc(stu(s.studio))}</span>`:''}${esc(own(N.studios[ST.indexOf(s)],s.best).replace(/: (Kimetsu|Brotherhood|Lelouch).*| FULLMETAL ALCHEMIST$|（.*）$/,''))}</span></div>`;
+const tile=s=>{const i=ST.indexOf(s),best=own(N.studios[i],s.best).replace(/: (Kimetsu|Brotherhood|Lelouch).*| FULLMETAL ALCHEMIST$|（.*）$/,'');return `<div data-t="${esc(X.range(stu(s.studio),...s.ratio,s.titles))}">${logo(s.studio)}<div>${cover(N.best[i],best)}<p><b>${s.ratio[0].toFixed(1)}×</b>${LOGO[s.studio]?`<span class="nm">${esc(stu(s.studio))}</span>`:''}<span>${esc(best)}</span></p></div></div>`};
+const card=(e,top,below)=>`<figure>${cover(e[3],said(e))}<figcaption>${top?`<b>${top}</b>`:''}${below||''}</figcaption></figure>`;
 function sections(){
   $('alone').innerHTML=[[X.all,P.all.r2,1],...Object.entries(P.alone).map(([q,v])=>[X.clue[q],v.r2]).sort((a,b)=>b[1]-a[1])].map(([t,v,h])=>`<div class="row"><span>${h?`<b>${t}</b>`:t}</span><span class="bar"><i style="--w:${v/.55*100}%;--c:var(--${h?'hot':'blue'})"></i><b>${Math.round(v*100)}%</b></span></div>`).join('');
   $('skey').innerHTML=MIX.map((q,i)=>`<span><i style="--c:${q[1]}"></i>${X.mix[i]}</span>`).join('');
   $('mix').innerHTML='<div class="stack">'+D.change.map(c=>`<b>${c.period}</b><div class="st">${MIX.map((q,i)=>{const v=q[0](c.share);return `<i style="--w:${v}%;--c:${q[1]};--t:${q[2]}" data-t="${X.share(X.mix[i],Math.round(v),n(c.titles))}">${v>=8?Math.round(v)+'%':''}</i>`}).join('')}</div>`).join('')+'</div>';
+  $('srcEx').innerHTML=[X.original,...D.factors.rows.filter(f=>f.kind==='source'&&f.factor!=='from other').sort(by).map(f=>f.factor)].map((k,i)=>card(EX.source[i?k:'original'],i?name(k):k,esc(said(EX.source[i?k:'original'])))).join('');
   $('src').innerHTML=dots(D.factors.rows.filter(f=>f.kind==='source'&&f.factor!=='from other').sort(by));
   $('gup').innerHTML=dots(G.filter(f=>f.ratio[1]>1).slice(0,9));$('gdown').innerHTML=dots(G.filter(f=>f.ratio[2]<1).reverse().slice(0,9));
   $('wall').innerHTML=ST.filter(s=>s.ratio[1]>1).slice(0,12).map(tile).join('');$('low').innerHTML=ST.filter(s=>s.ratio[2]<1).reverse().map(tile).join('');
   $('tab').innerHTML=`<thead><tr>${X.table.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>`+ST.map(s=>`<tr><td>${esc(stu(s.studio))}<td>${s.titles}<td>${s.ratio[0].toFixed(2)}×<td>${s.ratio[1].toFixed(2)}–${s.ratio[2].toFixed(2)}</tr>`).join('');
-  $('lk').innerHTML=`<div class="h"><span></span><span>${X.score}</span><span>${X.audience}</span></div>`+['Gag Humor','Iyashikei','sequel','Adult Cast','Drama','Detective','Martial Arts','Harem','Horror','Ecchi'].map(q=>F[q]).sort((a,b)=>b.score[0]-a.score[0]).map(f=>{const v=f.score[0],w=Math.abs(v)/.95*50,sure=f.ratio[1]>1||f.ratio[2]<1,sign=v>0?'+':'−';return `<div data-t="${esc(X.liked(name(f.factor),sign+Math.abs(v),...f.ratio))}"><span>${esc(name(f.factor))}</span><span class="pm"><i style="--l:${v<0?50-w:50}%;--w:${w}%;--c:var(--${v<0?'hot':'blue'})"></i><s style="${v<0?`right:${50+w}%`:`left:${50+w}%`}">${sign}${Math.abs(v).toFixed(1)}</s></span><span><b${sure?'':' class="un"'}>${f.ratio[0].toFixed(1)}×</b></span></div>`}).join('');
+  $('lk').innerHTML=`<div class="h"><span></span><span>${X.score}</span><span>${X.audience}</span></div>`+['Gag Humor','Iyashikei','sequel','Adult Cast','Drama','Detective','Martial Arts','Harem','Horror','Ecchi'].map(q=>F[q]).sort((a,b)=>b.score[0]-a.score[0]).map(f=>{const v=f.score[0],w=Math.abs(v)/1.15*50,sure=f.ratio[1]>1||f.ratio[2]<1,sign=v>0?'+':'−';return `<div data-t="${esc(X.liked(name(f.factor),sign+Math.abs(v),...f.ratio))}"><span>${esc(name(f.factor))}</span><span class="pm"><i style="--l:${v<0?50-w:50}%;--w:${w}%;--c:var(--${v<0?'hot':'blue'})"></i><s style="${v<0?`right:${50+w}%`:`left:${50+w}%`}">${sign}${Math.abs(v).toFixed(1)}</s></span><span><b${sure?'':' class="un"'}>${f.ratio[0].toFixed(1)}×</b></span></div>`}).join('');
   quality();leaders();rises();$('steps').innerHTML=[D.sample.anime,...D.sample.steps.map(s=>s.left)].map((v,i)=>`<div class="row"><span>${X.steps[i]}</span><span class="bar"><i style="--w:${v/D.sample.anime*82}%;--c:var(--blue)"></i><b>${n(v)}</b></span></div>`).join('')}
 
 /* good or bad */
@@ -90,6 +97,8 @@ const row=(t,v,m,l,c='blue')=>`<div class="row"><span>${t}</span><span class="ba
 function quality(){const Q=D.sequels,S=D.score,B=D.beliefs;
   $('k2').innerHTML=[['blue',X.audience],['hot',X.mScore]].map(([c,t])=>`<span><i style="--c:var(--${c})"></i>${t}</span>`).join('');
   $('both').innerHTML=[[X.all,P.all.r2,S.r2],...Object.keys(S.alone).sort((a,b)=>P.alone[b].r2-P.alone[a].r2).map(q=>[X.clue[q],P.alone[q].r2,S.alone[q]])].map(([t,a,b])=>`<div><span>${t}</span><div>${[[a,'blue'],[b,'hot']].map(([v,c])=>`<span class="bar"><i style="--w:${v/.55*100}%;--c:var(--${c})"></i><b>${Math.round(v*100)}%</b></span>`).join('')}</div></div>`).join('');
+  for(const k of ['seen_not_liked','liked_not_seen'])$(k).innerHTML=EX[k].map(e=>card(e,e[5].toFixed(1),esc(said(e)))).join('');
+  for(const k of ['crash','recover'])$(k).innerHTML=EX[k].map(([a,b])=>`<figure>${cover(a[3],said(a),'old')}${cover(b[3],said(b))}<figcaption><b>${a[5].toFixed(1)} → ${b[5].toFixed(1)}</b>${esc(said(b))}</figcaption></figure>`).join('');
   $('keep').innerHTML=row(X.nth(1),100,100,'100%','soft')+Q.season.map(s=>row(X.nth(s.season),s.of_first,100,s.of_first+'%')).join('');
   $('wait').innerHTML=Q.wait.map((w,i)=>row(X.waits[i],w.kept,100,`${w.kept}% <small>${X.points(signed(w.score))}</small>`)).join('');
   const line=(k,f)=>{const [r,a,b]=f.ratio,[s,c,d]=f.score;return `<div data-t="${esc(X.belief(X.beliefs[k],x(r),a,b,signed(s),signed(c),signed(d)))}"><span>${X.beliefs[k]}</span>${pm(L(r)*100,25)}<b${a>1||b<1?'':' class="un"'}>${r.toFixed(1)}×</b>${pm(s,.5)}<b${c>0||d<0?'':' class="un"'}>${signed(s)}</b></div>`};
@@ -122,26 +131,30 @@ function drawStudios(){const s=$('exp'),w=s.clientWidth,h=s.clientHeight;if(!w||
   for(const c of ['blue','hot']){let k=0;const used=[];for(const p of spots.filter(p=>p.c===c).sort((a,b)=>a.y-b.y)){if(k>=(small?2:4))break;const f=flat(p.q[0]).slice(0,7);if(used.includes(f)||wide(label(p.q))>(small?170:250))continue;if(put(p)){k++;used.push(f)}}}
   s.innerHTML=o+text.join('')}
 const about=st=>{const h=BY.get(st),v=years(h).map(([y,q])=>[y,10**q]),s=Object.entries(h.score),top=v.reduce((a,b)=>b[1]>a[1]?b:a),i=H.indexOf(h),best=SHOWS.filter(q=>q[5].includes(i)).sort((a,b)=>b[3]-a[3])[0];
-  if(mode==='score'&&!s.length)return X.few(esc(stu(st)));
-  return mode==='audience'?X.path(esc(stu(st)),h.titles,times(v[0][1]),v[0][0],times(v[v.length-1][1]),v[v.length-1][0],times(top[1]),top[0],esc(label(best)),times(10**(best[3]/100))):X.pathS(esc(stu(st)),h.titles,signed(s[0][1]),s[0][0],signed(s[s.length-1][1]),s[s.length-1][0])};
+  if(mode==='score'&&!s.length)return X.few();
+  return mode==='audience'?X.path(h.titles,times(v[0][1]),v[0][0],times(v[v.length-1][1]),v[v.length-1][0],times(top[1]),top[0],esc(label(best)),times(10**(best[3]/100))):X.pathS(h.titles,signed(s[0][1]),s[0][0],signed(s[s.length-1][1]),s[s.length-1][0])};
+const strip=st=>{const i=H.indexOf(BY.get(st)),used=[];return SHOWS.map((q,k)=>[q,k]).filter(([q])=>q[5].includes(i)).sort((a,b)=>b[0][3]-a[0][3]).filter(([q])=>{const f=flat(q[0]).slice(0,7);return !used.includes(f)&&used.push(f)}).slice(0,B?6:10).sort((a,b)=>a[0][1]-b[0][1]).map(([q,k])=>`<button type="button" data-k="${k}">${cover(q[8],label(q))}<b>${times(10**(q[3]/100))}</b> <small>${q[1]}</small><span>${esc(label(q))}</span></button>`).join('')};
 function studios(){const list=H.map(h=>h.studio).sort((a,b)=>stu(a).localeCompare(stu(b),CODE[lang])),opt=on=>list.map(s=>`<option value="${esc(s)}"${s===on?' selected':''}>${esc(stu(s))}</option>`).join('');
   $('sA').innerHTML=opt(A);$('sB').innerHTML=`<option value="">${X.nobody}</option>`+opt(B);
   $('pairs').innerHTML=PAIRS.map((p,i)=>`<button class="pill" type="button" data-p="${i}" aria-pressed="${p[0]===A&&p[1]===B}">${esc(p[1]?X.and(stu(p[0]),stu(p[1])):stu(p[0]))}</button>`).join('');
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
   $('expP').innerHTML=mode==='audience'?X.expP:X.expS;
   if(!SHOWS)return load();
-  const i=PAIRS.findIndex(p=>p[0]===A&&p[1]===B);$('tale').innerHTML=(i<0?'':`<p>${X.tales[i]}</p>`)+`<div>${[A,B].filter(Boolean).map(s=>`<p class="note">${about(s)}</p>`).join('')}</div>`;drawStudios()}
+  const i=PAIRS.findIndex(p=>p[0]===A&&p[1]===B);$('tale').innerHTML=i<0?'':`<p>${X.tales[i]}</p>`;
+  $('best').className=B?'pairs2':'';$('best').innerHTML=[A,B].filter(Boolean).map((s,k)=>`<div><h3 style="--c:var(--${k?'hot':'blue'})">${esc(stu(s))}</h3><p class="note">${about(s)}</p><div class="strip">${strip(s)}</div></div>`).join('');drawStudios()}
 /* The list of all shows is only fetched when someone opens the studios. */
-function load(){if($('shows'))return;const e=document.createElement('script');e.id='shows';e.src='shows.js';e.onload=()=>{SHOWS=window.SHOWS;studios()};e.onerror=()=>{e.remove();$('tale').textContent=X.failed};document.body.append(e)}
+function load(){if($('shows'))return;const e=document.createElement('script');e.id='shows';e.src='shows.js';e.onload=()=>{SHOWS=window.SHOWS;studios();aim?.scrollIntoView({behavior:'instant'})};e.onerror=()=>{e.remove();$('tale').textContent=X.failed};document.body.append(e)}
 const follow=(a,b)=>{A=a;B=b===a?'':b;picked=null;studios()};
 $('sA').onchange=e=>follow(e.target.value,B);$('sB').onchange=e=>follow(A,e.target.value);
 $('pairs').onclick=e=>{const p=PAIRS[e.target.closest('[data-p]')?.dataset.p];if(!p)return;const s=$('pairs').scrollLeft;follow(...p);$('pairs').scrollLeft=s};
 $('seg').onclick=e=>{if(e.target.dataset.m){mode=e.target.dataset.m;studios()}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.minis [data-s],#eras [data-s]');if(b){mode='audience';follow(b.dataset.s,'');$('follow').scrollIntoView()}});
+$('best').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;picked=SHOWS[b.dataset.k];if(mode==='score'&&picked[4]===null)mode='audience';drawStudios();const r=$('exp').getBoundingClientRect();if(r.top<60||r.bottom>innerHeight)$('exp').scrollIntoView({block:'center'})};
 const nearSpot=e=>{const b=$('exp').getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let best=null,d=300;for(const p of spots){const q=(p.x-px)**2+(p.y-py)**2;if(q<d){d=q;best=p}}return best};
 $('exp').onclick=e=>{picked=nearSpot(e)?.q||null;drawStudios()};
 
 /* make your own */
+let mine='';
 const chosen=()=>[...document.querySelectorAll('#fGen :checked')].map(e=>e.value);
 function choices(){const first=!$('fSrc').options.length,src=first?'from light novel':$('fSrc').value,st=first?'MAPPA':$('fSt').value,gs=first?['Fantasy','Isekai','Action']:chosen(),opt=(v,t,on)=>`<option value="${esc(v)}"${on?' selected':''}>${esc(t)}</option>`;
   $('fSrc').innerHTML=opt('',X.original,!src)+E.sources.map(s=>opt(s,name(s),s===src)).join('');
@@ -150,34 +163,39 @@ function choices(){const first=!$('fSrc').options.length,src=first?'from light n
 function make(){const c=E.coef,V=E.average,src=$('fSrc').value,gs=chosen();
   const part=[(src?c[src]:0)-V.source,c['studio record']*(E.studios[$('fSt').value]||0)-V.studio,gs.reduce((s,g)=>s+c[g],0),c.sequel*$('fSeq').checked-V.sequel];
   const reach=E.level+part.reduce((a,b)=>a+b,0),rd=v=>{const p=10**Math.max(0,Math.floor(L(v))-1);return X.round(Math.round(v/p)*p)},v=10**reach,[a,b]=P.simple_miss_p10_p90.map(m=>10**(reach+m)),pc=E.last_year_members.filter(m=>m<v).length;
-  $('est').textContent=rd(v);$('pMix').innerHTML=`<b>${rd(v)}</b>`+[src?name(src):X.original,$('fSt').value?stu($('fSt').value):X.unknown,...gs.slice(0,1).map(name)].map(t=>`<span>${esc(t)}</span>`).join('');$('estT').textContent=X.guess(Math.min(99,Math.max(1,pc-1)),rd(a),rd(b));
+  $('est').textContent=rd(v);mine=`<b>${rd(v)}</b>`+[src?name(src):X.original,$('fSt').value?stu($('fSt').value):X.unknown,...gs.slice(0,1).map(name)].map(t=>`<span>${esc(t)}</span>`).join('');$('estT').textContent=X.guess(Math.min(99,Math.max(1,pc-1)),rd(a),rd(b));
   const sl=L(300),sh=L(8e6),to=v=>Math.max(0,Math.min(100,(L(v)-sl)/(sh-sl)*100));
   $('scale').innerHTML=`<i style="left:0;right:0;background:var(--track)"></i><i style="left:${to(a)}%;width:${to(b)-to(a)}%;background:var(--blue);opacity:.35"></i><i style="left:calc(${to(v)}% - 9px);width:18px;background:var(--blue)"></i>`+[1e3,1e4,1e5,1e6].map(m=>`<span style="left:${to(m)}%">${X.short(m)}</span>`).join('');
   $('parts').innerHTML=part.map((m,i)=>`<div><span>${X.parts[i]}</span>${pm(m*100,50)}<b>${(10**m).toFixed(1)}×</b></div>`).join('')}
 document.querySelector('.try').addEventListener('change',make);
 
-/* front page: a small picture for each topic */
-function doors(){const mini=(t,v,m,l,c='blue')=>`<div><span>${t}</span><span class="bar"><i style="--w:${v/m*70}%;--c:var(--${c})"></i><b>${l}</b></span></div>`;
-  $('pBars').innerHTML=[['from shounen manga'],['from light novel'],[X.original,1]].map(([k,v])=>{const r=v||F[k].ratio[0];return mini(v?k:name(k),r,3.2,r.toFixed(1)+'×',v?'soft':'blue')}).join('');
-  $('pScore').innerHTML=[0,2,4].map(i=>mini(X.waits[i],D.sequels.wait[i].kept,64,D.sequels.wait[i].kept+'%')).join('');
-  let s=$('pDots'),w=s.clientWidth,h=s.clientHeight;if(!w)return;
-  const X1=v=>(L(Math.max(v,4e3))-3.6)/2.85*w,Y1=v=>h-(L(Math.max(v,3e3))-3.45)/3.1*h;
-  s.innerHTML=`<g fill="var(--blue)" fill-opacity=".4">${T.filter((t,i)=>i%3===0).map(t=>`<circle cx="${X1(t[5]).toFixed(1)}" cy="${Y1(t[6]).toFixed(1)}" r="3"/>`).join('')}</g><path d="M${X1(4e3)} ${Y1(4e3)}L${X1(2.8e6)} ${Y1(2.8e6)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
-  s=$('pLines');w=s.clientWidth;h=s.clientHeight;const r=w<420?72:96,X2=y=>4+(y-2000)/25*(w-r-4),Y2=q=>h-6-(Math.max(-.5,Math.min(1.2,q))+.5)/1.7*(h-14);
-  s.innerHTML=`<path d="M0 ${Y2(0)}H${w-r}" stroke="var(--soft)" opacity=".5"/>`+[['Gonzo','hot'],['ufotable','blue']].map(([n_,c])=>{const v=years(BY.get(n_)),e=v[v.length-1];return `<path d="${path(v,X2,Y2)}" fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text class="in" x="${X2(e[0])+12}" y="${Y2(e[1])+5}">${esc(stu(n_))}</text>`}).join('')}
+/* front page: a picture for each topic, its name, its question, and what is inside */
+const links=v=>(INSIDE[v]||[]).map((i,k)=>`<a href="#${i}">${X.inside[v][k]}</a>`).join('');
+function doors(){const fig=(c_,top,below)=>`<figure>${c_}<figcaption><span>${top}</span><b>${below}</b></figcaption></figure>`;
+  const seen=['Jujutsu Kaisen','Attack on Titan: Final Season','My Hero Academia Season 5'].map(n_=>T.find(t=>t[0]===n_)),ends=['ufotable','TMS Entertainment','Gonzo'].map(s=>[s,edge(BY.get(s))]);
+  const pics={predict:seen.map(t=>fig(cover(coverOf(t),brief(t)),X.guessed(t[6]/t[5]),x(t[6]/t[5])+'×')),
+    hits:[['from shounen manga'],['from light novel'],[X.original,1]].map(([k,v],i)=>fig(cover(EX.hits[i][3],said(EX.hits[i])),v?k:name(k),(v||F[k].ratio[0]).toFixed(1)+'×')),
+    studios:ends.map(([s,[a,b]],i)=>fig(cover(EX.studios[i][3],said(EX.studios[i])),esc(stu(s)),`${x(a)}→${x(b)}×`)),
+    quality:EX.quality.map((e,i)=>fig(cover(e[3],said(e)),X.nth(i+1),e[5].toFixed(1)))};
+  $('doors').innerHTML=Object.keys(pics).map(v=>`<article class="k-${v}"><div class="pic">${pics[v].join('')}<p>${X.pics[v]}</p></div><div class="txt"><h3><a href="#${v}">${X['n'+cap(v)]}</a></h3><p>${X['t'+cap(v)]}</p><div class="in">${links(v)}</div></div></article>`).join('')
+   +`<article class="k-make small"><div class="pic mix">${cover('','?','blank')}<div>${mine}</div></div><div class="txt"><h3><a href="#make">${X.nMake}</a></h3><p>${X.lMake}</p></div></article>`
+   +`<article class="k-method small"><div class="txt"><h3><a href="#method">${X.nMethod}</a></h3><p>${X.lMethod}</p></div></article>`}
 
 /* views */
-function go(first){const id=location.hash.slice(1),to=VIEWS.includes(id)?id:OLD[id]||'home';if(!first&&to===view&&id)return scrollTo(0,0);view=to;
-  document.body.className=view==='home'?'home':'sub';
-  for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!==view;
-  const host=$(view==='predict'?'hostPredict':'hostHome');if($('show').parentNode!==host)host.append($('show'));
-  for(const a of document.querySelectorAll('nav a')){const on=a.hash==='#'+view;if(on){a.setAttribute('aria-current','page');const n_=a.parentNode;n_.scrollLeft=a.offsetLeft-n_.offsetLeft-(n_.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')}
-  hide();heading();if(view==='studios')studios();if(view==='home')doors();
-  if(!first||id)scrollTo({top:0,behavior:'instant'})}
+let aim=null;for(const k of ['wheel','touchmove','keydown','pointerdown'])addEventListener(k,()=>aim=null,{passive:true});
+function go(first){const id=location.hash.slice(1),[to,part]=WHERE[id]||[VIEWS.includes(id)?id:'home'],moved=first||to!==view;view=to;
+  if(moved){document.body.className=view==='home'?'home':'sub k-'+view;
+    for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!==view;
+    const host=$(view==='predict'?'look':'hostHome');if($('show').parentNode!==host)host.append($('show'));
+    for(const a of document.querySelectorAll('nav a')){const on=a.hash==='#'+view;if(on){a.setAttribute('aria-current','page');const n_=a.parentNode;n_.scrollLeft=a.offsetLeft-n_.offsetLeft-(n_.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')}
+    hide();heading();if(view==='studios')studios();if(view==='home')doors()}
+  const behavior=moved?'instant':'smooth';aim=part?$(part):null;
+  if(aim)aim.scrollIntoView({behavior});else if(!first||id)scrollTo({top:0,behavior})}
 const cap2=v=>'t'+cap(v);
 function heading(){document.title=view==='home'?X.title:`${X[cap2(view)]} · ${X.title}`;
-  const i=VIEWS.indexOf(view),to=VIEWS[i+1];$('nextHost').hidden=view==='home';
-  $('nextHost').innerHTML=view==='home'?'':`<a class="next" href="#${to||'home'}"><span><small>${to?X.next:X.done}</small>${X[to?cap2(to):'doorsH']}</span><span aria-hidden="true">→</span></a>`}
+  $('toc').innerHTML=links(view);$('toc').hidden=!INSIDE[view];const host=document.querySelector(`.lead[data-v=${view}]`);if(host)host.append($('toc'));
+  const i=VIEWS.indexOf(view),to=VIEWS[i+1];$('nextHost').firstElementChild.hidden=view==='home';
+  $('nextHost').firstElementChild.innerHTML=`<a class="next k-${to||'home'}" href="#${to||'home'}"><span><small>${to?X.next:X.done}</small>${X[to?cap2(to):'doorsH']}</span><span aria-hidden="true">→</span></a>`}
 /* The back button may also change ?lang=, and then there is no hashchange. */
 addEventListener('popstate',()=>{if(/[?&]lang=/.test(location.search))keep();go()});addEventListener('hashchange',()=>go());
 $('up').onclick=()=>{scrollTo({top:0});document.querySelector('.brand').focus({preventScroll:true})};
@@ -194,7 +212,7 @@ const keep=()=>{try{const u=new URL(location);u.searchParams.set('lang',lang);hi
 $('lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;speak(l);try{localStorage.setItem('lang',l)}catch{}keep()};
 speak(lang);go(true);document.documentElement.classList.remove('wait');
 
-const size=new ResizeObserver(()=>{drawCloud();drawStudios();if(view==='home')doors()});for(const i of ['cloud','exp','pLines'])size.observe($(i));
+const size=new ResizeObserver(()=>{drawCloud();drawStudios();});for(const i of ['cloud','exp'])size.observe($(i));
 const point=e=>{const g=e.target.closest?.('[data-t],#cloud,#exp');if(!g)return hide();let t=g.dataset.t;if(g.id==='cloud'){const c=near(e);g.style.cursor=c?'pointer':'';if(!c)return hide();t=X.dot(title(c),c[2],X.short(c[5]),X.short(c[6]))}
   if(g.id==='exp'){const p=nearSpot(e);g.style.cursor=p?'pointer':'';if(!p)return hide();t=X.spot(label(p.q),p.q[1],times(10**(p.q[3]/100)),p.q[4]===null?'':signed(p.q[4]/100),X.short(p.q[2]))}
   tip.textContent=t;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.transform=`translate(${Math.max(8,Math.min(innerWidth-w-8,e.clientX-w/2))}px,${e.clientY-h-16<4?e.clientY+20:e.clientY-h-16}px)`};

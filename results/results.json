@@ -22245,6 +22245,71 @@
    }
   }
  },
+ "examples": {
+  "source": {
+   "original": 1575,
+   "from shounen manga": 16498,
+   "from seinen manga": 22319,
+   "from shoujo or josei manga": 7054,
+   "from web manga": 30276,
+   "from 4-koma manga": 5680,
+   "from light novel": 11757,
+   "from novel": 11111,
+   "from visual novel": 9253,
+   "from game": 35994,
+   "from other": 33206
+  },
+  "crash": [
+   [
+    37779,
+    39617
+   ],
+   [
+    34134,
+    52807
+   ],
+   [
+    22319,
+    36511
+   ],
+   [
+    35790,
+    40356
+   ]
+  ],
+  "recover": [
+   [
+    6707,
+    22145
+   ],
+   [
+    2167,
+    4181
+   ],
+   [
+    41587,
+    49918
+   ],
+   [
+    21881,
+    36474
+   ]
+  ],
+  "seen_not_liked": [
+   39617,
+   34566,
+   36511,
+   21881,
+   33487
+  ],
+  "liked_not_seen": [
+   46654,
+   61517,
+   55823,
+   61930,
+   7655
+  ]
+ },
  "beliefs": {
   "14 to 26 episodes": {
    "ratio": [

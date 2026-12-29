@@ -5,7 +5,7 @@ import pytest
 from anime import franchise, minutes, sequels, source, track_record
 from models import effects, forecast, rolling
 from stories import experience, house, leaders, moving_average, season_pairs, trend, workload
-from titles import pick
+from titles import covers, pick
 
 
 def test_minutes():
@@ -148,3 +148,11 @@ def test_workload_compares_a_studio_with_itself():
     d = pd.DataFrame({"mal_id": range(9), "year": [2000, 2001, 2001, 2002, 2002, 2002, 2002, 2003, 2004],
                       "studios": [["A"]] * 7 + [["B"]] * 2, "reach": [0.0] * 7 + [1.0] * 2, "score": [6.0] * 7 + [9.0] * 2})
     assert workload(d, min_titles=2)["ratio"][0] == 1
+
+
+def test_covers_leave_out_nudity_and_placeholders():
+    at = "https://cdn.myanimelist.net/images/anime/%s.jpg"
+    d = pd.DataFrame({"image_url": [at % "10/47347", at % "1/2", at % "3/4", "https://cdn.myanimelist.net/img/sp/icon/x.png"],
+                      "content_rating": ["R - 17+ (violence & profanity)", "R+ - Mild Nudity", "PG-13 - Teens 13 or older", None],
+                      "genres": [["Action"], ["Action"], ["Ecchi"], ["Action"]]})
+    assert covers(d) == ["10/47347", "", "", ""]
