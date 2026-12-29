@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animation Prediction</title>
-<meta name="claude:search" content="An interactive study of how well a TV anime's popularity on MyAnimeList can be predicted before it airs. Six topics on one front page, each with example shows and their covers: predictions for 1,077 shows, what makes a hit, how 115 studios rose or faded year by year, what makes sequels and scores better or worse, build your own anime, and the method. Drawn as an anime sky over rooftops, in a different colour for each topic, with a night version. In English, Chinese and Japanese.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<meta name="claude:search" content="An interactive study of how well a TV anime's popularity on MyAnimeList can be predicted before it airs. Six topics on one front page, each with example shows and their covers: predictions for 1,077 shows, what makes a hit, how 115 studios rose or faded year by year, what makes sequels and scores better or worse, build your own anime, and the method. Drawn as an anime sky over rooftops with a cat, rounded lettering and its own icons, in a different colour for each topic, with a night version. In English, Chinese and Japanese.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 37 36'><rect x='-2' y='-2' width='37' height='36' rx='9' fill='%231560b0'/><g fill='%23fff'><rect x='3' y='19' width='7.5' height='10' rx='2'/><rect x='12.5' y='13' width='7.5' height='16' rx='2'/></g><path fill='%23ffd84a' d='M22 27V5a.9.9 0 0 1 1.5-.7L26 6.5h1.5L30 4.3a.9.9 0 0 1 1.5.7v22a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2z'/><circle cx='25' cy='11.5' r='1.2' fill='%231560b0'/><circle cx='28.5' cy='11.5' r='1.2' fill='%231560b0'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script>
 /* The language comes from the link (?lang=zh), then the last choice, then the browser. */
 {const ok=l=>/^(en|zh|ja)/.test(l||'')&&l.slice(0,2);let saved;try{saved=localStorage.getItem('lang')}catch{}
@@ -14,45 +16,48 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-<div class="top"><div class="bar1"><a class="brand" href="#home" data-i="title">Animation Prediction</a>
+<svg id="icons" width="0" height="0" aria-hidden="true"><symbol id="i-predict" viewBox="0 0 24 24"><path d="M12 1.8a8.4 8.4 0 0 0-5.6 14.7h11.2A8.4 8.4 0 0 0 12 1.8z"/><path d="M6.3 18.2h11.4l1.7 3a.7.7 0 0 1-.6 1H5.2a.7.7 0 0 1-.6-1z"/><path fill="var(--ac,currentColor)" d="M12 5.3q.7 4.2 4.8 4.9-4.1.7-4.8 4.9-.7-4.2-4.8-4.9 4.1-.7 4.8-4.9z"/></symbol><symbol id="i-hits" viewBox="0 0 24 24"><path d="M13 1.2c.5 4 6.6 6.4 6.6 13a7.6 7.6 0 0 1-15.2 0c0-3 1.4-5.3 3.2-7 .2 1.9.9 3 2 3.4C9.8 6.4 10.4 3.4 13 1.2z"/><path fill="var(--ac,currentColor)" d="M12.3 11.8c.3 2 3 2.9 3 5.5a3.3 3.3 0 0 1-6.6 0c0-2.3 2.4-3.2 3.6-5.5z"/></symbol><symbol id="i-studios" viewBox="0 0 24 24"><path d="M4 9.5a1.5 1.5 0 0 1 1.5-1.5H9V4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 20 4v17.5h-4.3V18h-2.9v3.5H4z"/><path fill="var(--ac,currentColor)" d="M11.5 5.3h2.3v2.4h-2.3zM15.5 5.3h2.3v2.4h-2.3zM11.5 9.7h2.3v2.4h-2.3zM15.5 9.7h2.3v2.4h-2.3zM11.5 14h2.3v2.4h-2.3zM15.5 14h2.3v2.4h-2.3zM5.9 10.9h2v2.2h-2zM5.9 15h2v2.2h-2z"/></symbol><symbol id="i-quality" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5-5.8-3.2-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z"/><path fill="var(--ac,currentColor)" stroke="var(--ac,currentColor)" stroke-width=".6" stroke-linejoin="round" d="M12 4.9v11.1l-4.3 2.4.9-4.9L5 10.1l4.9-.7z"/></symbol><symbol id="i-make" viewBox="0 0 24 24"><path d="M14.9 5.7a2.5 2.5 0 0 1 3.5 0l.9.9a2.5 2.5 0 0 1 0 3.5L9 20.4l-5.3 1.4a.8.8 0 0 1-1-1L4.2 15.5z"/><path fill="var(--ac,currentColor)" d="M6.3 1.5q.6 3.6 4.1 4.2-3.5.6-4.1 4.2-.6-3.6-4.1-4.2 3.5-.6 4.1-4.2zM19 15.2q.45 2.7 3.1 3.15-2.65.45-3.1 3.15-.45-2.7-3.1-3.15 2.65-.45 3.1-3.15z"/></symbol><symbol id="i-method" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4a1 1 0 0 1 0 2.3h-.8v5l5.7 9.7a2.2 2.2 0 0 1-1.9 3.3H5.3a2.2 2.2 0 0 1-1.9-3.3l5.7-9.7v-5h-.8a1 1 0 0 1 0-2.3z"/><path fill="var(--ac,currentColor)" d="M8.2 14.2q2-1.2 3.9 0t3.9 0l2.7 4.7a.9.9 0 0 1-.8 1.3H6.1a.9.9 0 0 1-.8-1.3z"/></symbol><symbol id="i-source" viewBox="0 0 24 24"><path d="M4.5 4.5A2.5 2.5 0 0 1 7 2h12.5v20H7a2.5 2.5 0 0 1-2.5-2.5z"/><path fill="var(--ac,currentColor)" d="M8.5 5.5h7.5v5H8.5zM7.2 17.7h12.3v1.7H7.2a.85.85 0 0 1 0-1.7z"/></symbol><symbol id="i-genre" viewBox="0 0 24 24"><path d="M2.5 4.5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l8 8a2 2 0 0 1 0 2.8l-7 7a2 2 0 0 1-2.8 0l-8-8a2 2 0 0 1-.6-1.4z"/><circle fill="var(--ac,currentColor)" cx="7.6" cy="7.6" r="2"/></symbol><symbol id="i-franchise" viewBox="0 0 24 24"><path fill="var(--ac,currentColor)" d="M9.5 2H19a2 2 0 0 1 2 2v12a2 2 0 0 1-1.5 1.9V7A3.5 3.5 0 0 0 16 3.5H8.1A2 2 0 0 1 9.5 2z"/><rect x="3" y="5.5" width="14.5" height="16.5" rx="2"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.8"/><path d="M2.8 21.5a9.2 8.3 0 0 1 18.4 0z"/><path fill="var(--ac,currentColor)" d="M12 14.2l.95 2.05 2.25.25-1.7 1.5.5 2.25-2-1.15-2 1.15.5-2.25-1.7-1.5 2.25-.25z"/></symbol><symbol id="i-crowd" viewBox="0 0 24 24"><circle fill="var(--ac,currentColor)" cx="17" cy="8.5" r="3.3"/><path fill="var(--ac,currentColor)" d="M17.3 13.4a5.5 5.5 0 0 1 5.7 5.6v1h-4.7a9.5 9.5 0 0 0-2.8-6.3z"/><circle cx="9" cy="7.5" r="4.3"/><path d="M1 20.5a8 8 0 0 1 16 0z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="var(--ac,currentColor)" stroke="var(--ac,currentColor)" stroke-width="1.6" stroke-linejoin="round" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5-5.8-3.2-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path fill="var(--ac,currentColor)" stroke="var(--ac,currentColor)" stroke-width="1.6" stroke-linejoin="round" d="M3 7l4.7 4L12 4.5 16.3 11 21 7l-1.7 11.5H4.7z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.7 15.7l5 5"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><g fill="var(--ac,currentColor)"><circle cx="8" cy="8" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="8" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/></g></symbol><symbol id="i-go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5.5l6.5 6.5L9 18.5"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 20V5M5.5 11L12 4.5 18.5 11"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 17.5l6-6.5 4 4 7.5-8.5M14.5 6h6.3v6.3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 6.5L9 13l4-4 7.5 8.5M14.5 18h6.3v-6.3"/></symbol><symbol id="i-hold" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3.5 8.5h17M3.5 15.5h17"/></symbol><symbol id="i-mark" viewBox="0 0 33 32"><rect x="1.5" y="19" width="8" height="11.5" rx="2.5"/><rect x="11.5" y="12.5" width="8" height="18" rx="2.5"/><path fill="var(--ac,currentColor)" d="M21.5 28V3.9a.9.9 0 0 1 1.5-.7L25.6 5.5h1.8L30 3.2a.9.9 0 0 1 1.5.7V28a2.5 2.5 0 0 1-2.5 2.5h-5a2.5 2.5 0 0 1-2.5-2.5z"/><g fill="var(--eye,#1560b0)"><circle cx="24.5" cy="10.8" r="1.2"/><circle cx="28.5" cy="10.8" r="1.2"/></g></symbol></svg>
+<div class="top"><div class="bar1"><a class="brand" href="#home"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg><span data-i="title">Animation Prediction</span></a>
   <div id="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="zh" lang="zh-CN">中文</button><button type="button" data-l="ja" lang="ja">日本語</button></div></div>
-  <nav aria-label="Topics"><a href="#predict" data-i="nPredict">Predictions</a><a href="#hits" data-i="nHits">Hits</a><a href="#studios" data-i="nStudios">Studios</a><a href="#quality" data-i="nQuality">Good or bad</a><a href="#make" data-i="nMake">Make your own</a><a href="#method" data-i="nMethod">Method</a></nav></div>
+  <nav aria-label="Topics"><a href="#predict"><svg class="ic" aria-hidden="true"><use href="#i-predict"/></svg><span data-i="nPredict">Predictions</span></a><a href="#hits"><svg class="ic" aria-hidden="true"><use href="#i-hits"/></svg><span data-i="nHits">Hits</span></a><a href="#studios"><svg class="ic" aria-hidden="true"><use href="#i-studios"/></svg><span data-i="nStudios">Studios</span></a><a href="#quality"><svg class="ic" aria-hidden="true"><use href="#i-quality"/></svg><span data-i="nQuality">Good or bad</span></a><a href="#make"><svg class="ic" aria-hidden="true"><use href="#i-make"/></svg><span data-i="nMake">Make your own</span></a><a href="#method"><svg class="ic" aria-hidden="true"><use href="#i-method"/></svg><span data-i="nMethod">Method</span></a></nav></div>
 <header>
   <svg id="scene" viewBox="0 0 1600 760" aria-hidden="true">
     <defs><clipPath id="cc"></clipPath></defs>
     <g id="stars" fill="var(--star)"></g>
     <g id="puffs" fill="var(--cl)"></g>
     <g clip-path="url(#cc)" fill="var(--cl2)"><g id="shade"></g></g>
-    <path fill="var(--far)" d="M0 690l60-34 60 34v-24h70l50-40 50 40h90v-40h64v40l66-38 66 38h96v-58h52v58l70-40 70 40h90v-34h80v34l64-36 64 36h100v-52h58v52l70-40 70 40h100v-30l55-30v164H0z"/>
+    <g id="town"><path fill="var(--far)" d="M0 690l60-34 60 34v-24h70l50-40 50 40h90v-40h64v40l66-38 66 38h96v-58h52v58l70-40 70 40h90v-34h80v34l64-36 64 36h100v-52h58v52l70-40 70 40h100v-30l55-30v164H0z"/></g>
     <g id="wires" fill="none" stroke="var(--roof)" stroke-width="3"><path d="M1452 236Q820 520-20 470M1452 262Q820 552-20 508M1500 236q60 60 120 66M1500 262q60 60 120 70"/><path stroke-width="2" d="M1452 330Q820 610-20 560"/></g>
     <g fill="var(--roof)"><path d="M1466 190h20l6 570h-32z"/><path d="M1408 226h136v11h-136zM1408 252h136v11h-136zM1428 322h96v9h-96z"/><rect x="1492" y="284" width="34" height="58" rx="6"/><path d="M1420 214h8v14h-8zM1444 214h8v14h-8zM1500 214h8v14h-8zM1526 214h8v14h-8z"/></g>
+    <g id="poles" fill="none" stroke="var(--roof)" stroke-width="4"><path d="M770 660V520M728 534h84M738 552h64M748 570h44"/><path stroke-width="3" d="M728 525v18M750 525v18M790 525v18M812 525v18"/><path d="M1006 666v-86M976 590h60M984 604h44"/></g>
+    <g id="near">
     <path fill="var(--roof)" d="M-10 706l150-78 170 78h20v-24h150v24l190-94 210 94h30v-40h170v40l150-76 160 76h20v-30h230v100H-10z"/>
     <path fill="none" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round" d="M-10 706l150-78 170 78M480 706l190-94 210 94M1080 706l150-76 160 76"/>
-    <g id="poles" fill="none" stroke="var(--roof)" stroke-width="4"><path d="M770 660V520M728 534h84M738 552h64M748 570h44"/><path stroke-width="3" d="M728 525v18M750 525v18M790 525v18M812 525v18"/><path d="M1006 666v-86M976 590h60M984 604h44"/></g>
     <path fill="var(--roof)" d="M236 670c-6-30 4-46 16-54l-4-22 12 9h14l12-9-3 24c14 10 20 26 18 58q22 2 26-14 3-10 11-5c3 24-20 34-42 31l-54 4z"/>
     <g fill="var(--win)"><path d="M345 694h20v16h-20zM374 694h20v16h-20zM935 684h18v15h-18zM962 684h18v15h-18zM1046 684h18v15h-18zM632 672h22v17h-22zM662 672h22v17h-22zM1215 676h20v16h-20z"/></g>
     <path fill="var(--roof)" d="M0 716h1600v50H0z"/>
+    </g>
   </svg>
 
   <div class="hero" data-v="home">
     <div><h1 data-i="h1">About half of an anime’s popularity can be seen coming</h1>
     <p data-i="lead">We showed a model every TV anime up to January 2020, then asked how big the next 1,077 would be. It only knew what is known before the first episode: genre, source, studio, franchise and staff.</p></div>
     <div id="hostHome"><div class="card" id="show">
-      <div class="find"><input type="search" id="q" placeholder="Find a show" aria-label="Find a show" autocomplete="off"><button class="btn" id="any" type="button" data-i="any">Surprise me</button><ul id="hits"></ul></div>
+      <div class="find"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Find a show" aria-label="Find a show" autocomplete="off"><button class="btn" id="any" type="button"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg><span data-i="any">Surprise me</span></button><ul id="hits"></ul></div>
       <div class="picks" id="picks"></div>
       <div id="out" aria-live="polite"></div>
     </div></div>
   </div>
-  <div class="lead" data-v="predict" hidden><h1 data-i="tPredict">Can a hit be seen coming?</h1><p data-i="lPredict">The model learned from shows up to 2019. Here are its guesses for the 1,077 that followed, next to what happened.</p></div>
-  <div class="lead" data-v="hits" hidden><h1 data-i="tHits">What makes a show popular?</h1><p data-i="lHits">What it is based on matters most. Then come its genres. The studio explains less than fans might think.</p></div>
-  <div class="lead" data-v="studios" hidden><h1 data-i="tStudios">Which studios rise, and which fade?</h1><p data-i="lStudios">The TV anime of 115 studios since 2000, each compared with the average of the same year.</p></div>
-  <div class="lead" data-v="quality" hidden><h1 data-i="tQuality">What makes an anime good, or worse?</h1><p data-i="lQuality">Big and good are different things. This part looks at scores, at sequels, and at what fans like to blame.</p></div>
-  <div class="lead" data-v="make" hidden><h1 data-i="tMake">Make your own anime</h1><p data-i="lMake">Choose the ingredients and see how many people would list it, had it aired in 2025.</p></div>
-  <div class="lead" data-v="method" hidden><h1 data-i="tMethod">How it works</h1><p data-i="lMethod">Where the numbers come from, how they were tested, and what they cannot say.</p></div>
+  <div class="lead" data-v="predict" hidden><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-predict"/></svg></span><h1 data-i="tPredict">Can a hit be seen coming?</h1><p data-i="lPredict">The model learned from shows up to 2019. Here are its guesses for the 1,077 that followed, next to what happened.</p></div>
+  <div class="lead" data-v="hits" hidden><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-hits"/></svg></span><h1 data-i="tHits">What makes a show popular?</h1><p data-i="lHits">What it is based on matters most. Then come its genres. The studio explains less than fans might think.</p></div>
+  <div class="lead" data-v="studios" hidden><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-studios"/></svg></span><h1 data-i="tStudios">Which studios rise, and which fade?</h1><p data-i="lStudios">The TV anime of 115 studios since 2000, each compared with the average of the same year.</p></div>
+  <div class="lead" data-v="quality" hidden><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-quality"/></svg></span><h1 data-i="tQuality">What makes an anime good, or worse?</h1><p data-i="lQuality">Big and good are different things. This part looks at scores, at sequels, and at what fans like to blame.</p></div>
+  <div class="lead" data-v="make" hidden><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-make"/></svg></span><h1 data-i="tMake">Make your own anime</h1><p data-i="lMake">Choose the ingredients and see how many people would list it, had it aired in 2025.</p></div>
+  <div class="lead" data-v="method" hidden><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-method"/></svg></span><h1 data-i="tMethod">How it works</h1><p data-i="lMethod">Where the numbers come from, how they were tested, and what they cannot say.</p></div>
 </header>
 <main>
 <div class="view" data-v="home">
-<section class="band">
+<section class="band" id="topics">
   <h2 data-i="doorsH">Six topics, one page each</h2>
   <p data-i="doorsP">Open a topic, or go straight to one of its parts.</p>
   <div class="doors" id="doors"></div>
@@ -113,9 +118,9 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
 <section class="band" id="rise">
   <h2 data-i="riseH">Eleven studios fade, five climb, four hold the top</h2>
   <p data-i="riseP">The first and last five-year average of each. Tap one to see its shows.</p>
-  <h3 style="margin-top:30px" data-i="riseUp">Climbing</h3><div class="minis" id="mUp"></div>
-  <h3 style="margin-top:34px" data-i="riseTop">Holding the top</h3><div class="minis" id="mTop"></div>
-  <h3 style="margin-top:34px" data-i="riseDown">Fading</h3><div class="minis" id="mDown"></div>
+  <h3 class="over s-up"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span data-i="riseUp">Climbing</span></h3><div class="minis" id="mUp"></div>
+  <h3 class="over s-hold"><svg class="ic" aria-hidden="true"><use href="#i-hold"/></svg><span data-i="riseTop">Holding the top</span></h3><div class="minis" id="mTop"></div>
+  <h3 class="over s-down"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span data-i="riseDown">Fading</span></h3><div class="minis" id="mDown"></div>
   <p class="note" data-i="riseN">Climbing and fading mean a change larger than chance would explain. 64 studios with 15 shows or more were tested, so about three may be here by luck. Holding the top means no clear change and at least twice the average audience today.</p>
 </section>
 <section class="band" id="top5">
@@ -127,7 +132,7 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
   <h2 data-i="stH">Some studios beat what their projects suggest</h2>
   <p data-i="stP">A studio that gets popular manga has it easy. These reach more people than the genre, source and year of their shows would lead you to expect, all years taken together. Kyoto Animation leads with almost four times. Under each is its most listed show.</p>
   <div class="wall" id="wall"></div>
-  <h3 data-i="low" style="margin-top:44px">Below expectation</h3>
+  <h3 data-i="low" class="over">Below expectation</h3>
   <p data-i="lowP" style="margin-top:0">OLM, Toei Animation and Nippon Animation also make long-running family series, so a low value may say more about who uses MyAnimeList than about the studio.</p>
   <div class="wall low" id="low"></div>
 </section>
@@ -144,8 +149,8 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
   <h2 data-i="likH">Popular is not the same as liked</h2>
   <p data-i="likP">Only 72 of the 200 most listed shows are also among the 200 best rated. Harem, ecchi and horror score about 0.3 points lower without a clear loss of audience. Later seasons do the reverse: fewer viewers, better scores, probably because the fans are the ones who stay.</p>
   <div class="lk" id="lk" style="margin-top:28px"></div>
-  <div class="split"><div><h3 data-i="likA">Among the 200 most listed, but low scores</h3><div class="strip" id="seen_not_liked"></div></div>
-  <div><h3 data-i="likB">Among the 200 best scores, but few viewers</h3><div class="strip" id="liked_not_seen"></div></div></div>
+  <div class="split"><div><h3 class="s-up"><svg class="ic" aria-hidden="true"><use href="#i-crowd"/></svg><span data-i="likA">Among the 200 most listed, but low scores</span></h3><div class="strip" id="seen_not_liked"></div></div>
+  <div><h3 class="s-up"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span data-i="likB">Among the 200 best scores, but few viewers</span></h3><div class="strip" id="liked_not_seen"></div></div></div>
   <p data-i="likN" class="note">Pale audience figures are not clearly different from 1.</p>
 </section>
 <section class="band" id="sequels">
@@ -154,8 +159,8 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
   <p data-i="seqP1">After that the losses shrink. A third season keeps two thirds of the second’s audience, and so does a fourth of the third’s.</p></div>
   <div><h3 data-i="seqB">The longer the wait, the more is lost</h3><div class="rows" id="wait"></div>
   <p data-i="seqP2">A sequel within a year keeps 59% of the season before and scores 0.2 points higher. After more than five years it keeps 36% and scores 0.2 lower.</p></div></div>
-  <h3 class="over" data-i="seqC">Some sequels crash</h3><div class="strip duos" id="crash"></div>
-  <h3 data-i="seqD">Others win people back</h3><div class="strip duos" id="recover"></div>
+  <h3 class="over s-down"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span data-i="seqC">Some sequels crash</span></h3><div class="strip duos" id="crash"></div>
+  <h3 class="over s-up"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span data-i="seqD">Others win people back</span></h3><div class="strip duos" id="recover"></div>
   <p class="note" data-i="seqN">542 seasons whose predecessor had at least 20,000 members, matched by title. Each part of a split season counts as a season.</p>
 </section>
 <section class="band" id="blame">
@@ -185,7 +190,7 @@ const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(naviga
     <p data-i="d1c">The model is told how large the average audience of each year was. It predicts who does well within a year, not how big a year will be.</p></div></details>
   <details><summary data-i="d2">Which anime are included</summary><div>
     <p data-i="d2a">TV series first aired from 2000 to 2025, not for young children, with episodes of 15 minutes or more and a known source, studio and genre: 3,332 of 29,671 anime. Films and streaming-only series are left out, because their audiences are not comparable.</p>
-    <div class="rows" id="steps"></div>
+    <div class="rows steps" id="steps"></div>
     <p data-i="d2b">Unknown details are a sign that hardly anyone looks at a page. Keeping those shows would let the model read popularity from the gaps.</p></div></details>
   <details><summary data-i="d3">How the comparisons were made</summary><div>
     <p data-i="d3a">The source, genre, studio and score sections use one linear regression with all factors together, over all 3,332 shows. A light novel is compared with an original of the same year, same genres and an equally strong studio.</p>
@@ -217,9 +222,17 @@ python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json</
 </section>
 </div>
 </main>
-<div class="band" id="nextHost"><div></div><p class="note" data-i="credit">Cover images are loaded from MyAnimeList and belong to their rights holders. They are shown small, only to identify the shows.</p></div>
+<div id="end"><a class="next" id="next" href="#hits"></a><svg viewBox="0 604 1600 126" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><use href="#town"/><use href="#near"/></svg></div>
+<footer>
+  <div><a class="brand" href="#home"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg><span data-i="title">Animation Prediction</span></a>
+    <p data-i="fAbout">How much of a TV anime’s popularity can be seen before it airs, from the shows of 2000 to 2025.</p></div>
+  <div class="map"><a href="#predict"><svg class="ic" aria-hidden="true"><use href="#i-predict"/></svg><span data-i="nPredict">Predictions</span></a><a href="#hits"><svg class="ic" aria-hidden="true"><use href="#i-hits"/></svg><span data-i="nHits">Hits</span></a><a href="#studios"><svg class="ic" aria-hidden="true"><use href="#i-studios"/></svg><span data-i="nStudios">Studios</span></a><a href="#quality"><svg class="ic" aria-hidden="true"><use href="#i-quality"/></svg><span data-i="nQuality">Good or bad</span></a><a href="#make"><svg class="ic" aria-hidden="true"><use href="#i-make"/></svg><span data-i="nMake">Make your own</span></a><a href="#method"><svg class="ic" aria-hidden="true"><use href="#i-method"/></svg><span data-i="nMethod">Method</span></a></div>
+  <div class="src"><p data-i="fData">Data from MyAnimeList, June 2026. <a href="#method">Sources and licences</a></p>
+    <p data-i="credit">Cover images are loaded from MyAnimeList and belong to their rights holders. They are shown small, only to identify the shows.</p>
+    <p><a href="https://github.com/HarryChenn/Animation-Prediction" data-i="fCode">Code on GitHub</a></p></div>
+</footer>
 <div id="toc"></div>
-<button id="up" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16V3M3 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="up">Back to top</span></button>
+<button id="up" type="button"><svg class="ic" aria-hidden="true"><use href="#i-top"/></svg><span data-i="up">Back to top</span></button>
 <div id="tip" role="status"></div>
 <script src="text.js"></script>
 <script src="data.js"></script>

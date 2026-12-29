@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import fonts
 from anime import franchise, minutes, sequels, source, track_record
 from models import effects, forecast, rolling
 from stories import experience, house, leaders, moving_average, season_pairs, trend, workload
@@ -156,3 +157,10 @@ def test_covers_leave_out_nudity_and_placeholders():
                       "content_rating": ["R - 17+ (violence & profanity)", "R+ - Mild Nudity", "PG-13 - Teens 13 or older", None],
                       "genres": [["Action"], ["Action"], ["Ecchi"], ["Action"]]})
     assert covers(d) == ["10/47347", "", "", ""]
+
+
+def test_title_font_has_every_character():
+    """After a change of words or data, run fonts.py again."""
+    have = fonts.covered((fonts.OUT / "fonts.css").read_text(encoding="utf-8"))
+    for name, codes in fonts.wanted().items():
+        assert not "".join(map(chr, sorted(codes - have))), name
