@@ -1,11 +1,15 @@
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
+import fonts
 from anime import franchise, minutes, sequels, source, track_record
-from models import effects, forecast, rolling
+from models import effects, forecast, rolling, rolling_parts
+from run import rows, why_not
 from stories import experience, house, leaders, moving_average, season_pairs, trend, workload
-from titles import covers, pick
+from titles import covers, other_names, pick, regional, same_characters
 
 
 def test_minutes():
@@ -90,6 +94,43 @@ def test_titles_come_from_the_right_season():
     assert pick(1, "FLCL: Grunge", float("nan"), []) == ("FLCL: Grunge", "FLCL: Grunge")
 
 
+def test_other_names_leave_out_what_the_page_has(tmp_path):
+    info, items = tmp_path / "info.csv", tmp_path / "items.json"
+    pd.DataFrame({"mal_id": [7], "title": ["Shigatsu"], "title_english": ["Your Lie"], "title_japanese": ["四月"],
+                  "title_synonyms": ["Kimiuso|YOUR LIE!"]}).to_csv(info, index=False)
+    items.write_text(json.dumps({"items": [{"title": "四月", "sites": [{"site": "mal", "id": "7"}], "titleTranslate": {
+        "zh-Hans": ["四月谎言", "四月的谎"], "zh-Hant": ["四月謊言"]}}]}), encoding="utf8")
+    pd.DataFrame({"mal": ["7", "7", "7", "8"], "name": ["四月的謊", "Lie, season 1", "四谎 (動畫)", "Kimiuso"],
+                  "lang": "zh"}).to_csv(tmp_path / "own.csv", index=False)
+    pd.DataFrame({"mal": ["7", "7", "8"], "name": ["四謊", "四月系列", "noitaminA"],
+                  "lang": "zh"}).to_csv(tmp_path / "series.csv", index=False)
+    shows = pd.DataFrame({"mal_id": [7, 8], "known": [["Your Lie", "四月", "四月谎言"], ["Another"]]})
+    # Names that differ only in regional characters count as one; those of the series come last.
+    assert other_names(shows, info, items, tmp_path, regional()) == ["Shigatsu|Kimiuso|四月的谎|Lie|四谎||四月系列", "Kimiuso"]
+
+
+def test_characters_of_other_regions_match():
+    form = dict(zip(*same_characters("谎转姐樱", regional())))
+    assert [form[c] for c in "謊轉転姊櫻桜"] == list("谎转转姐樱樱")
+    assert "謎" not in form
+
+
+def test_older_shows_are_guessed_from_earlier_years_only():
+    d = pd.DataFrame({"title": ["A", "B", "C"], "title_english": [None, "Bee", None], "year": [2000, 2001, 2002],
+                      "source": "Original", "studios": [["S"]] * 3, "members": [10, 200, 3000]})
+    parts = pd.DataFrame({"genre": [.5], "studio": [.5]}, index=[2])
+    assert rows(d, parts, {2000: 1, 2001: 2, 2002: 3}) == [
+        ["A", "", 2000, "Original", "S", 10, 10], ["Bee", "B", 2001, "Original", "S", 100, 200],
+        ["C", "", 2002, "Original", "S", 10000, 3000, 50, 50]]
+
+
+def test_reason_a_show_is_left_out():
+    show = {"type": "TV", "year": 2010, "kids": False, "minutes": 24}
+    assert [why_not(show | x) for x in ({"type": "Movie"}, {"type": "ONA"}, {"type": "OVA"}, {"year": 1999},
+                                        {"kids": True}, {"minutes": 12})] == [
+        "film", "web", "extra", "years", "kids", "short"]
+
+
 def test_moving_average_needs_three_shows():
     d = pd.DataFrame({"year": [2000, 2001, 2002, 2010], "reach": [0.0, 1.0, 2.0, 9.0]})
     found = moving_average(d, "reach", 2000, 2010)
@@ -156,3 +197,10 @@ def test_covers_leave_out_nudity_and_placeholders():
                       "content_rating": ["R - 17+ (violence & profanity)", "R+ - Mild Nudity", "PG-13 - Teens 13 or older", None],
                       "genres": [["Action"], ["Action"], ["Ecchi"], ["Action"]]})
     assert covers(d) == ["10/47347", "", "", ""]
+
+
+def test_title_font_has_every_character():
+    """After a change of words or data, run fonts.py again."""
+    have = fonts.covered((fonts.OUT / "fonts.css").read_text(encoding="utf-8"))
+    for name, codes in fonts.wanted().items():
+        assert not "".join(map(chr, sorted(codes - have))), name

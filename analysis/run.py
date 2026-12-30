@@ -1,6 +1,6 @@
-"""Rebuild results/results.json and the data behind the page, docs/data.js, docs/names.js and docs/shows.js.
+"""Rebuild results/results.json and the data behind the page, docs/data.js, docs/names.js, docs/shows.js and docs/search.js.
 
-python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json
+python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json data/wikidata
 """
 import csv
 import json
@@ -12,15 +12,16 @@ import numpy as np
 import pandas as pd
 
 from anime import LAST_YEAR, features, load, sample, simple, track_record
-from models import effects, forecast, quality, r_squared, rolling, studio_effects
+from models import effects, forecast, quality, r_squared, rolling, rolling_parts, studio_effects
 from stories import examples, leaders, other_factors, score_forecast, sequels, studio_history, workload
-from titles import covers, native_titles
+from titles import covers, native_titles, other_names, regional, same_characters
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "results.json"
 SITE_DATA = ROOT / "docs" / "data.js"
 SITE_NAMES = ROOT / "docs" / "names.js"
 SITE_SHOWS = ROOT / "docs" / "shows.js"
+SITE_SEARCH = ROOT / "docs" / "search.js"
 LOGOS = ROOT / "docs" / "logos"
 # Shows pictured on the front page, by MyAnimeList id.
 FRONT = {"hits": [1535, 11757, 1575], "studios": [38000, 38691, 270], "quality": [30276, 34134, 52807]}
@@ -112,13 +113,22 @@ def prediction(d, frozen, current):
         "retrained_same_titles": quality(d, each_year[p.index]),
         "simple_miss_p10_p90": [r(miss.quantile(q), 3) for q in (.1, .9)],
         "parts": list(parts),
-        # title, Japanese title if different, year, source, studio, predicted, actual, parts in log10 x 100
-        "titles": [[n, t if t != n else "", int(y), s, st, int(float(f"{10 ** (e + level[y]):.3g}")), int(m),
-                    *[int(round(100 * v)) for v in ps]]
-                   for n, t, y, s, st, e, m, ps in
-                   zip(new.apply(name, axis=1), new["title"], new["year"], new["source"], studios, p,
-                       new["members"], parts.to_numpy())],
+        "titles": rows(new, parts, level),
     }
+
+
+def rows(d, parts, level):
+    """Title, Japanese title if different, year, source, studio, predicted, actual, parts in log10 x 100.
+
+    A show without a forecast has no parts, and the average of its year in place of the prediction.
+    """
+    out = []
+    for i, s in d.iterrows():
+        ps = parts.loc[i] if i in parts.index else []
+        out.append([name(s), s["title"] if s["title"] != name(s) else "", int(s["year"]), s["source"], s["studios"][0],
+                    int(float(f"{10 ** (sum(ps) + level[s['year']]):.3g}")), int(s["members"]),
+                    *[int(round(100 * v)) for v in ps]])
+    return out
 
 
 def estimator(d, blocks):
@@ -189,13 +199,50 @@ def shows(d, studios, info_csv, bangumi_json):
             zip(d["shown"], d["year"], d["members"], d["reach"], d["rating"], d["at"], other, covers(d))]
 
 
+def why_not(s):
+    """Why a well-known anime is not in the study."""
+    if s["type"] in ("Movie", "ONA"):
+        return {"Movie": "film", "ONA": "web"}[s["type"]]
+    if s["type"] != "TV":
+        return "extra"
+    if not 2000 <= s["year"] <= LAST_YEAR:
+        return "years"
+    return "kids" if s["kids"] else "short" if s["minutes"] < 15 else "unknown"
+
+
+def search(df, d, current, info_csv, bangumi_json, wikidata, min_series=10_000, min_others=100_000):
+    """What the search needs beyond data.js and names.js: the shows up to 2019, every further name of all shows,
+    and the well-known anime that are not in the study, with the reason."""
+    form = regional()
+    level = d.groupby("year")["log_members"].mean()
+    new, old = d[d["year"] > 2019], d[d["year"] <= 2019]
+    out = df[~df["mal_id"].isin(d["mal_id"]) & df["year"].notna()
+             & df["members"].ge(df["type"].map({"TV": min_series}).fillna(min_others))
+             & df["type"].isin(["TV", "Movie", "ONA", "OVA", "Special", "TV Special"])
+             & ~df["content_rating"].fillna("").str.startswith("Rx")].sort_values("members", ascending=False)
+
+    def named(rows_):
+        shown = pd.DataFrame({"mal_id": rows_["mal_id"], "shown": rows_.apply(name, axis=1)})
+        pairs = native_titles(shown, info_csv, bangumi_json)
+        shown["known"] = [[s, *p] for s, p in zip(shown["shown"], pairs)]
+        return pairs, other_names(shown, info_csv, bangumi_json, wikidata, form), shown["shown"]
+
+    names_new, also_new, _ = named(new)
+    names_old, also_old, _ = named(old)
+    names_out, also_out, shown_out = named(out)
+    data = {"titles": rows(old, rolling_parts(old, {k: b.loc[old.index] for k, b in current.items()}), level),
+            "names": names_old, "covers": covers(old), "also": [*also_new, *also_old],
+            "out": [[t, *p, why_not(s), a, int(s["members"])] for (_, s), t, p, a in zip(out.iterrows(), shown_out, names_out, also_out)]}
+    return data | {"same": same_characters(json.dumps([data, names_new], ensure_ascii=False), form)}
+
+
 def script(path, variable, value):
     # A script rather than a JSON file, so that the page also opens straight from disk.
     path.write_text(f"window.{variable}=" + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("wrote", path)
 
 
-def main(folder, early_csv, bangumi_json):
+def main(folder, early_csv, bangumi_json, wikidata):
     folder = Path(folder)
     df = load(folder / "anime_info.csv", folder / "staff.csv", folder / "characters.csv", early_csv)
     d, steps = sample(df)
@@ -234,6 +281,7 @@ def main(folder, early_csv, bangumi_json):
     listed = [h["studio"] for h in result["history"]]
     script(SITE_SHOWS, "SHOWS", shows(d, listed, folder / "anime_info.csv", bangumi_json))
     script(SITE_NAMES, "NAMES", names(d, result, folder / "anime_info.csv", bangumi_json))
+    script(SITE_SEARCH, "MORE", search(df, d, current, folder / "anime_info.csv", bangumi_json, wikidata))
 
 
 if __name__ == "__main__":
