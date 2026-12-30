@@ -1,6 +1,13 @@
-MaokenZhuyuanTi, cut down to the characters of this page by analysis/fonts.py.
-Copyright 2022-2023 LongZhuTi Project Authors
-Copyright 2020 The RocknRoll Project Authors (https://github.com/fontworks-fonts/RocknRoll)
+Typefaces cut down to the characters of this page and renamed by analysis/fonts.py.
+
+"Title": Noto Serif SC and Noto Serif JP
+(c) 2017-2024 Adobe (http://www.adobe.com/).
+
+"Title", Latin letters: Source Serif 4
+© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
+
+"Text": IBM Plex Sans, IBM Plex Sans SC and IBM Plex Sans JP
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

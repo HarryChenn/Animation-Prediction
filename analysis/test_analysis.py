@@ -1,4 +1,5 @@
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -199,8 +200,9 @@ def test_covers_leave_out_nudity_and_placeholders():
     assert covers(d) == ["10/47347", "", "", ""]
 
 
-def test_title_font_has_every_character():
+def test_fonts_have_every_character():
     """After a change of words or data, run fonts.py again."""
-    have = fonts.covered((fonts.OUT / "fonts.css").read_text(encoding="utf-8"))
-    for name, codes in fonts.wanted().items():
-        assert not "".join(map(chr, sorted(codes - have))), name
+    css = (fonts.OUT / "fonts.css").read_text(encoding="utf-8")
+    for family, pieces in fonts.wanted().items():
+        assert not "".join(map(chr, sorted(set().union(*pieces.values()) - fonts.covered(css, family)))), family
+    assert set(re.findall(r"url\((.*?)\)", css)) == {f.name for f in fonts.OUT.glob("*.woff2")}

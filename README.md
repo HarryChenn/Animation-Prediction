@@ -36,13 +36,13 @@ These are associations, not causes. The page lists the limits.
 
 | Path | What it is |
 |---|---|
-| `docs/` | The page, served by GitHub Pages: `index.html`, `style.css`, `page.js`, its words in three languages `text.js`, its data `data.js`, `names.js`, `shows.js` and `search.js`, `logos/`, and the title font in `fonts/` |
+| `docs/` | The page, served by GitHub Pages: `index.html`, `style.css`, `page.js`, its words in three languages `text.js`, its data `data.js`, `names.js`, `shows.js` and `search.js`, `logos/`, and its fonts in `fonts/` |
 | `analysis/anime.py` | Loading, sample rules, track records, features |
 | `analysis/models.py` | Effects, studio effects, forecast |
 | `analysis/stories.py` | Studios over time, sequels, scores, other factors |
 | `analysis/titles.py` | Japanese and Chinese titles, every further name for the search, addresses of the cover images |
 | `analysis/wikidata.py` | Fetches further names of anime for the search |
-| `analysis/fonts.py` | Cuts the title font down to the characters the page uses |
+| `analysis/fonts.py` | Cuts the fonts down to the characters the page uses |
 | `analysis/run.py` | Computes every result and writes the page's data |
 | `analysis/test_analysis.py` | Tests, including that no forecast uses later shows |
 | `results/results.json` | The numbers |
@@ -65,7 +65,7 @@ python analysis/run.py data/2026 data/kaggle/animes.csv data/bangumi/data.json d
 python -m pytest analysis
 ```
 
-`run.py` updates the charts and tables in the page. The sentences around them are written by hand, in English in `docs/index.html` and in Chinese and Japanese in `docs/text.js`, so check them if the data changes. New words or titles may need characters the title font files lack: a test tells, and `analysis/fonts.py` adds them.
+`run.py` updates the charts and tables in the page. The sentences around them are written by hand, in English in `docs/index.html` and in Chinese and Japanese in `docs/text.js`, so check them if the data changes. New words or titles may need characters the font files lack: a test tells, and `analysis/fonts.py` adds them.
 
 ## Data and licences
 
@@ -74,7 +74,7 @@ python -m pytest analysis
 - [bangumi-data](https://github.com/bangumi-data/bangumi-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for Chinese titles and the seasons in Japanese titles (`docs/names.js`, `docs/shows.js`, `docs/search.js`).
 - [Wikidata](https://www.wikidata.org/), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), for further names and short forms in the search (`docs/search.js`). Which traditional and Japanese characters match which simplified ones comes from [OpenCC](https://github.com/BYVoid/OpenCC), Apache License 2.0.
 - Cover images: the page shows small covers to identify the shows. They load from MyAnimeList in the visitor's browser and are not stored here; only the end of each address is, in `docs/names.js`, `docs/shows.js` and `docs/search.js`. They belong to their rights holders. Shows tagged ecchi or rated R+ or higher get a tile with the title instead, and so does any cover that does not load.
-- Title font: MaokenZhuyuanTi (猫啃珠圆体) by the LongZhuTi team, after RocknRoll by Fontworks, [SIL Open Font License 1.1](docs/fonts/OFL.txt). `docs/fonts/` holds only the characters the page uses.
+- Fonts: [Noto Serif](https://github.com/notofonts/noto-cjk) and [Source Serif](https://github.com/adobe-fonts/source-serif) by Adobe and Google for titles and [IBM Plex Sans](https://github.com/IBM/plex) by IBM for the rest, all under the [SIL Open Font License 1.1](docs/fonts/OFL.txt). `docs/fonts/` holds only the characters the page uses.
 - Studio logos: Wikimedia Commons, where they are marked as public domain. [`docs/logos/sources.csv`](docs/logos/sources.csv) lists each one. The page loads a logo from `docs/logos/` if there is a file named after the studio, otherwise from Wikimedia Commons, and shows the studio's name if neither works. Logos remain trademarks of the studios and only identify them here.
 
 The data files are not included here.
