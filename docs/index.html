@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script>
-/* The language comes from the link (?lang=zh), then the last choice, then the browser. */
+/* The language comes from the link (?lang=zh), then the last choice, and is English otherwise. */
 {const ok=l=>/^(en|zh|ja)/.test(l||'')&&l.slice(0,2);let saved;try{saved=localStorage.getItem('lang')}catch{}
-const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||(navigator.languages||[]).map(ok).find(Boolean)||'en',h=document.documentElement;h.lang=l;if(l!=='en')h.classList.add('wait')}
+const l=ok(new URLSearchParams(location.search).get('lang'))||ok(saved)||'en',h=document.documentElement;h.lang=l;if(l!=='en')h.classList.add('wait')}
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
